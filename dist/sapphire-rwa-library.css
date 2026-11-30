@@ -1,4 +1,4 @@
-/*!  SapphireRWALibrary PROD v0.6.160 2026-11-27T17:27:03.554Z */
+/*!  SapphireRWALibrary PROD v0.6.161 2026-11-30T15:57:39.757Z */
 a:focus-visible,
 select:focus-visible,
 textarea:focus-visible,
@@ -2989,6 +2989,9 @@ div[data-block$=Pagination] {
 }
 .pagination-button .pagination-previous,
 .pagination-button .pagination-next {
+  display: contents;
+}
+.radio-group[data-radio-group] > div {
   display: contents;
 }
 span:has(> [data-switch]) {
@@ -9950,6 +9953,7 @@ div[data-block$=SapphireDropdown] {
   display: none;
 }
 .sapphiredropdown-value {
+  contain: inline-size;
   flex: 1 1 auto;
   min-width: 0;
   overflow: hidden;
@@ -10246,6 +10250,37 @@ div[data-block$=SapphireDropdown] {
   height: 2px;
   position: absolute;
   width: 10px;
+}
+
+/* Pinned group: selected options added because they are not in OptionsList.
+   Padding only (no margins), so the measured heights cover the whole block
+   in the virtual-list math. */
+.sapphiredropdown-group-label {
+  color: var(--color-neutral-6);
+  font-size: var(--font-size-xs);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  overflow: hidden;
+  padding: 8px 8px 4px;
+  pointer-events: none;
+  position: relative;
+  text-overflow: ellipsis;
+  text-transform: uppercase;
+  white-space: nowrap;
+  z-index: 1;
+}
+
+.sapphiredropdown-group-divider {
+  padding-block: 4px;
+  pointer-events: none;
+  position: relative;
+  z-index: 1;
+}
+.sapphiredropdown-group-divider::after {
+  background-color: var(--color-neutral-3);
+  content: "";
+  display: block;
+  height: 1px;
 }
 
 .sapphiredropdown-empty {

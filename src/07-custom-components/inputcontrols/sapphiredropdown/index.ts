@@ -3,7 +3,7 @@ import Helpers from '@utils/helpers';
 import { createSpinner } from '@utils/loader';
 import { resolveSapphireSize } from '@utils/size';
 import { ValidationMessage } from '@utils/validation-message';
-import { tmplOption, tmplPanel } from './templates';
+import { tmplOption, tmplPanel, tmplSearch } from './templates';
 
 interface ISapphireDropdownConfig {
 	ChipClick: boolean;
@@ -22,6 +22,7 @@ interface ISapphireDropdownConfig {
 	SearchStartIndex: number;
 	SearchTotalCount: number;
 	SelectAllText: string;
+	SelectedGroupText: string;
 	SelectedOptionsText: string;
 	ShowDescription: boolean;
 	ShowIcon: boolean;
@@ -84,6 +85,7 @@ export default class SapphireDropdown extends BaseComponent {
 	private appliedSearchKeyword = '';
 	private selectAllText = '';
 	private selectedList: ISapphireDropdownOption[] = [];
+	private selectedGroupText = '';
 	private selectedOptionsText = '';
 	private theme = '';
 	private validationMessage = '';
@@ -92,6 +94,7 @@ export default class SapphireDropdown extends BaseComponent {
 	private valueEl!: HTMLElement;
 	private clearEl: HTMLElement | null = null;
 	private panelEl!: HTMLElement;
+	private searchWrapEl: HTMLElement | null = null;
 	private searchEl: HTMLInputElement | null = null;
 	private searchClearEl: HTMLElement | null = null;
 	private listEl!: HTMLUListElement;
@@ -100,6 +103,13 @@ export default class SapphireDropdown extends BaseComponent {
 	private skeletonBeforeEl!: HTMLLIElement;
 	private skeletonAfterEl!: HTMLLIElement;
 	private selectAllEl: HTMLElement | null = null;
+	// "Selected" heading and divider around the pinned group (selected options
+	// we add because they are not in the incoming OptionsList).
+	private pinnedHeaderEl: HTMLLIElement | null = null;
+	private pinnedDividerEl: HTMLLIElement | null = null;
+	// Heading + divider height, measured while they are on screen. A later
+	// virtual page does not render them but still keeps their height above.
+	private pinnedChromeHeight = 0;
 	private emptyEl!: HTMLElement;
 	private loadingEl!: HTMLElement;
 	private chipsContainerEl: HTMLElement | null = null;
@@ -427,6 +437,7 @@ export default class SapphireDropdown extends BaseComponent {
 		this.theme = init.theme ?? '';
 		this.noOptionsText = this.config.NoOptionsText ?? '';
 		this.noSearchResultsText = this.config.NoSearchResultsText ?? '';
+		this.selectedGroupText = this.config.SelectedGroupText || 'Selected';
 		this.selectedOptionsText = this.config.SelectedOptionsText ?? '';
 		this.selectAllText = this.config.SelectAllText ?? '';
 		this.hasChips = this.config.HasChips;
@@ -487,16 +498,6 @@ export default class SapphireDropdown extends BaseComponent {
 		this.valueEl.className = 'sapphiredropdown-value';
 		this.triggerEl.appendChild(this.valueEl);
 
-		if (this.config.Clear) {
-			this.clearEl = document.createElement('span');
-			this.clearEl.className = 'sapphiredropdown-clear';
-			this.clearEl.setAttribute('role', 'button');
-			this.clearEl.setAttribute('aria-label', 'Clear selection');
-			this.clearEl.tabIndex = 0;
-			this.clearEl.innerHTML = Helpers.placeIcon('x', 's');
-			this.triggerEl.appendChild(this.clearEl);
-		}
-
 		const chevron = document.createElement('span');
 		chevron.className = 'sapphiredropdown-chevron';
 		chevron.setAttribute('aria-hidden', 'true');
@@ -505,38 +506,13 @@ export default class SapphireDropdown extends BaseComponent {
 
 		this.widgetEl.appendChild(this.triggerEl);
 
-		if (this.hasChips) {
-			this.chipsContainerEl = document.createElement('div');
-			this.chipsContainerEl.className = 'sapphiredropdown-chips';
-			this.widgetEl.appendChild(this.chipsContainerEl);
-		}
+		if (this.hasChips) this.createChips();
 
 		// Panel (tippy content) — rendered inside the popper (appended to body),
 		// so it carries its own flags for styling instead of relying on the wrapper.
 		const panelFragment = tmplPanel.content.cloneNode(true);
 		this.panelEl = (panelFragment as DocumentFragment).querySelector('.sapphiredropdown-panel') as HTMLElement;
 		this.panelEl.dataset.multiple = this.config.Multiple ? 'true' : 'false';
-
-		const searchWrap = this.panelEl.querySelector('.sapphiredropdown-search') as HTMLElement;
-
-		if (this.config.Search) {
-			const searchIcon = searchWrap.querySelector('.sapphiredropdown-search-icon') as HTMLElement;
-			searchIcon.innerHTML = Helpers.placeIcon('magnifying-glass', 's');
-
-			this.searchEl = searchWrap.querySelector('.sapphiredropdown-search-input') as HTMLInputElement;
-			this.searchEl.placeholder = this.searchPlaceholder;
-			this.searchEl.value = this.searchKeyword;
-			this.searchEl.setAttribute('aria-controls', this.listId);
-
-			this.searchClearEl = searchWrap.querySelector('.sapphiredropdown-search-clear') as HTMLElement;
-			this.searchClearEl.innerHTML = Helpers.placeIcon('x', 's');
-
-			this.updateSearchClearVisibility();
-		} else {
-			searchWrap.remove();
-			this.searchEl = null;
-			this.searchClearEl = null;
-		}
 
 		this.listEl = this.panelEl.querySelector('.sapphiredropdown-list') as HTMLUListElement;
 		this.listEl.id = this.listId;
@@ -549,6 +525,187 @@ export default class SapphireDropdown extends BaseComponent {
 		this.emptyEl = this.panelEl.querySelector('.sapphiredropdown-empty') as HTMLElement;
 		this.loadingEl = this.panelEl.querySelector('.sapphiredropdown-loading') as HTMLElement;
 		this.loadingEl.appendChild(createSpinner());
+
+		// Listeners for these are bound in createClear / createSearch, so they can
+		// also be added and removed later from parametersChanged.
+		if (this.config.Clear) this.createClear();
+		if (this.config.Search) this.createSearch();
+	}
+
+	private createClear(): void {
+		if (this.clearEl) return;
+		this.clearEl = document.createElement('span');
+		this.clearEl.className = 'sapphiredropdown-clear';
+		this.clearEl.setAttribute('role', 'button');
+		this.clearEl.setAttribute('aria-label', 'Clear selection');
+		this.clearEl.tabIndex = 0;
+		this.clearEl.innerHTML = Helpers.placeIcon('x', 's');
+		// Keep the clear control before the chevron.
+		this.triggerEl.insertBefore(this.clearEl, this.triggerEl.querySelector('.sapphiredropdown-chevron'));
+		this.clearEl.addEventListener('click', this.onClearClick);
+		this.clearEl.addEventListener('keydown', this.onClearKeyDown);
+	}
+
+	private removeClear(): void {
+		if (!this.clearEl) return;
+		const hadFocus = this.clearEl.contains(document.activeElement);
+		this.clearEl.removeEventListener('click', this.onClearClick);
+		this.clearEl.removeEventListener('keydown', this.onClearKeyDown);
+		this.clearEl.remove();
+		this.clearEl = null;
+		if (hadFocus) this.triggerEl.focus();
+	}
+
+	private createSearch(): void {
+		if (this.searchWrapEl) return;
+		const fragment = tmplSearch.content.cloneNode(true) as DocumentFragment;
+		this.searchWrapEl = fragment.querySelector('.sapphiredropdown-search') as HTMLElement;
+
+		const searchIcon = this.searchWrapEl.querySelector('.sapphiredropdown-search-icon') as HTMLElement;
+		searchIcon.innerHTML = Helpers.placeIcon('magnifying-glass', 's');
+
+		this.searchEl = this.searchWrapEl.querySelector('.sapphiredropdown-search-input') as HTMLInputElement;
+		this.searchEl.placeholder = this.searchPlaceholder;
+		this.searchEl.value = this.searchKeyword;
+		this.searchEl.setAttribute('aria-controls', this.listId);
+
+		this.searchClearEl = this.searchWrapEl.querySelector('.sapphiredropdown-search-clear') as HTMLElement;
+		this.searchClearEl.innerHTML = Helpers.placeIcon('x', 's');
+		this.updateSearchClearVisibility();
+
+		this.panelEl.prepend(this.searchWrapEl);
+
+		this.searchEl.addEventListener('input', this.onSearchInput);
+		this.searchEl.addEventListener('keydown', this.onSearchKeyDown);
+		this.searchClearEl.addEventListener('click', this.onSearchClearClick);
+		this.searchClearEl.addEventListener('keydown', this.onSearchClearKeyDown);
+	}
+
+	private removeSearch(): void {
+		if (!this.searchWrapEl) return;
+		this.emitSearchDebounced.cancel();
+		this.searchEl?.removeEventListener('input', this.onSearchInput);
+		this.searchEl?.removeEventListener('keydown', this.onSearchKeyDown);
+		this.searchClearEl?.removeEventListener('click', this.onSearchClearClick);
+		this.searchClearEl?.removeEventListener('keydown', this.onSearchClearKeyDown);
+		this.searchWrapEl.remove();
+		this.searchWrapEl = null;
+		this.searchEl = null;
+		this.searchClearEl = null;
+	}
+
+	private createChips(): void {
+		if (this.chipsContainerEl) return;
+		this.chipsContainerEl = document.createElement('div');
+		this.chipsContainerEl.className = 'sapphiredropdown-chips';
+		// Last child: after the trigger and its validation message, as at init.
+		this.widgetEl.appendChild(this.chipsContainerEl);
+		this.chipsContainerEl.addEventListener('click', this.onChipClearClick);
+		this.chipsContainerEl.addEventListener('keydown', this.onChipClearKeyDown);
+		this.chipsContainerEl.addEventListener('click', this.onChipClick);
+		this.chipsContainerEl.addEventListener('keydown', this.onChipKeyDown);
+	}
+
+	private removeChips(): void {
+		if (!this.chipsContainerEl) return;
+		const hadFocus = this.chipsContainerEl.contains(document.activeElement);
+		this.chipsContainerEl.removeEventListener('click', this.onChipClearClick);
+		this.chipsContainerEl.removeEventListener('keydown', this.onChipClearKeyDown);
+		this.chipsContainerEl.removeEventListener('click', this.onChipClick);
+		this.chipsContainerEl.removeEventListener('keydown', this.onChipKeyDown);
+		this.chipsContainerEl.remove();
+		this.chipsContainerEl = null;
+		if (hadFocus && this.enabled) this.triggerEl.focus();
+	}
+
+	// Config flags toggled after init: Clear, Search, HasChips, Multiple, ShowIcon,
+	// ShowDescription, HasSelectAll, ChipClick.
+	private applyToggleConfig(config: Partial<ISapphireDropdownConfig>): { refilter: boolean; rerender: boolean; relabel: boolean } {
+		let refilter = false;
+		let rerender = false;
+		let relabel = false;
+
+		if (config.HasChips !== undefined && config.HasChips !== this.hasChips) {
+			this.hasChips = config.HasChips;
+			this.config.HasChips = config.HasChips;
+			this.widgetEl.dataset.haschips = config.HasChips ? 'true' : 'false';
+			if (config.HasChips) this.createChips();
+			else this.removeChips();
+			relabel = true;
+		}
+
+		if (config.Multiple !== undefined && config.Multiple !== this.config.Multiple) {
+			this.config.Multiple = config.Multiple;
+			const flag = config.Multiple ? 'true' : 'false';
+			this.widgetEl.dataset.multiple = flag;
+			this.panelEl.dataset.multiple = flag;
+			// Switching to single keeps only the first selected entry. Tell the
+			// parent, so its SelectedList matches what is shown.
+			if (!config.Multiple && this.selectedList.length > 1) {
+				this.selectedList = this.selectedList.slice(0, 1);
+				this.emitChange();
+			}
+			rerender = true;
+			relabel = true;
+		}
+
+		if (config.ShowIcon !== undefined && config.ShowIcon !== this.config.ShowIcon) {
+			this.config.ShowIcon = config.ShowIcon;
+			rerender = true;
+			relabel = true;
+		}
+
+		if (config.ShowDescription !== undefined && config.ShowDescription !== this.config.ShowDescription) {
+			this.config.ShowDescription = config.ShowDescription;
+			rerender = true;
+		}
+
+		if (config.HasSelectAll !== undefined && config.HasSelectAll !== this.config.HasSelectAll) {
+			this.config.HasSelectAll = config.HasSelectAll;
+			rerender = true;
+		}
+
+		// Chip role, tabindex and clickable flag are set when chips are created.
+		if (config.ChipClick !== undefined && config.ChipClick !== this.config.ChipClick) {
+			this.config.ChipClick = config.ChipClick;
+			relabel = true;
+		}
+
+		if (config.Clear !== undefined && config.Clear !== this.config.Clear) {
+			this.config.Clear = config.Clear;
+			this.widgetEl.dataset.clear = config.Clear ? 'true' : 'false';
+			if (config.Clear) this.createClear();
+			else this.removeClear();
+		}
+
+		if (config.Search !== undefined && config.Search !== this.config.Search) {
+			this.config.Search = config.Search;
+			this.widgetEl.dataset.search = config.Search ? 'true' : 'false';
+			if (config.Search) {
+				this.createSearch();
+				if (this.isOpen) {
+					this.optionsListFocused = false;
+					this.clearActive();
+					window.requestAnimationFrame(() => this.searchEl?.focus());
+				}
+			} else {
+				const hadFocus = this.searchWrapEl?.contains(document.activeElement) ?? false;
+				this.removeSearch();
+				// Without a search field a leftover keyword would keep options hidden.
+				if (this.searchKeyword !== '') {
+					this.searchKeyword = '';
+					refilter = true;
+				}
+				if (this.isOpen) {
+					if (hadFocus) this.triggerEl.focus();
+					const selectedValue = this.selectedList[0]?.Value ?? null;
+					this.setActiveValue(selectedValue ?? this.firstNavigableValue());
+				}
+			}
+			if (this.isOpen) this.tippyInstance?.popperInstance?.update?.();
+		}
+
+		return { refilter, rerender, relabel };
 	}
 
 	private renderOptions(): void {
@@ -557,46 +714,27 @@ export default class SapphireDropdown extends BaseComponent {
 			child.remove();
 		}
 		this.selectAllEl = null;
+		this.pinnedHeaderEl = null;
+		this.pinnedDividerEl = null;
 
-		const options = this.optionsForList();
-		if (this.config.Multiple && this.config.HasSelectAll && options.length > 0) {
+		const pinned = this.pinnedForList();
+		if (this.config.Multiple && this.config.HasSelectAll && pinned.length + this.optionsList.length > 0) {
 			this.renderSelectAllRow();
 		}
 
-		for (const option of options) {
-			const optionFragment = tmplOption.content.cloneNode(true);
-			const optionEl = (optionFragment as DocumentFragment).querySelector('.sapphiredropdown-option') as HTMLLIElement;
+		// Pinned group first: "Selected" heading, the pinned rows, then a divider
+		// before the organic rows from OptionsList.
+		if (pinned.length > 0) {
+			this.pinnedHeaderEl = this.createGroupChrome('sapphiredropdown-group-label');
+			this.pinnedHeaderEl.textContent = this.selectedGroupText;
+			this.spacerBottomEl.before(this.pinnedHeaderEl);
+			for (const option of pinned) this.spacerBottomEl.before(this.createOptionEl(option, true));
+			this.pinnedDividerEl = this.createGroupChrome('sapphiredropdown-group-divider');
+			this.spacerBottomEl.before(this.pinnedDividerEl);
+		}
 
-			optionEl.id = this.optionId(option.Value);
-			optionEl.dataset.value = option.Value;
-			optionEl.setAttribute('aria-selected', this.isSelected(option.Value) ? 'true' : 'false');
-
-			const checkbox = optionEl.querySelector('.sapphiredropdown-option-checkbox') as HTMLElement;
-			if (this.config.Multiple) {
-				checkbox.innerHTML = Helpers.placeIcon('check', 's');
-			} else {
-				checkbox.remove();
-			}
-
-			const icon = optionEl.querySelector('.sapphiredropdown-option-icon') as HTMLElement;
-			if (this.config.ShowIcon && option.Icon) {
-				icon.innerHTML = Helpers.placeIcon(option.Icon, 's');
-			} else {
-				icon.remove();
-			}
-
-			const label = optionEl.querySelector('.sapphiredropdown-option-label') as HTMLElement;
-			label.textContent = option.Label;
-			label.removeAttribute('title');
-
-			const description = optionEl.querySelector('.sapphiredropdown-option-description') as HTMLElement;
-			if (this.config.ShowDescription && option.Description) {
-				description.textContent = option.Description;
-			} else {
-				description.remove();
-			}
-
-			this.spacerBottomEl.before(optionEl);
+		for (const option of this.optionsList) {
+			this.spacerBottomEl.before(this.createOptionEl(option, false));
 		}
 
 		this.activeValue = null;
@@ -614,6 +752,57 @@ export default class SapphireDropdown extends BaseComponent {
 		this.applyVirtualLayout();
 		this.scheduleOptionTitles();
 		if (this.isOpen && !this.overlayHeld) this.tippyInstance?.popperInstance?.update?.();
+	}
+
+	// Pinned rows are selected options we add because they are not in the
+	// incoming OptionsList. Organic rows are the OptionsList itself.
+	private createOptionEl(option: ISapphireDropdownOption, pinned: boolean): HTMLLIElement {
+		const optionFragment = tmplOption.content.cloneNode(true);
+		const optionEl = (optionFragment as DocumentFragment).querySelector('.sapphiredropdown-option') as HTMLLIElement;
+
+		optionEl.id = this.optionId(option.Value);
+		optionEl.dataset.value = option.Value;
+		optionEl.setAttribute('aria-selected', this.isSelected(option.Value) ? 'true' : 'false');
+		if (pinned) {
+			optionEl.dataset.pinned = 'true';
+			optionEl.classList.add('sapphiredropdown-option--pinned');
+		}
+
+		const checkbox = optionEl.querySelector('.sapphiredropdown-option-checkbox') as HTMLElement;
+		if (this.config.Multiple) {
+			checkbox.innerHTML = Helpers.placeIcon('check', 's');
+		} else {
+			checkbox.remove();
+		}
+
+		const icon = optionEl.querySelector('.sapphiredropdown-option-icon') as HTMLElement;
+		if (this.config.ShowIcon && option.Icon) {
+			icon.innerHTML = Helpers.placeIcon(option.Icon, 's');
+		} else {
+			icon.remove();
+		}
+
+		const label = optionEl.querySelector('.sapphiredropdown-option-label') as HTMLElement;
+		label.textContent = option.Label;
+		label.removeAttribute('title');
+
+		const description = optionEl.querySelector('.sapphiredropdown-option-description') as HTMLElement;
+		if (this.config.ShowDescription && option.Description) {
+			description.textContent = option.Description;
+		} else {
+			description.remove();
+		}
+
+		return optionEl;
+	}
+
+	// Heading / divider rows of the pinned group. Not options, so they are
+	// skipped by filtering, keyboard navigation and selection.
+	private createGroupChrome(className: string): HTMLLIElement {
+		const el = document.createElement('li');
+		el.className = className;
+		el.setAttribute('role', 'presentation');
+		return el;
 	}
 
 	// Pinned row at the top of the list (Multiple + HasSelectAll) that toggles
@@ -705,6 +894,11 @@ export default class SapphireDropdown extends BaseComponent {
 		const normalized = query.trim().toLowerCase();
 
 		for (const optionEl of this.optionEls()) {
+			// Pinned rows are the current selection, not results; keep them visible.
+			if (optionEl.dataset.pinned === 'true') {
+				optionEl.hidden = false;
+				continue;
+			}
 			const option = this.optionByValue(optionEl.dataset.value ?? '');
 			const matches = normalized === '' || (option?.Label?.toLowerCase().includes(normalized) ?? false) || (option?.Description?.toLowerCase().includes(normalized) ?? false);
 			optionEl.hidden = !matches;
@@ -724,18 +918,20 @@ export default class SapphireDropdown extends BaseComponent {
 		this.tippyInstance?.popperInstance?.update?.();
 	}
 
-	// Emptiness depends on the mode: client-side counts visible (non-hidden)
-	// options, server-side counts the incoming list. NoSearchResultsText shows
-	// while a keyword is active, NoOptionsText otherwise.
+	// Emptiness counts organic rows only; pinned selected rows never hide the
+	// message. Client-side counts visible organic rows, server-side counts the
+	// incoming list. A virtual list implies SearchTotalCount > 0, so it has
+	// results. NoSearchResultsText shows while a keyword is active, NoOptionsText
+	// otherwise.
 	private updateEmptyState(): void {
 		if (this.isVirtualized()) {
 			this.emptyEl.hidden = true;
 			return;
 		}
 
-		const hasVisible = this.config.SearchServerSide ? this.optionsForList().length > 0 : this.optionEls().some((optionEl) => !optionEl.hidden);
+		const hasResults = this.config.SearchServerSide ? this.optionsList.length > 0 : this.organicOptionEls().some((optionEl) => !optionEl.hidden);
 
-		if (hasVisible) {
+		if (hasResults) {
 			this.emptyEl.hidden = true;
 			return;
 		}
@@ -792,6 +988,7 @@ export default class SapphireDropdown extends BaseComponent {
 		instance.popper.dataset.size = size;
 		this.avgLocked = false;
 		this.avgRowHeight = 0;
+		this.pinnedChromeHeight = 0;
 		this.measureAttempts = 0;
 	}
 
@@ -802,16 +999,6 @@ export default class SapphireDropdown extends BaseComponent {
 		this.listEl.addEventListener('mouseover', this.onListMouseOver);
 		this.listEl.addEventListener('click', this.onListClick);
 		this.listEl.addEventListener('scroll', this.onListScroll, { passive: true });
-		this.searchEl?.addEventListener('input', this.onSearchInput);
-		this.searchEl?.addEventListener('keydown', this.onSearchKeyDown);
-		this.searchClearEl?.addEventListener('click', this.onSearchClearClick);
-		this.searchClearEl?.addEventListener('keydown', this.onSearchClearKeyDown);
-		this.clearEl?.addEventListener('click', this.onClearClick);
-		this.clearEl?.addEventListener('keydown', this.onClearKeyDown);
-		this.chipsContainerEl?.addEventListener('click', this.onChipClearClick);
-		this.chipsContainerEl?.addEventListener('keydown', this.onChipClearKeyDown);
-		this.chipsContainerEl?.addEventListener('click', this.onChipClick);
-		this.chipsContainerEl?.addEventListener('keydown', this.onChipKeyDown);
 	}
 
 	private toggle(): void {
@@ -1267,19 +1454,22 @@ export default class SapphireDropdown extends BaseComponent {
 			return;
 		}
 
-		this.captureAverage(this.optionEls());
+		const serverRows = this.serverOptionEls();
+		// The divider and heading would skew the stride, so measure server rows.
+		this.captureAverage(serverRows.length > 0 ? serverRows : this.optionEls());
+		this.measurePinnedChrome();
 		const avg = this.rowHeight();
 		const total = this.searchTotalCount;
 		const start = Math.min(this.pageStartIndex, total);
-		const serverRendered = Math.min(this.serverOptionEls().length, Math.max(0, total - start));
-		// Pinned rows sit above the server page. On the first page they are in
-		// the DOM; on a later page their height stays in the top spacer.
-		const pinnedAbove = start > 0 ? this.pinnedCount() : 0;
+		const serverRendered = Math.min(serverRows.length, Math.max(0, total - start));
+		// The pinned group sits above the server page. On the first page it is in
+		// the DOM; on a later page its height stays in the top spacer.
+		const pinnedAbove = start > 0 ? this.pinnedBlockHeight() : 0;
 		const below = Math.max(0, total - start - serverRendered);
 		const scrollTop = this.listEl.scrollTop;
 
 		this.suppressScroll = true;
-		this.spacerTopEl.style.height = `${(pinnedAbove + start) * avg}px`;
+		this.spacerTopEl.style.height = `${pinnedAbove + start * avg}px`;
 		this.spacerBottomEl.style.height = `${below * avg}px`;
 		if (this.listEl.scrollTop !== scrollTop) this.listEl.scrollTop = scrollTop;
 		this.suppressScroll = false;
@@ -1355,12 +1545,12 @@ export default class SapphireDropdown extends BaseComponent {
 		const avg = this.avgRowHeight;
 		const total = this.searchTotalCount;
 		const pageSize = this.searchMaxRecords;
-		const pinned = this.pinnedCount();
 		const loadedStart = this.pageStartIndex;
 		const loadedEnd = loadedStart + this.optionsList.length;
-		const virtualTop = this.virtualScrollTop();
-		const firstVisible = Math.max(0, Math.floor(virtualTop / avg) - pinned);
-		const lastVisible = Math.max(0, Math.ceil((virtualTop + this.listEl.clientHeight) / avg) - pinned);
+		// Scroll offset into the server rows, below the pinned group.
+		const serverTop = this.virtualScrollTop() - this.pinnedBlockHeight();
+		const firstVisible = Math.max(0, Math.floor(serverTop / avg));
+		const lastVisible = Math.max(0, Math.ceil((serverTop + this.listEl.clientHeight) / avg));
 
 		if (loadedEnd > loadedStart && firstVisible >= loadedStart && lastVisible <= loadedEnd) return;
 
@@ -1386,18 +1576,17 @@ export default class SapphireDropdown extends BaseComponent {
 
 		const avg = this.rowHeight();
 		const total = this.searchTotalCount;
-		const pinned = this.pinnedCount();
+		const pinnedHeight = this.pinnedBlockHeight();
 		const rows = this.serverOptionEls();
 		const loadedStart = Math.min(this.pageStartIndex, total);
 		const loadedEnd = Math.min(total, loadedStart + rows.length);
 		const viewHeight = this.listEl.clientHeight || avg;
 		const overscan = Math.max(1, Math.ceil(viewHeight / avg));
-		const origin = this.spacerTopEl ? this.contentTop(this.spacerTopEl) : 0;
-		const virtualTop = Math.max(0, this.listEl.scrollTop - origin);
-		const combinedStart = Math.floor(virtualTop / avg);
-		const combinedEnd = Math.ceil((virtualTop + viewHeight) / avg);
-		const viewStart = Math.max(0, combinedStart - pinned - overscan);
-		const viewEnd = Math.min(total, Math.max(0, combinedEnd - pinned) + overscan);
+		// Server row 0 starts below the pinned group.
+		const origin = (this.spacerTopEl ? this.contentTop(this.spacerTopEl) : 0) + pinnedHeight;
+		const serverTop = this.listEl.scrollTop - origin;
+		const viewStart = Math.max(0, Math.floor(serverTop / avg) - overscan);
+		const viewEnd = Math.min(total, Math.max(0, Math.ceil((serverTop + viewHeight) / avg)) + overscan);
 
 		let beforeCount = Math.max(0, Math.min(viewEnd, loadedStart) - viewStart);
 		const afterFrom = Math.max(viewStart, loadedEnd);
@@ -1531,22 +1720,41 @@ export default class SapphireDropdown extends BaseComponent {
 		return this.missingSelected().length;
 	}
 
-	// Server rows only. On the first page the pinned selection is rendered in
-	// front of them, so those nodes are not part of the virtual index.
+	// Height of the pinned group (heading + rows + divider) in front of server
+	// row 0. Measured chrome when known, else one row height as an estimate.
+	private pinnedBlockHeight(): number {
+		const count = this.pinnedCount();
+		if (count === 0) return 0;
+		const avg = this.rowHeight();
+		return count * avg + (this.pinnedChromeHeight > 0 ? this.pinnedChromeHeight : avg);
+	}
+
+	private measurePinnedChrome(): void {
+		if (!this.pinnedHeaderEl?.isConnected || !this.pinnedDividerEl?.isConnected) return;
+		const height = this.pinnedHeaderEl.getBoundingClientRect().height + this.pinnedDividerEl.getBoundingClientRect().height;
+		if (height > 0) this.pinnedChromeHeight = height;
+	}
+
+	// Organic rows: the incoming OptionsList, without the pinned selection.
+	private organicOptionEls(): HTMLElement[] {
+		return this.optionEls().filter((optionEl) => optionEl.dataset.pinned !== 'true');
+	}
+
+	// Server rows only. The pinned group is not part of the virtual index.
 	private serverOptionEls(): HTMLElement[] {
-		const rows = this.optionEls();
-		if (!this.isVirtualized() || this.pageStartIndex > 0) return rows;
-		const pinned = this.pinnedCount();
-		return pinned > 0 ? rows.slice(pinned) : rows;
+		return this.organicOptionEls();
+	}
+
+	// A later server page starts below the pinned group. Its height is in the
+	// top spacer, so it is not rendered again in the middle.
+	private pinnedForList(): ISapphireDropdownOption[] {
+		if (this.isVirtualized() && this.pageStartIndex > 0) return [];
+		return this.missingSelected();
 	}
 
 	private optionsForList(): ISapphireDropdownOption[] {
-		const missing = this.missingSelected();
-		if (missing.length === 0) return this.optionsList;
-		// A later server page starts below the pinned rows. Their height is in
-		// the top spacer, so they are not rendered again in the middle.
-		if (this.isVirtualized() && this.pageStartIndex > 0) return this.optionsList;
-		return [...missing, ...this.optionsList];
+		const pinned = this.pinnedForList();
+		return pinned.length === 0 ? this.optionsList : [...pinned, ...this.optionsList];
 	}
 
 	// Rebuild the overlay only when prepended (missing-from-incoming) items
@@ -1558,8 +1766,7 @@ export default class SapphireDropdown extends BaseComponent {
 			return;
 		}
 
-		const incomingValues = new Set(this.optionsList.map((option) => option.Value));
-		const renderedPrepended = this.optionEls().filter((optionEl) => !incomingValues.has(optionEl.dataset.value ?? ''));
+		const renderedPrepended = this.optionEls().filter((optionEl) => optionEl.dataset.pinned === 'true');
 		const missing = this.missingSelected();
 		const samePrepended = renderedPrepended.length === missing.length && renderedPrepended.every((optionEl, index) => optionEl.dataset.value === missing[index].Value);
 
@@ -1607,6 +1814,8 @@ export default class SapphireDropdown extends BaseComponent {
 		let optionsChanged = false;
 		let selectedChanged = false;
 		const searchLayoutChanged = payload.config ? this.applySearchConfig(payload.config) : false;
+		const toggles = payload.config ? this.applyToggleConfig(payload.config) : { refilter: false, rerender: false, relabel: false };
+		if (toggles.relabel) needsLabelRefresh = true;
 		if (payload.enabled !== undefined && payload.enabled !== this.enabled) {
 			this.enabled = payload.enabled;
 			this.widgetEl.dataset.enabled = this.enabled ? 'true' : 'false';
@@ -1658,10 +1867,16 @@ export default class SapphireDropdown extends BaseComponent {
 		const searchingChanged = payload.isSearching !== undefined && payload.isSearching !== this.isSearching;
 		if (searchingChanged) this.isSearching = payload.isSearching;
 
-		if (optionsChanged || searchLayoutChanged) {
+		if (optionsChanged || searchLayoutChanged || toggles.rerender) {
 			this.renderOptions();
+			// renderOptions drops the highlighted row; restore it if the panel is open.
+			if (this.isOpen && !this.searchEl) {
+				this.setActiveValue(this.selectedList[0]?.Value ?? this.firstNavigableValue());
+			}
 		} else if (selectedChanged) {
 			this.syncOverlayWithSelection();
+		} else if (toggles.refilter) {
+			this.applySearch();
 		}
 
 		// Re-evaluate after the page lands. IsSearching hides the list and shows
@@ -1716,16 +1931,9 @@ export default class SapphireDropdown extends BaseComponent {
 		this.listEl?.removeEventListener('click', this.onListClick);
 		this.listEl?.removeEventListener('scroll', this.onListScroll);
 		this.emitSearchDebounced?.cancel();
-		this.searchEl?.removeEventListener('input', this.onSearchInput);
-		this.searchEl?.removeEventListener('keydown', this.onSearchKeyDown);
-		this.searchClearEl?.removeEventListener('click', this.onSearchClearClick);
-		this.searchClearEl?.removeEventListener('keydown', this.onSearchClearKeyDown);
-		this.clearEl?.removeEventListener('click', this.onClearClick);
-		this.clearEl?.removeEventListener('keydown', this.onClearKeyDown);
-		this.chipsContainerEl?.removeEventListener('click', this.onChipClearClick);
-		this.chipsContainerEl?.removeEventListener('keydown', this.onChipClearKeyDown);
-		this.chipsContainerEl?.removeEventListener('click', this.onChipClick);
-		this.chipsContainerEl?.removeEventListener('keydown', this.onChipKeyDown);
+		this.removeSearch();
+		this.removeClear();
+		this.removeChips();
 
 		this.clearOverlayHold();
 		this.tippyInstance?.destroy();

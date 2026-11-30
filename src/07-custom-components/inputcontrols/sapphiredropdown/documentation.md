@@ -2,7 +2,7 @@
 
 A combobox-style dropdown for selecting one or many options from a list. It supports search (client- or server-side), select-all, chips for selected values, clear, keyboard navigation / typeahead, and a validation message.
 
-- The trigger is a focusable combobox; activating it (click or keyboard) opens a Tippy panel with the options listbox. Selected options that are not in the current `OptionsList` are always prepended at the top of that list. In a virtual list those rows are the head of the scroll; a later page keeps their height in the top spacer so `SearchStartIndex` still lines up. A search refresh rebuilds the list from the top. The current selection still shows on the trigger and chips. An option label that overflows with an ellipsis gets a `title` tooltip with the full text.
+- The trigger is a focusable combobox; activating it (click or keyboard) opens a Tippy panel with the options listbox. Selected options that are not in the current `OptionsList` are pinned at the top of that list, under a `SelectedGroupText` heading and above a divider, so they read as the current selection rather than results. Pinned rows carry `data-pinned="true"` and the `sapphiredropdown-option--pinned` class. They never count as results: the empty message (`NoSearchResultsText` / `NoOptionsText`) still shows below them when `OptionsList` has no matches, and client-side search does not filter them out. In a virtual list the pinned group is the head of the scroll; a later page keeps its height in the top spacer so `SearchStartIndex` still lines up. A search refresh rebuilds the list from the top. The current selection still shows on the trigger and chips. An option label that overflows with an ellipsis gets a `title` tooltip with the full text.
 - Single select closes the panel after a choice. Multiple select keeps the panel open and toggles options; overflowing labels collapse to a count summary using `SelectedOptionsText`.
 - When `Config.Search` is `True`, a search field filters options. Client-side search matches `Label` / `Description`; with `SearchServerSide`, typing emits `Search` (debounced 300ms) so the parent can refresh `OptionsList`.
 - With server-side search, `SearchMaxRecords`, `SearchStartIndex`, and `SearchTotalCount` size a virtual list. `OptionsList` is one page. Scrolling to a page that is not loaded fires `Scroll` with that start index. Skeletons fill the gap above and below the loaded page.
@@ -43,24 +43,25 @@ A combobox-style dropdown for selecting one or many options from a list. It supp
 
 | Property              | Type      | Description                                                                                                             |
 | --------------------- | --------- | ----------------------------------------------------------------------------------------------------------------------- |
-| `ChipClick`           | `Boolean` | When `True`, chips in the chips area are clickable and fire `ChipClick` with the option `Value`. The chip clear button still only removes the chip. |
-| `Clear`               | `Boolean` | When `True`, shows a clear control on the trigger while there is a selection.                                           |
-| `HasChips`            | `Boolean` | When `True`, renders selected options as clearable chips below the trigger.                                             |
-| `HasSelectAll`        | `Boolean` | When `True` and `Multiple` is `True`, adds a select-all row at the top of the list.                                     |
-| `Multiple`            | `Boolean` | When `True`, allows multiple selections; when `False`, selecting an option replaces the selection and closes the panel. |
+| `ChipClick`           | `Boolean` | When `True`, chips in the chips area are clickable and fire `ChipClick` with the option `Value`. The chip clear button still only removes the chip. Can be toggled after render. |
+| `Clear`               | `Boolean` | When `True`, shows a clear control on the trigger while there is a selection. Can be toggled after render.              |
+| `HasChips`            | `Boolean` | When `True`, renders selected options as clearable chips below the trigger. Can be toggled after render.                |
+| `HasSelectAll`        | `Boolean` | When `True` and `Multiple` is `True`, adds a select-all row at the top of the list. Can be toggled after render.        |
+| `Multiple`            | `Boolean` | When `True`, allows multiple selections; when `False`, selecting an option replaces the selection and closes the panel. Can be toggled after render; switching to `False` keeps only the first selected option and fires `Change`. |
 | `Placeholder`         | `Text`    | Trigger text when nothing is selected.                                                                                  |
-| `Search`              | `Boolean` | When `True`, shows the search field in the panel.                                                                       |
+| `Search`              | `Boolean` | When `True`, shows the search field in the panel. Can be toggled after render; turning it off drops the current keyword. |
 | `SearchServerSide`    | `Boolean` | When `True`, the parent filters and pages through `Search` and `Scroll`. When `False`, options are filtered locally.    |
 | `SearchKeyword`       | `Text`    | Search the current `OptionsList` belongs to. A change resets the virtual scroll to the top; the next `OptionsList` is rendered from the start. |
 | `SearchMaxRecords`    | `Integer` | Page size for the virtual server-side list. `0` disables virtualization.                                                |
 | `SearchPlaceholder`   | `Text`    | Placeholder for the search input.                                                                                       |
 | `SearchStartIndex`    | `Integer` | Start index of the `OptionsList` page currently supplied. A scroll-requested page is pinned to this index. A search refresh starts at the top instead. |
 | `SearchTotalCount`    | `Integer` | Total number of server matches. Sizes the virtual scroll. `0` disables virtualization.                                  |
-| `ShowDescription`     | `Boolean` | When `True`, renders each option's `Description` when present.                                                          |
-| `ShowIcon`            | `Boolean` | When `True`, renders each option's `Icon` when present (list, chips).                                                   |
+| `ShowDescription`     | `Boolean` | When `True`, renders each option's `Description` when present. Can be toggled after render.                             |
+| `ShowIcon`            | `Boolean` | When `True`, renders each option's `Icon` when present (list, chips). Can be toggled after render.                      |
 | `NoOptionsText`       | `Text`    | Empty-state message when there are no options.                                                                          |
 | `NoSearchResultsText` | `Text`    | Empty-state message when search yields no matches.                                                                      |
 | `SelectAllText`       | `Text`    | Label for the select-all row.                                                                                           |
+| `SelectedGroupText`   | `Text`    | Heading over the pinned selected options that are not in `OptionsList`. Defaults to `"Selected"` when empty.            |
 | `SelectedOptionsText` | `Text`    | Suffix used in the multi-select overflow summary, e.g. `"3 selected"` when labels do not fit.                           |
 
 <hr>
