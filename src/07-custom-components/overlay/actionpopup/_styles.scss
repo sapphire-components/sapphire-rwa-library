@@ -28,7 +28,12 @@ body.actionpopup-locked {
 }
 
 .actionpopup-dialog {
-	@include focus-visible();
+	// The dialog only receives focus as a landing spot on open (see `focusOnOpen`),
+	// so it shows no ring; its controls keep theirs.
+	&:focus {
+		outline: none;
+	}
+
 	background-color: var(--color-neutral-0);
 	border-radius: 8px;
 	box-shadow: var(--box-shadow-xl);

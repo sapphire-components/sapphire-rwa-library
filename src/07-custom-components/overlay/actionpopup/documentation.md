@@ -4,7 +4,7 @@ A modal action popup with a backdrop that blocks interaction with the page. It r
 
 - When a button label is "", that button is not displayed.
 - The Positive button always shows a `check-bold` icon before its label.
-- Visibility is driven by the `IsOpen` input. On open, the dialog is teleported to `<body>`, page scroll is locked, focus moves into the dialog and Tab is trapped inside it.
+- Visibility is driven by the `IsOpen` input. On open, the dialog is teleported to `<body>`, page scroll is locked, focus moves into the dialog and Tab is trapped inside it. If the popup was opened from the keyboard, focus lands on the first button. If it was opened with a pointer, focus lands on the dialog itself, so no button shows a focus ring.
 - Inside an iframe, the popup opens in the top window so it covers the whole page (the iframe must be same-origin). The popup's styles, design tokens and icons are copied there, so the top window can be a Reactive or Traditional app without this library.
     - Whatever is in the `Content` placeholder moves to the top window with the popup and still displays and updates (text, expressions, images). Its Reactive interactions stop working there: `OnClick` and other events on buttons, links or inputs do not fire, and widgets such as date pickers or dropdowns do not open or position correctly. They also lose the iframe's OutSystems UI and theme styles.
     - If the popup needs interactive content, use it only at the top level, not inside an iframe.

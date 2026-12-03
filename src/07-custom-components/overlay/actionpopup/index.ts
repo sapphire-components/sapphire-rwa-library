@@ -146,7 +146,7 @@ export default class ActionPopup extends BaseComponent {
 		const last = focusables[focusables.length - 1];
 		const active = this.#hostDoc.activeElement as HTMLElement | null;
 
-		if (event.shiftKey && (active === first || !this.#dialogEl.contains(active))) {
+		if (event.shiftKey && (active === first || active === this.#dialogEl || !this.#dialogEl.contains(active))) {
 			event.preventDefault();
 			last.focus();
 		} else if (!event.shiftKey && active === last) {
@@ -350,8 +350,17 @@ export default class ActionPopup extends BaseComponent {
 		this.#hostDoc.body.classList.add('actionpopup-locked');
 		this.#hostDoc.addEventListener('keydown', this.onDocumentKeydown);
 
-		const firstFocusable = this.#dialogEl.querySelector<HTMLElement>(FOCUSABLE_SELECTOR) ?? this.#dialogEl;
-		firstFocusable.focus();
+		this.focusOnOpen();
+	}
+
+	// Keyboard users land on the first control. Pointer users get the dialog
+	// itself: in the top window a programmatic focus after a click inside the
+	// iframe counts as keyboard focus, so a button would show its focus ring.
+	private focusOnOpen(): void {
+		const openedByKeyboard = this.#lastFocusedEl?.matches?.(':focus-visible') ?? false;
+		const firstFocusable = this.#dialogEl.querySelector<HTMLElement>(FOCUSABLE_SELECTOR);
+		const target = openedByKeyboard && firstFocusable ? firstFocusable : this.#dialogEl;
+		target.focus();
 	}
 
 	close(): void {

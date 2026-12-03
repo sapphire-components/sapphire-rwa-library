@@ -1,4 +1,4 @@
-/*!  SapphireRWALibrary PROD v0.6.164 2026-12-03T16:40:25.851Z */
+/*!  SapphireRWALibrary PROD v0.6.165 2026-12-03T17:53:21.911Z */
 a:focus-visible,
 select:focus-visible,
 textarea:focus-visible,
@@ -3711,6 +3711,9 @@ input.not-valid + span.validation-message {
 .btn-link .svg-icon[data-size] {
   color: var(--color-primary);
   transition: color var(--transition-duration) var(--transition-easing);
+}
+.btn-link .text-primary {
+  color: inherit;
 }
 .btn-link:hover {
   background-color: transparent;
@@ -11827,15 +11830,8 @@ body.actionpopup-locked {
   display: none;
 }
 
-.actionpopup-dialog:focus-visible {
-  box-shadow: inset 0 0 0 2px var(--color-primary-dark);
+.actionpopup-dialog:focus {
   outline: none;
-}
-@media (forced-colors: active) {
-  .actionpopup-dialog:focus-visible {
-    outline: 2px solid CanvasText;
-    outline-offset: -2px;
-  }
 }
 .actionpopup-dialog {
   background-color: var(--color-neutral-0);
@@ -13973,6 +13969,11 @@ body:has(> .filters-panel) .vscomp-dropbox-container {
 .filters-clear[hidden],
 .filters-apply[hidden] {
   display: none;
+}
+
+.filters[data-theme~=naked] {
+  padding: 0;
+  border-color: transparent;
 }
 .lazylist-row > div {
   display: contents;

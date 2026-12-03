@@ -78,6 +78,11 @@
 		color: var(--color-primary);
 		transition: color var(--transition-duration) var(--transition-easing);
 	}
+	// Screens often wrap the label in `.text-primary`, which would pin the text
+	// to the resting color. The button already is primary, so the label follows it.
+	.text-primary {
+		color: inherit;
+	}
 	&:hover {
 		background-color: transparent;
 		color: var(--color-primary-dark);

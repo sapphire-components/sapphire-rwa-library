@@ -252,3 +252,8 @@ body:has(> .filters-panel) {
 .filters-apply[hidden] {
 	display: none;
 }
+
+.filters[data-theme~='naked'] {
+	padding: 0;
+	border-color: transparent;
+}
