@@ -15,17 +15,33 @@ div[data-block$='Badge'] {
 	box-sizing: border-box;
 	color: var(--badge-label-color, var(--badge-theme-label));
 	display: inline-flex;
+	/* Set here so the look does not depend on OutSystems UI's own .badge rule. */
 	font-size: var(--component-font-size-small);
+	font-weight: 600;
 	gap: var(--badge-gap);
 	height: var(--component-height-small);
+	justify-content: flex-start;
 	line-height: 1;
 	min-width: 0;
+	overflow: hidden;
 	padding-inline: var(--badge-pad);
 	white-space: nowrap;
+
+	.svg-icon {
+		flex-shrink: 0;
+	}
 
 	.svg-icon[data-size] svg {
 		height: var(--badge-icon);
 		width: var(--badge-icon);
+	}
+
+	/* Content placeholder, or the Config LabelText span. Truncate when a Width preset is narrower than the text. */
+	> .badge-content,
+	> span {
+		min-width: 0;
+		overflow: hidden;
+		text-overflow: ellipsis;
 	}
 }
 
@@ -56,4 +72,15 @@ div[data-block$='Badge'] {
 
 .badge[data-shape='none'] {
 	border-radius: 0;
+}
+
+/* Disabled wins over the Color theme and the Config colors. */
+.badge[data-enabled='false'] {
+	--iconcolor: var(--color-text-disabled);
+	background-color: var(--color-background-disabled);
+	color: var(--color-text-disabled);
+
+	&[data-hasdot='true']::before {
+		background-color: var(--color-text-disabled);
+	}
 }

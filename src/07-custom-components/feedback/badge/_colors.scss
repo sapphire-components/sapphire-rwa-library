@@ -18,8 +18,10 @@
 
 .badge[data-color='warning'] {
 	--badge-theme-bg: var(--color-warning-light);
-	--badge-theme-label: var(--color-warning-dark);
-	--badge-theme-dot: var(--color-warning);
+	/* warning-dark on warning-light is only 3.2:1, so the label is darkened to reach 4.7:1 (WCAG AA)
+	   and the dot uses warning-dark to reach 3.2:1 (non-text 3:1). */
+	--badge-theme-label: color-mix(in srgb, var(--color-warning-dark) 80%, black);
+	--badge-theme-dot: var(--color-warning-dark);
 }
 
 .badge[data-color='error'] {

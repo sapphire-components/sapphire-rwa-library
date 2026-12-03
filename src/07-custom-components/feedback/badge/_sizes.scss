@@ -9,3 +9,13 @@
 		height: var(--component-height-#{$token});
 	}
 }
+
+/* 'xs2' (24px) sits below the smallest component token, so its values are set here. */
+.badge[data-size='xs2'] {
+	--badge-dot: 4px;
+	--badge-gap: 4px;
+	--badge-icon: 12px;
+	--badge-pad: 6px;
+	font-size: 11px;
+	height: 24px;
+}

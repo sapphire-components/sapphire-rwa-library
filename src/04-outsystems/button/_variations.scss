@@ -68,6 +68,25 @@
 	}
 }
 
+.btn-link {
+	--btn-ring: transparent;
+	background-color: transparent;
+	box-shadow: inset 0 0 0 1px var(--btn-ring);
+	color: var(--color-primary);
+	transition: color var(--transition-duration) var(--transition-easing);
+	.svg-icon[data-size] {
+		color: var(--color-primary);
+		transition: color var(--transition-duration) var(--transition-easing);
+	}
+	&:hover {
+		background-color: transparent;
+		color: var(--color-primary-dark);
+		.svg-icon[data-size] {
+			color: var(--color-primary-dark);
+		}
+	}
+}
+
 .btn-icon {
 	padding: 8px;
 	&.btn-xsmall {

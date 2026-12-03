@@ -11,15 +11,15 @@ A compact status label for short text such as a category, state, or tag. It is a
 
 ###### Input parameters
 
-| Name      | Type            | Description                                                                                          |
-| --------- | --------------- | ---------------------------------------------------------------------------------------------------- |
-| `Color`   | `SapphireColor` | Semantic color theme.                                                                                |
-| `Config`  | `BadgeConfig`   | Optional overrides. See [Config](#config).                                                           |
-| `Enabled` | `Boolean`       | Enables or disables the badge visually / interactively as configured in the widget.                  |
-| `HasDot`  | `Boolean`       | When `True`, shows a leading status dot tinted to match `Color`.                                     |
-| `Shape`   | `Shape`         | Corner style. Omit or leave default for a pill; `soft` uses a small radius; `none` removes rounding. |
-| `Size`    | `SapphireSize`  | Height, type, padding and icon preset. `xs` (28px, 12px type, 12px icon), `s` (32px, 13px type, 16px icon, default), `m` (36px, 14px type, 16px icon) or `l` (44px, 14px type, 20px icon). Other values fall back to `s`. |
-| `Width`   | `SapphireScale` | Width preset for the badge container (`auto`, `xs`–`xl12`, `full`, etc.).                             |
+| Name      | Type            | Description                                                                                                                                                                                                                                                   |
+| --------- | --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Color`   | `SapphireColor` | Semantic color theme.                                                                                                                                                                                                                                         |
+| `Config`  | `BadgeConfig`   | Optional overrides. See [Config](#config).                                                                                                                                                                                                                    |
+| `Enabled` | `Boolean`       | When `False`, shows the badge in the disabled colors (grey background, text, icon and dot), overriding `Color` and `Config` colors.                                                                                                                           |
+| `HasDot`  | `Boolean`       | When `True`, shows a leading status dot tinted to match `Color`.                                                                                                                                                                                              |
+| `Shape`   | `Shape`         | Corner style. Omit or leave default for a pill; `soft` uses a small radius; `none` removes rounding.                                                                                                                                                          |
+| `Size`    | `SapphireSize`  | Height, type, padding and icon preset. `xs2` (24px, 11px type, 12px icon), `xs` (28px, 12px type, 12px icon), `s` (32px, 13px type, 16px icon, default), `m` (36px, 14px type, 16px icon) or `l` (44px, 14px type, 20px icon). Other values fall back to `s`. |
+| `Width`   | `SapphireScale` | Width preset for the badge container (`auto`, `xs`–`xl12`, `full`, etc.). Text that does not fit is cut off with an ellipsis.                                                                                                                                 |
 
 <hr>
 

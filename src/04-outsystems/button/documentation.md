@@ -21,6 +21,7 @@ Add these on the Button **Style Classes** property together with `btn`. Omit app
 | `btn-transparent`           | Ghost with a `currentColor` border. Inherits text colour. Hover tints with 10% of the current colour.            |
 | `btn-destructive`           | Filled danger. White label and icon. Hover uses `--color-red-dark`.                                              |
 | `btn-destructive-secondary` | Outlined danger: white fill, red border and text. Hover uses `--color-red-lightest`.                             |
+| `btn-link`                  | Text link look: no fill and no border. Label and icon use `--color-primary`; hover uses `--color-primary-dark`. |
 | `btn-icon`                  | Icon-only padding (`8px`; `4px` with `btn-xsmall`). With `btn-large`, the control is a 44×44px square.           |
 | `btn-xsmall`                | 28px min-height, 12px type, 12px icons, 8px inline padding.                                                      |
 | `btn-small`                 | 32px min-height, 13px type, 16px icons, 16px inline padding.                                                      |

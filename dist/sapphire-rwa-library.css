@@ -1,4 +1,4 @@
-/*!  SapphireRWALibrary PROD v0.6.163 2026-12-03T15:48:30.488Z */
+/*!  SapphireRWALibrary PROD v0.6.164 2026-12-03T16:40:25.851Z */
 a:focus-visible,
 select:focus-visible,
 textarea:focus-visible,
@@ -3699,6 +3699,25 @@ input.not-valid + span.validation-message {
 }
 .btn-destructive-secondary .svg-icon[data-size] {
   color: var(--color-red);
+}
+
+.btn-link {
+  --btn-ring: transparent;
+  background-color: transparent;
+  box-shadow: inset 0 0 0 1px var(--btn-ring);
+  color: var(--color-primary);
+  transition: color var(--transition-duration) var(--transition-easing);
+}
+.btn-link .svg-icon[data-size] {
+  color: var(--color-primary);
+  transition: color var(--transition-duration) var(--transition-easing);
+}
+.btn-link:hover {
+  background-color: transparent;
+  color: var(--color-primary-dark);
+}
+.btn-link:hover .svg-icon[data-size] {
+  color: var(--color-primary-dark);
 }
 
 .btn-icon {
@@ -8927,8 +8946,10 @@ div[data-block$=AlertBar] {
 
 .badge[data-color=warning] {
   --badge-theme-bg: var(--color-warning-light);
-  --badge-theme-label: var(--color-warning-dark);
-  --badge-theme-dot: var(--color-warning);
+  /* warning-dark on warning-light is only 3.2:1, so the label is darkened to reach 4.7:1 (WCAG AA)
+     and the dot uses warning-dark to reach 3.2:1 (non-text 3:1). */
+  --badge-theme-label: color-mix(in srgb, var(--color-warning-dark) 80%, black);
+  --badge-theme-dot: var(--color-warning-dark);
 }
 
 .badge[data-color=error] {
@@ -8961,6 +8982,16 @@ div[data-block$=AlertBar] {
   font-size: var(--component-font-size-large);
   height: var(--component-height-large);
 }
+
+/* 'xs2' (24px) sits below the smallest component token, so its values are set here. */
+.badge[data-size=xs2] {
+  --badge-dot: 4px;
+  --badge-gap: 4px;
+  --badge-icon: 12px;
+  --badge-pad: 6px;
+  font-size: 11px;
+  height: 24px;
+}
 div[data-block$=Badge] {
   display: contents;
 }
@@ -8978,17 +9009,33 @@ div[data-block$=Badge] {
   box-sizing: border-box;
   color: var(--badge-label-color, var(--badge-theme-label));
   display: inline-flex;
+  /* Set here so the look does not depend on OutSystems UI's own .badge rule. */
   font-size: var(--component-font-size-small);
+  font-weight: 600;
   gap: var(--badge-gap);
   height: var(--component-height-small);
+  justify-content: flex-start;
   line-height: 1;
   min-width: 0;
+  overflow: hidden;
   padding-inline: var(--badge-pad);
   white-space: nowrap;
+}
+.badge .svg-icon {
+  flex-shrink: 0;
 }
 .badge .svg-icon[data-size] svg {
   height: var(--badge-icon);
   width: var(--badge-icon);
+}
+.badge {
+  /* Content placeholder, or the Config LabelText span. Truncate when a Width preset is narrower than the text. */
+}
+.badge > .badge-content,
+.badge > span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .badge[data-hasdot=true] {
@@ -9018,6 +9065,16 @@ div[data-block$=Badge] {
 
 .badge[data-shape=none] {
   border-radius: 0;
+}
+
+/* Disabled wins over the Color theme and the Config colors. */
+.badge[data-enabled=false] {
+  --iconcolor: var(--color-text-disabled);
+  background-color: var(--color-background-disabled);
+  color: var(--color-text-disabled);
+}
+.badge[data-enabled=false][data-hasdot=true]::before {
+  background-color: var(--color-text-disabled);
 }
 @keyframes skeleton-pulse {
   0% {
