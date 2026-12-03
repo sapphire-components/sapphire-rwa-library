@@ -14,6 +14,14 @@ type SapphireCardDensity = 'dense' | 'compact' | 'default' | 'comfortable';
 
 const DENSITIES: readonly SapphireCardDensity[] = ['dense', 'compact', 'default', 'comfortable'];
 
+type SapphireCardSeverity = 'default' | 'info' | 'success' | 'warning' | 'error';
+
+const SEVERITIES: readonly SapphireCardSeverity[] = ['default', 'info', 'success', 'warning', 'error'];
+
+type SapphireCardStatus = 'default' | 'active' | 'inactive' | 'onhold' | 'discontinued' | 'pending';
+
+const STATUSES: readonly SapphireCardStatus[] = ['default', 'active', 'inactive', 'onhold', 'discontinued', 'pending'];
+
 interface ISapphireCard extends BaseComponentInit {
 	actions: {
 		OnToggleFavorite: (isFavorite: boolean) => void;
@@ -25,6 +33,8 @@ interface ISapphireCard extends BaseComponentInit {
 	enabled: boolean;
 	height: number;
 	maxHeight: number;
+	severity: SapphireCardSeverity;
+	status: SapphireCardStatus;
 	theme: string;
 }
 
@@ -48,6 +58,8 @@ export default class SapphireCard extends BaseComponent {
 	private isSelected = false;
 	private maxHeight = 0;
 	private missingHeaderWarned = false;
+	private severity: SapphireCardSeverity = 'default';
+	private status: SapphireCardStatus = 'default';
 	private theme = '';
 
 	private readonly onCapabilitiesClick = (event: MouseEvent): void => {
@@ -132,6 +144,12 @@ export default class SapphireCard extends BaseComponent {
 		}
 		if (payload.maxHeight !== undefined) {
 			this.maxHeight = this.readSize(payload.maxHeight);
+		}
+		if (payload.severity !== undefined) {
+			this.severity = this.readOption(payload.severity, SEVERITIES);
+		}
+		if (payload.status !== undefined) {
+			this.status = this.readOption(payload.status, STATUSES);
 		}
 		if (payload.theme !== undefined) {
 			this.theme = payload.theme ?? '';
@@ -249,6 +267,8 @@ export default class SapphireCard extends BaseComponent {
 		root.dataset.isfavorite = this.isFavorite ? 'true' : 'false';
 		root.dataset.isopen = this.isOpen ? 'true' : 'false';
 		root.dataset.isselected = this.isSelected ? 'true' : 'false';
+		root.dataset.severity = this.severity;
+		root.dataset.status = this.status;
 
 		if (this.theme) {
 			root.dataset.theme = this.theme;
@@ -347,8 +367,13 @@ export default class SapphireCard extends BaseComponent {
 	}
 
 	private readDensity(value: string): SapphireCardDensity {
-		const density = value.toLowerCase();
-		return DENSITIES.includes(density as SapphireCardDensity) ? (density as SapphireCardDensity) : 'default';
+		return this.readOption(value, DENSITIES);
+	}
+
+	// Lower-cases the value and falls back to 'default' when it is empty or not in the list.
+	private readOption<T extends string>(value: string | null | undefined, options: readonly T[]): T {
+		const option = (value ?? '').toLowerCase() as T;
+		return options.includes(option) ? option : ('default' as T);
 	}
 
 	private readSize(value: number): number {
