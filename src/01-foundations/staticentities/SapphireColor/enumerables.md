@@ -2,7 +2,7 @@
 
 ###### SapphireColor
 
-Semantic and theme colour tokens shared by Badge, Alert, and other components.
+Semantic and theme colour tokens shared by Badge, AlertBar, and other components.
 
 | Name          | Id            |
 | ------------- | ------------- |

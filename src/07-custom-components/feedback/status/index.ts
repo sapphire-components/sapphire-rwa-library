@@ -1,16 +1,6 @@
 import { BaseComponent, type BaseComponentInit } from '@core/base';
-import { getAlertAppearance } from '@utils/alert';
+import { getSeverityIcon, resolveSemanticSeverity, type SemanticSeverity } from '@utils/severity';
 import Helpers from '@utils/helpers';
-
-/** `SapphireSeverity` ids with an alert appearance. `default` and unknown values fall back to `info`. */
-type StatusSeverity = 'info' | 'success' | 'warning' | 'error';
-
-const SEVERITIES: readonly StatusSeverity[] = ['info', 'success', 'warning', 'error'];
-
-function resolveSeverity(value: string | null | undefined): StatusSeverity {
-	const normalized = (value ?? '').trim().toLowerCase() as StatusSeverity;
-	return SEVERITIES.includes(normalized) ? normalized : 'info';
-}
 
 export interface IStatus extends BaseComponentInit {
 	label: string;
@@ -20,7 +10,7 @@ export interface IStatus extends BaseComponentInit {
 
 export default class Status extends BaseComponent {
 	#label = '';
-	#severity: StatusSeverity = 'info';
+	#severity: SemanticSeverity = 'info';
 	#size: string = 'm';
 
 	constructor(config: IStatus) {
@@ -57,7 +47,7 @@ export default class Status extends BaseComponent {
 			this.#label = payload.label ?? '';
 		}
 		if (payload.severity !== undefined) {
-			this.#severity = resolveSeverity(payload.severity);
+			this.#severity = resolveSemanticSeverity(payload.severity);
 		}
 		if (payload.size !== undefined) {
 			this.#size = payload.size ?? 'm';
@@ -67,7 +57,7 @@ export default class Status extends BaseComponent {
 	private render(): void {
 		if (!this.widgetEl) return;
 
-		const appearance = getAlertAppearance(`alert-${this.#severity}`);
+		const icon = getSeverityIcon(this.#severity);
 
 		this.widgetEl.classList.add('status');
 		this.widgetEl.dataset.severity = this.#severity;
@@ -77,7 +67,7 @@ export default class Status extends BaseComponent {
 		const iconEl = document.createElement('span');
 		iconEl.className = 'status-icon';
 		iconEl.setAttribute('aria-hidden', 'true');
-		iconEl.innerHTML = Helpers.placeIcon(appearance.icon, this.#size);
+		iconEl.innerHTML = Helpers.placeIcon(icon, this.#size);
 		iconEl.querySelector('.svg-icon')?.setAttribute('aria-hidden', 'true');
 
 		const labelEl = document.createElement('span');

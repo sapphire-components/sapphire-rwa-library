@@ -1,16 +1,7 @@
 import Helpers from '@utils/helpers';
 import { BaseComponent, type BaseComponentInit } from '@core/base';
 import { ValidationMessage } from '@utils/validation-message';
-
-/** `SapphireSeverity` ids. `default` keeps the regular colours. */
-type ButtonChoiceSeverity = 'default' | 'info' | 'success' | 'warning' | 'error';
-
-const SEVERITIES: readonly ButtonChoiceSeverity[] = ['default', 'info', 'success', 'warning', 'error'];
-
-function resolveSeverity(value: string | null | undefined): ButtonChoiceSeverity {
-	const normalized = (value ?? '').trim().toLowerCase() as ButtonChoiceSeverity;
-	return SEVERITIES.includes(normalized) ? normalized : 'default';
-}
+import { resolveSapphireSeverity, type SapphireSeverity } from '@utils/severity';
 
 export interface IButtonChoice extends BaseComponentInit {
 	actions: {
@@ -44,7 +35,7 @@ export default class ButtonChoice extends BaseComponent {
 	#isValid = true;
 	#validationMessage = '';
 	#validationMessageCtrl!: ValidationMessage;
-	#severity: ButtonChoiceSeverity = 'default';
+	#severity: SapphireSeverity = 'default';
 	#wrapperEl!: HTMLElement;
 	buttonChoiceContentEl!: HTMLElement;
 
@@ -176,7 +167,7 @@ export default class ButtonChoice extends BaseComponent {
 			this.#validationMessage = String(payload.validationMessage ?? '');
 		}
 		if (payload.severity !== undefined) {
-			this.#severity = resolveSeverity(payload.severity);
+			this.#severity = resolveSapphireSeverity(payload.severity);
 		}
 
 		this.reflectState();

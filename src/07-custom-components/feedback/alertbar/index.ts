@@ -1,17 +1,7 @@
 import Helpers from '@utils/helpers';
-import { getAlertAppearance } from '@utils/alert';
+import { getSeverityIcon, resolveSemanticSeverity, type SemanticSeverity } from '@utils/severity';
 import { BaseComponent, type BaseComponentInit } from '@core/base';
 import { resolveShapeType, ShapeTypes, type ShapeType } from '@utils/shape';
-
-/** `SapphireSeverity` ids with an alert appearance. `default` and unknown values fall back to `info`. */
-type AlertBarSeverity = 'info' | 'success' | 'warning' | 'error';
-
-const SEVERITIES: readonly AlertBarSeverity[] = ['info', 'success', 'warning', 'error'];
-
-function resolveSeverity(value: string | null | undefined): AlertBarSeverity {
-	const normalized = (value ?? '').trim().toLowerCase() as AlertBarSeverity;
-	return SEVERITIES.includes(normalized) ? normalized : 'info';
-}
 
 export interface IAlertBar extends BaseComponentInit {
 	actions: {
@@ -25,6 +15,9 @@ export interface IAlertBar extends BaseComponentInit {
 	theme: string;
 }
 
+/** Narrowest Content may get before Actions move to their own line. */
+const MIN_CONTENT_WIDTH = 160;
+
 export default class AlertBar extends BaseComponent {
 	#actions!: IAlertBar['actions'];
 	#actionsEl: HTMLElement | null = null;
@@ -33,7 +26,9 @@ export default class AlertBar extends BaseComponent {
 	#enabled = true;
 	#hasClose = false;
 	#iconEl: HTMLElement | null = null;
-	#severity: AlertBarSeverity = 'info';
+	#resizeFrame = 0;
+	#resizeObserver: ResizeObserver | null = null;
+	#severity: SemanticSeverity = 'info';
 	#shape: ShapeType = ShapeTypes.Rounded;
 	#size = 'm';
 	#theme = '';
@@ -64,7 +59,7 @@ export default class AlertBar extends BaseComponent {
 
 		if (this.widgetEl !== liveEl) {
 			this.unbindEvents();
-			this.widgetEl = liveEl;
+			this.setWidgetEl(liveEl);
 			this.#actionsEl = null;
 			this.#closeEl = null;
 			this.#contentEl = null;
@@ -80,6 +75,9 @@ export default class AlertBar extends BaseComponent {
 	}
 
 	destroy(): void {
+		this.#resizeObserver?.disconnect();
+		this.#resizeObserver = null;
+		cancelAnimationFrame(this.#resizeFrame);
 		this.unbindEvents();
 		this.removeIcon();
 		this.removeCloseButton();
@@ -94,7 +92,7 @@ export default class AlertBar extends BaseComponent {
 			this.#hasClose = Boolean(payload.hasClose);
 		}
 		if (payload.severity !== undefined) {
-			this.#severity = resolveSeverity(payload.severity);
+			this.#severity = resolveSemanticSeverity(payload.severity);
 		}
 		if (payload.shape !== undefined) {
 			this.#shape = resolveShapeType(payload.shape);
@@ -133,12 +131,65 @@ export default class AlertBar extends BaseComponent {
 		this.buildIcon();
 		this.placeActions();
 		this.buildCloseButton();
+		this.observeSize();
+		this.updateStacked();
+	}
+
+	/** Re-checks the stacked layout when the bar or its Actions change size. */
+	private observeSize(): void {
+		this.#resizeObserver ??= new ResizeObserver(() => {
+			// Next frame, so toggling `data-stacked` (which changes the bar's height) cannot loop inside the callback.
+			cancelAnimationFrame(this.#resizeFrame);
+			this.#resizeFrame = requestAnimationFrame(() => this.updateStacked());
+		});
+		this.#resizeObserver.disconnect();
+		this.#resizeObserver.observe(this.widgetEl);
+		if (this.#actionsEl) {
+			this.#resizeObserver.observe(this.#actionsEl);
+		}
+	}
+
+	/**
+	 * Sets `data-stacked` when the icon, Content (at `MIN_CONTENT_WIDTH`, or less if its text is shorter), Actions and the close button
+	 * do not fit on one line. Actions keep their natural width in both layouts, so the result is stable.
+	 */
+	private updateStacked(): void {
+		const host = this.widgetEl;
+		if (!host?.isConnected) return;
+
+		const actionsWidth = this.#actionsEl?.isConnected ? this.#actionsEl.getBoundingClientRect().width : 0;
+		if (!actionsWidth) {
+			host.dataset.stacked = 'false';
+			return;
+		}
+
+		const style = getComputedStyle(host);
+		const gap = parseFloat(style.columnGap) || 0;
+		const available = host.clientWidth - (parseFloat(style.paddingLeft) || 0) - (parseFloat(style.paddingRight) || 0);
+		const fixed = [this.#iconEl, this.#closeEl].reduce((sum, el) => (el?.isConnected ? sum + el.getBoundingClientRect().width + gap : sum), 0);
+		// Short messages only need their own width, so an `auto` width bar does not stack for nothing.
+		const contentWidth = Math.min(MIN_CONTENT_WIDTH, this.measureContentWidth());
+
+		host.dataset.stacked = available < fixed + contentWidth + gap + actionsWidth ? 'true' : 'false';
+	}
+
+	/** Width of Content on one line, measured by briefly sizing it to `max-content`. */
+	private measureContentWidth(): number {
+		const content = this.#contentEl;
+		if (!content?.isConnected) return 0;
+
+		const previous = content.style.cssText;
+		content.style.flex = 'none';
+		content.style.width = 'max-content';
+		const width = content.getBoundingClientRect().width;
+		content.style.cssText = previous;
+		return width;
 	}
 
 	private buildIcon(): void {
 		if (!this.#contentEl) return;
 
-		const appearance = getAlertAppearance(`alert-${this.#severity}`);
+		const icon = getSeverityIcon(this.#severity);
 
 		if (!this.#iconEl?.isConnected) {
 			this.#iconEl = document.createElement('span');
@@ -146,7 +197,7 @@ export default class AlertBar extends BaseComponent {
 			this.#iconEl.setAttribute('aria-hidden', 'true');
 		}
 
-		this.#iconEl.innerHTML = Helpers.placeIcon(appearance.icon, this.#size);
+		this.#iconEl.innerHTML = Helpers.placeIcon(icon, this.#size);
 		this.#iconEl.querySelector('.svg-icon')?.setAttribute('aria-hidden', 'true');
 		this.#contentEl.before(this.#iconEl);
 	}

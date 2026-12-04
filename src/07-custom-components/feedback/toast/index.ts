@@ -1,16 +1,6 @@
 import Helpers from '@utils/helpers';
-import { getAlertAppearance } from '@utils/alert';
+import { getSeverityIcon, resolveSemanticSeverity, type SemanticSeverity } from '@utils/severity';
 import { tmplToastMessage } from './templates';
-
-/** `SapphireSeverity` ids with an alert appearance. `default` and unknown values fall back to `info`. */
-type ToastSeverity = 'info' | 'success' | 'warning' | 'error';
-
-const SEVERITIES: readonly ToastSeverity[] = ['info', 'success', 'warning', 'error'];
-
-function resolveSeverity(value: string | null | undefined): ToastSeverity {
-	const normalized = (value ?? '').trim().toLowerCase() as ToastSeverity;
-	return SEVERITIES.includes(normalized) ? normalized : 'info';
-}
 
 export interface IToastMessage {
 	body: string;
@@ -32,7 +22,7 @@ export default class Toast {
 	createToastNotification(message: IToastMessage): void {
 		message.id = ++this.nextId;
 
-		message.severity = resolveSeverity(message.severity);
+		message.severity = resolveSemanticSeverity(message.severity);
 
 		this.list.push(message);
 		this.addToastMessage(message);
@@ -71,7 +61,7 @@ export default class Toast {
 		}
 
 		const toastMessageIcon = toastMessage.querySelector('.toast-notification-content-icon') as HTMLElement;
-		toastMessageIcon.innerHTML = Helpers.placeIcon(getAlertAppearance(`alert-${message.severity}`).icon, 'm');
+		toastMessageIcon.innerHTML = Helpers.placeIcon(getSeverityIcon(message.severity as SemanticSeverity), 'm');
 
 		this.elToastContainer.prepend(toastMessage);
 		this.updateCloseAllVisibility();

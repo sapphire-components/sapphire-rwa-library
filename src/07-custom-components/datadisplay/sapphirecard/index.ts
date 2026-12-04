@@ -1,5 +1,6 @@
 import { BaseComponent, type BaseComponentInit } from '@core/base';
 import Helpers from '@utils/helpers';
+import { resolveSapphireSeverity, type SapphireSeverity } from '@utils/severity';
 
 interface ISapphireCardConfig {
 	HasExpandable: boolean;
@@ -13,10 +14,6 @@ interface ISapphireCardConfig {
 type SapphireCardDensity = 'dense' | 'compact' | 'default' | 'comfortable';
 
 const DENSITIES: readonly SapphireCardDensity[] = ['dense', 'compact', 'default', 'comfortable'];
-
-type SapphireCardSeverity = 'default' | 'info' | 'success' | 'warning' | 'error';
-
-const SEVERITIES: readonly SapphireCardSeverity[] = ['default', 'info', 'success', 'warning', 'error'];
 
 type SapphireCardStatus = 'default' | 'active' | 'inactive' | 'onhold' | 'discontinued' | 'pending';
 
@@ -33,7 +30,7 @@ interface ISapphireCard extends BaseComponentInit {
 	enabled: boolean;
 	height: number;
 	maxHeight: number;
-	severity: SapphireCardSeverity;
+	severity: SapphireSeverity;
 	status: SapphireCardStatus;
 	theme: string;
 }
@@ -58,7 +55,7 @@ export default class SapphireCard extends BaseComponent {
 	private isSelected = false;
 	private maxHeight = 0;
 	private missingHeaderWarned = false;
-	private severity: SapphireCardSeverity = 'default';
+	private severity: SapphireSeverity = 'default';
 	private status: SapphireCardStatus = 'default';
 	private theme = '';
 
@@ -146,7 +143,7 @@ export default class SapphireCard extends BaseComponent {
 			this.maxHeight = this.readSize(payload.maxHeight);
 		}
 		if (payload.severity !== undefined) {
-			this.severity = this.readOption(payload.severity, SEVERITIES);
+			this.severity = resolveSapphireSeverity(payload.severity);
 		}
 		if (payload.status !== undefined) {
 			this.status = this.readOption(payload.status, STATUSES);

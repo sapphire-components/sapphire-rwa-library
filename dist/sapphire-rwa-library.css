@@ -1,4 +1,4 @@
-/*!  SapphireRWALibrary PROD v0.6.166 2026-12-04T16:58:52.913Z */
+/*!  SapphireRWALibrary PROD v0.6.167 2026-12-04T18:20:47.233Z */
 a:focus-visible,
 select:focus-visible,
 textarea:focus-visible,
@@ -8743,13 +8743,16 @@ div[data-block$=AlertBar] {
 }
 
 .alertbar {
-  --iconcolor: var(--color-neutral-0);
-  align-items: flex-start;
+  --alertbar-close-inset: 4px;
+  --alertbar-gap: 16px;
+  --alertbar-icon-size: 24px;
+  --iconcolor: currentColor;
+  align-items: first baseline;
   border: 1px solid transparent;
   border-radius: 8px;
   color: var(--color-neutral-0);
+  column-gap: var(--alertbar-gap);
   display: flex;
-  gap: 16px;
   padding: var(--space-base);
   position: relative;
   width: 100%;
@@ -8765,10 +8768,15 @@ div[data-block$=AlertBar] {
 .alertbar .svg-icon[data-size] {
   color: var(--color-neutral-0);
 }
+.alertbar-icon::before,
+.alertbar .alertbar-close::before {
+  content: "\200b" / "";
+  width: 0;
+}
 .alertbar-icon {
-  display: grid;
+  align-items: center;
+  display: inline-flex;
   flex: 0 0 auto;
-  place-items: center;
 }
 .alertbar-content {
   flex: 1 1 auto;
@@ -8783,17 +8791,17 @@ div[data-block$=AlertBar] {
 .alertbar-actions:empty {
   display: none;
 }
-.alertbar-close:focus-visible {
+.alertbar .alertbar-close:focus-visible {
   box-shadow: inset 0 0 0 2px var(--color-primary-dark);
   outline: none;
 }
 @media (forced-colors: active) {
-  .alertbar-close:focus-visible {
+  .alertbar .alertbar-close:focus-visible {
     outline: 2px solid CanvasText;
     outline-offset: -2px;
   }
 }
-.alertbar-close {
+.alertbar .alertbar-close {
   align-items: center;
   background: transparent;
   border: none;
@@ -8802,24 +8810,47 @@ div[data-block$=AlertBar] {
   cursor: pointer;
   display: inline-flex;
   flex: 0 0 auto;
+  font-size: inherit;
+  gap: 0;
   height: 24px;
-  inset-block-start: var(--space-s);
-  inset-inline-end: var(--space-s);
+  line-height: inherit;
   justify-content: center;
+  min-height: 24px;
+  min-width: 24px;
   padding: 0;
-  position: absolute;
   width: 24px;
-  z-index: 1;
 }
-.alertbar-close:hover:not(:disabled) {
-  opacity: 0.8;
+.alertbar .alertbar-close:hover:not(:disabled) {
+  background-color: color-mix(in srgb, currentColor 12%, transparent);
 }
-.alertbar-close:disabled {
+.alertbar .alertbar-close:disabled {
   cursor: not-allowed;
   opacity: 0.45;
 }
+.alertbar[data-stacked=true] {
+  flex-wrap: wrap;
+  row-gap: 0;
+}
+.alertbar[data-stacked=true]::after {
+  content: "";
+  flex-basis: 100%;
+  height: 0;
+  order: 2;
+}
+.alertbar[data-stacked=true] .alertbar-content {
+  flex-basis: 0;
+}
+.alertbar[data-stacked=true] .alertbar-close {
+  order: 1;
+}
+.alertbar[data-stacked=true] .alertbar-actions {
+  flex-wrap: wrap;
+  margin-block-start: var(--space-s);
+  margin-inline-start: calc(var(--alertbar-icon-size) + var(--alertbar-gap));
+  order: 3;
+}
 .alertbar[data-hasclose=true] {
-  padding-inline-end: 40px;
+  padding-inline-end: calc(var(--space-base) - var(--alertbar-close-inset));
 }
 .alertbar[data-shape=none] {
   border-radius: 0;
@@ -8847,7 +8878,6 @@ div[data-block$=AlertBar] {
   border-color: var(--color-error);
 }
 .alertbar[data-severity=warning] {
-  --iconcolor: var(--color-neutral-10);
   color: var(--color-neutral-10);
 }
 .alertbar[data-severity=warning] a,
@@ -8857,7 +8887,6 @@ div[data-block$=AlertBar] {
 .alertbar[data-severity=warning] button,
 .alertbar[data-severity=warning] .btn,
 .alertbar[data-severity=warning] .svg-icon {
-  --iconcolor: var(--color-neutral-10);
   color: var(--color-neutral-10);
 }
 .alertbar[data-theme~=light][data-severity=info] {
@@ -8873,11 +8902,16 @@ div[data-block$=AlertBar] {
 .alertbar[data-theme~=light][data-severity=warning] {
   background-color: var(--color-warning-light);
   border-color: var(--color-warning);
-  color: var(--color-warning-dark);
+  color: var(--color-neutral-10);
 }
 .alertbar[data-theme~=light][data-severity=warning] a,
 .alertbar[data-theme~=light][data-severity=warning] .btn,
 .alertbar[data-theme~=light][data-severity=warning] .svg-icon {
+  color: var(--color-neutral-10);
+}
+.alertbar[data-theme~=light][data-severity=warning] .alertbar-icon .svg-icon,
+.alertbar[data-theme~=light][data-severity=warning] .alertbar-close,
+.alertbar[data-theme~=light][data-severity=warning] .alertbar-close .svg-icon {
   color: var(--color-warning-dark);
 }
 .alertbar[data-theme~=light][data-severity=success] {
@@ -8901,28 +8935,55 @@ div[data-block$=AlertBar] {
   color: var(--color-error-dark);
 }
 
-.is-rtl .alertbar-close,
-[dir=rtl] .alertbar-close {
-  left: var(--space-s);
-  right: auto;
-}
-
-.is-rtl .alertbar[data-hasclose=true],
-[dir=rtl] .alertbar[data-hasclose=true] {
-  padding-left: calc(var(--space-base) + 24px);
-  padding-right: var(--space-base);
+.alertbar[data-size~=xs],
+.alertbar[data-size~=xs2] {
+  --alertbar-gap: var(--space-s);
+  --alertbar-icon-size: 12px;
 }
 
 .alertbar[data-size~=s] {
-  font-size: var(--font-size-base);
-  padding: 8px;
+  --alertbar-gap: var(--space-s);
+  --alertbar-icon-size: 16px;
+}
+
+.alertbar[data-size~=l] {
+  --alertbar-icon-size: 32px;
+}
+.alertbar[data-size~=l] .alertbar-close {
+  height: 28px;
+  min-height: 28px;
+  min-width: 28px;
+  width: 28px;
+}
+
+.alertbar[data-size^=xl] {
+  --alertbar-icon-size: 40px;
+}
+
+.alertbar[data-size~=s] {
+  padding: var(--space-s);
 }
 .alertbar[data-size~=s][data-hasclose=true] {
-  padding-inline-end: 32px;
+  padding-inline-end: calc(var(--space-s) - var(--alertbar-close-inset));
 }
 .alertbar[data-size~=s] .alertbar-close {
-  inset-block-start: 4px;
-  inset-inline-end: 4px;
+  height: 20px;
+  min-height: 20px;
+  min-width: 20px;
+  width: 20px;
+}
+
+.alertbar[data-shape=rounded] {
+  padding-inline: var(--space-m);
+}
+.alertbar[data-shape=rounded][data-hasclose=true] {
+  padding-inline-end: calc(var(--space-m) - var(--alertbar-close-inset));
+}
+.alertbar[data-shape=rounded][data-size~=s] {
+  padding-inline: var(--space-base);
+}
+.alertbar[data-shape=rounded][data-size~=s][data-hasclose=true] {
+  padding-inline-end: calc(var(--space-base) - var(--alertbar-close-inset));
 }
 
 .alertbar .btn-transparent {
