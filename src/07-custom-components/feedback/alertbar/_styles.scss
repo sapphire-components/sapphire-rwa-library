@@ -95,27 +95,27 @@ div[data-block$='AlertBar'] {
 		border-radius: 9999px;
 	}
 
-	&[data-type='alert-info'] {
+	&[data-severity='info'] {
 		background-color: var(--color-info);
 		border-color: var(--color-info);
 	}
 
-	&[data-type='alert-warning'] {
+	&[data-severity='warning'] {
 		background-color: var(--color-warning);
 		border-color: var(--color-warning);
 	}
 
-	&[data-type='alert-success'] {
+	&[data-severity='success'] {
 		background-color: var(--color-success);
 		border-color: var(--color-success);
 	}
 
-	&[data-type='alert-error'] {
+	&[data-severity='error'] {
 		background-color: var(--color-error);
 		border-color: var(--color-error);
 	}
 
-	&[data-type='alert-warning'] {
+	&[data-severity='warning'] {
 		--iconcolor: var(--color-neutral-10);
 		color: var(--color-neutral-10);
 
@@ -132,7 +132,7 @@ div[data-block$='AlertBar'] {
 	}
 
 	&[data-theme~='light'] {
-		&[data-type='alert-info'] {
+		&[data-severity='info'] {
 			background-color: var(--color-info-light);
 			border-color: var(--color-info);
 			color: var(--color-info-dark);
@@ -143,7 +143,7 @@ div[data-block$='AlertBar'] {
 			}
 		}
 
-		&[data-type='alert-warning'] {
+		&[data-severity='warning'] {
 			background-color: var(--color-warning-light);
 			border-color: var(--color-warning);
 			color: var(--color-warning-dark);
@@ -154,7 +154,7 @@ div[data-block$='AlertBar'] {
 			}
 		}
 
-		&[data-type='alert-success'] {
+		&[data-severity='success'] {
 			background-color: var(--color-success-light);
 			border-color: var(--color-success);
 			color: var(--color-success-dark);
@@ -165,7 +165,7 @@ div[data-block$='AlertBar'] {
 			}
 		}
 
-		&[data-type='alert-error'] {
+		&[data-severity='error'] {
 			background-color: var(--color-error-light);
 			border-color: var(--color-error);
 			color: var(--color-error-dark);

@@ -19,22 +19,22 @@ div[data-block$='Status'] {
 		min-width: 0;
 	}
 
-	&[data-type='alert-info'] {
+	&[data-severity='info'] {
 		--iconcolor: var(--color-info);
 		color: var(--color-info);
 	}
 
-	&[data-type='alert-warning'] {
+	&[data-severity='warning'] {
 		--iconcolor: var(--color-warning);
 		color: var(--color-warning);
 	}
 
-	&[data-type='alert-success'] {
+	&[data-severity='success'] {
 		--iconcolor: var(--color-success);
 		color: var(--color-success);
 	}
 
-	&[data-type='alert-error'] {
+	&[data-severity='error'] {
 		--iconcolor: var(--color-error);
 		color: var(--color-error);
 	}

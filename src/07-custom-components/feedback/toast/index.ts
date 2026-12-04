@@ -1,14 +1,24 @@
 import Helpers from '@utils/helpers';
-import { getAlertAppearance, resolveAlertType, type AlertType } from '@utils/alert';
+import { getAlertAppearance } from '@utils/alert';
 import { tmplToastMessage } from './templates';
+
+/** `SapphireSeverity` ids with an alert appearance. `default` and unknown values fall back to `info`. */
+type ToastSeverity = 'info' | 'success' | 'warning' | 'error';
+
+const SEVERITIES: readonly ToastSeverity[] = ['info', 'success', 'warning', 'error'];
+
+function resolveSeverity(value: string | null | undefined): ToastSeverity {
+	const normalized = (value ?? '').trim().toLowerCase() as ToastSeverity;
+	return SEVERITIES.includes(normalized) ? normalized : 'info';
+}
 
 export interface IToastMessage {
 	body: string;
 	hasClose: boolean;
 	id: number;
+	severity: string;
 	timeToLive: number;
 	title: string;
-	type: AlertType;
 }
 
 export default class Toast {
@@ -22,7 +32,7 @@ export default class Toast {
 	createToastNotification(message: IToastMessage): void {
 		message.id = ++this.nextId;
 
-		message.type = resolveAlertType(message.type);
+		message.severity = resolveSeverity(message.severity);
 
 		this.list.push(message);
 		this.addToastMessage(message);
@@ -50,7 +60,7 @@ export default class Toast {
 		let toastMessageClose = fragment.querySelector('.toast-notification-content-close') as HTMLElement;
 
 		toastMessage.setAttribute('data-id', String(message.id));
-		toastMessage.setAttribute('data-type', message.type);
+		toastMessage.setAttribute('data-severity', message.severity);
 		toastMessage.style.setProperty('--time-to-live', `${message.timeToLive}s`);
 		toastMessageTitle.innerText = message.title || '';
 		toastMessageBody.innerHTML = message.body;
@@ -61,7 +71,7 @@ export default class Toast {
 		}
 
 		const toastMessageIcon = toastMessage.querySelector('.toast-notification-content-icon') as HTMLElement;
-		toastMessageIcon.innerHTML = Helpers.placeIcon(getAlertAppearance(message.type).icon, 'm');
+		toastMessageIcon.innerHTML = Helpers.placeIcon(getAlertAppearance(`alert-${message.severity}`).icon, 'm');
 
 		this.elToastContainer.prepend(toastMessage);
 		this.updateCloseAllVisibility();

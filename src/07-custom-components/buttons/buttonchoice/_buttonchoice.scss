@@ -52,8 +52,8 @@ div[data-block$='ButtonChoice'].buttonchoice,
 		min-width: 0;
 	}
 
-	&[data-type] .buttonchoice-wrapper:focus-visible,
-	&[data-type][data-isselected='true'] .buttonchoice-wrapper:focus-visible {
+	&[data-severity] .buttonchoice-wrapper:focus-visible,
+	&[data-severity][data-isselected='true'] .buttonchoice-wrapper:focus-visible {
 		/* Beats later variant box-shadows so the inset stroke survives selected and alert states. */
 		box-shadow:
 			inset 0 0 0 1px var(--btn-ring),
@@ -103,7 +103,7 @@ div[data-block$='ButtonChoice'].buttonchoice,
 	}
 }
 
-.buttonchoice[data-enabled='false'][data-type] {
+.buttonchoice[data-enabled='false'][data-severity] {
 	cursor: not-allowed;
 	.buttonchoice-wrapper {
 		--btn-focus: var(--color-primary-dark) !important;

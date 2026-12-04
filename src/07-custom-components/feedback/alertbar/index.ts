@@ -1,7 +1,17 @@
 import Helpers from '@utils/helpers';
-import { AlertTypes, getAlertAppearance, resolveAlertType, type AlertType } from '@utils/alert';
+import { getAlertAppearance } from '@utils/alert';
 import { BaseComponent, type BaseComponentInit } from '@core/base';
 import { resolveShapeType, ShapeTypes, type ShapeType } from '@utils/shape';
+
+/** `SapphireSeverity` ids with an alert appearance. `default` and unknown values fall back to `info`. */
+type AlertBarSeverity = 'info' | 'success' | 'warning' | 'error';
+
+const SEVERITIES: readonly AlertBarSeverity[] = ['info', 'success', 'warning', 'error'];
+
+function resolveSeverity(value: string | null | undefined): AlertBarSeverity {
+	const normalized = (value ?? '').trim().toLowerCase() as AlertBarSeverity;
+	return SEVERITIES.includes(normalized) ? normalized : 'info';
+}
 
 export interface IAlertBar extends BaseComponentInit {
 	actions: {
@@ -9,10 +19,10 @@ export interface IAlertBar extends BaseComponentInit {
 	};
 	enabled: boolean;
 	hasClose: boolean;
+	severity: string;
 	shape: ShapeType;
 	size: string;
 	theme: string;
-	type: AlertType;
 }
 
 export default class AlertBar extends BaseComponent {
@@ -23,10 +33,10 @@ export default class AlertBar extends BaseComponent {
 	#enabled = true;
 	#hasClose = false;
 	#iconEl: HTMLElement | null = null;
+	#severity: AlertBarSeverity = 'info';
 	#shape: ShapeType = ShapeTypes.Rounded;
 	#size = 'm';
 	#theme = '';
-	#type: AlertType = AlertTypes.Info;
 
 	private readonly onCloseClick = (event: MouseEvent): void => {
 		event.preventDefault();
@@ -83,6 +93,9 @@ export default class AlertBar extends BaseComponent {
 		if (payload.hasClose !== undefined) {
 			this.#hasClose = Boolean(payload.hasClose);
 		}
+		if (payload.severity !== undefined) {
+			this.#severity = resolveSeverity(payload.severity);
+		}
 		if (payload.shape !== undefined) {
 			this.#shape = resolveShapeType(payload.shape);
 		}
@@ -91,9 +104,6 @@ export default class AlertBar extends BaseComponent {
 		}
 		if (payload.theme !== undefined) {
 			this.#theme = payload.theme ?? '';
-		}
-		if (payload.type !== undefined) {
-			this.#type = resolveAlertType(payload.type);
 		}
 	}
 
@@ -111,9 +121,9 @@ export default class AlertBar extends BaseComponent {
 		const host = this.widgetEl;
 		host.dataset.enabled = this.#enabled ? 'true' : 'false';
 		host.dataset.hasclose = this.#hasClose ? 'true' : 'false';
+		host.dataset.severity = this.#severity;
 		host.dataset.shape = this.#shape;
 		host.dataset.size = this.#size;
-		host.dataset.type = this.#type;
 		if (this.#theme) {
 			host.dataset.theme = this.#theme;
 		} else {
@@ -128,7 +138,7 @@ export default class AlertBar extends BaseComponent {
 	private buildIcon(): void {
 		if (!this.#contentEl) return;
 
-		const appearance = getAlertAppearance(this.#type);
+		const appearance = getAlertAppearance(`alert-${this.#severity}`);
 
 		if (!this.#iconEl?.isConnected) {
 			this.#iconEl = document.createElement('span');

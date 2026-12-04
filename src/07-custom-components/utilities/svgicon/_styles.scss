@@ -1,9 +1,5 @@
 @use '../../../01-foundations/colors' as *;
 
-div[data-block$='SVGIcon'] {
-	display: contents;
-}
-
 .svg-icon {
 	align-items: center;
 	display: inline-flex;

@@ -1,7 +1,16 @@
 import Helpers from '@utils/helpers';
-import { isAlertType, type AlertType } from '@utils/alert';
 import { BaseComponent, type BaseComponentInit } from '@core/base';
 import { ValidationMessage } from '@utils/validation-message';
+
+/** `SapphireSeverity` ids. `default` keeps the regular colours. */
+type ButtonChoiceSeverity = 'default' | 'info' | 'success' | 'warning' | 'error';
+
+const SEVERITIES: readonly ButtonChoiceSeverity[] = ['default', 'info', 'success', 'warning', 'error'];
+
+function resolveSeverity(value: string | null | undefined): ButtonChoiceSeverity {
+	const normalized = (value ?? '').trim().toLowerCase() as ButtonChoiceSeverity;
+	return SEVERITIES.includes(normalized) ? normalized : 'default';
+}
 
 export interface IButtonChoice extends BaseComponentInit {
 	actions: {
@@ -13,7 +22,7 @@ export interface IButtonChoice extends BaseComponentInit {
 	groupName: string;
 	isSelected: boolean;
 	isValid: boolean;
-	type: AlertType | '' | null;
+	severity: string | null;
 	validationMessage: string;
 }
 
@@ -35,7 +44,7 @@ export default class ButtonChoice extends BaseComponent {
 	#isValid = true;
 	#validationMessage = '';
 	#validationMessageCtrl!: ValidationMessage;
-	#type: AlertType | '' = '';
+	#severity: ButtonChoiceSeverity = 'default';
 	#wrapperEl!: HTMLElement;
 	buttonChoiceContentEl!: HTMLElement;
 
@@ -166,8 +175,8 @@ export default class ButtonChoice extends BaseComponent {
 		if (payload.validationMessage !== undefined) {
 			this.#validationMessage = String(payload.validationMessage ?? '');
 		}
-		if (payload.type !== undefined) {
-			this.#type = payload.type && isAlertType(payload.type) ? payload.type : '';
+		if (payload.severity !== undefined) {
+			this.#severity = resolveSeverity(payload.severity);
 		}
 
 		this.reflectState();
@@ -225,7 +234,7 @@ export default class ButtonChoice extends BaseComponent {
 		this.widgetEl.dataset.allowunselect = this.#allowUnselect ? 'true' : 'false';
 		this.widgetEl.dataset.groupname = this.#groupName;
 		this.widgetEl.dataset.isvalid = this.#isValid ? 'true' : 'false';
-		this.widgetEl.dataset.type = this.#type;
+		this.widgetEl.dataset.severity = this.#severity;
 	}
 
 	private currentIconName(): string {

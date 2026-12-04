@@ -1,4 +1,4 @@
-/*!  SapphireRWALibrary PROD v0.6.165 2026-12-03T17:53:21.911Z */
+/*!  SapphireRWALibrary PROD v0.6.166 2026-12-04T16:58:52.913Z */
 a:focus-visible,
 select:focus-visible,
 textarea:focus-visible,
@@ -7000,17 +7000,17 @@ div[data-block$=ButtonChoice].buttonchoice-content,
 .buttonchoice-content {
   min-width: 0;
 }
-div[data-block$=ButtonChoice].buttonchoice[data-type] .buttonchoice-wrapper:focus-visible, div[data-block$=ButtonChoice].buttonchoice[data-type][data-isselected=true] .buttonchoice-wrapper:focus-visible,
-.buttonchoice[data-type] .buttonchoice-wrapper:focus-visible,
-.buttonchoice[data-type][data-isselected=true] .buttonchoice-wrapper:focus-visible {
+div[data-block$=ButtonChoice].buttonchoice[data-severity] .buttonchoice-wrapper:focus-visible, div[data-block$=ButtonChoice].buttonchoice[data-severity][data-isselected=true] .buttonchoice-wrapper:focus-visible,
+.buttonchoice[data-severity] .buttonchoice-wrapper:focus-visible,
+.buttonchoice[data-severity][data-isselected=true] .buttonchoice-wrapper:focus-visible {
   /* Beats later variant box-shadows so the inset stroke survives selected and alert states. */
   box-shadow: inset 0 0 0 1px var(--btn-ring), inset 0 0 0 3px var(--btn-focus), inset 0 0 0 4px var(--btn-focus-inner);
   outline: none;
 }
 @media (forced-colors: active) {
-  div[data-block$=ButtonChoice].buttonchoice[data-type] .buttonchoice-wrapper:focus-visible, div[data-block$=ButtonChoice].buttonchoice[data-type][data-isselected=true] .buttonchoice-wrapper:focus-visible,
-  .buttonchoice[data-type] .buttonchoice-wrapper:focus-visible,
-  .buttonchoice[data-type][data-isselected=true] .buttonchoice-wrapper:focus-visible {
+  div[data-block$=ButtonChoice].buttonchoice[data-severity] .buttonchoice-wrapper:focus-visible, div[data-block$=ButtonChoice].buttonchoice[data-severity][data-isselected=true] .buttonchoice-wrapper:focus-visible,
+  .buttonchoice[data-severity] .buttonchoice-wrapper:focus-visible,
+  .buttonchoice[data-severity][data-isselected=true] .buttonchoice-wrapper:focus-visible {
     outline: 2px solid CanvasText;
     outline-offset: -3px;
   }
@@ -7075,10 +7075,10 @@ div[data-block$=ButtonChoice].buttonchoice[data-type] .buttonchoice-wrapper:focu
   color: var(--color-neutral-0);
 }
 
-.buttonchoice[data-enabled=false][data-type] {
+.buttonchoice[data-enabled=false][data-severity] {
   cursor: not-allowed;
 }
-.buttonchoice[data-enabled=false][data-type] .buttonchoice-wrapper {
+.buttonchoice[data-enabled=false][data-severity] .buttonchoice-wrapper {
   --btn-focus: var(--color-primary-dark) !important;
   --btn-focus-inner: transparent !important;
   --btn-ring: var(--color-border) !important;
@@ -7087,7 +7087,7 @@ div[data-block$=ButtonChoice].buttonchoice[data-type] .buttonchoice-wrapper:focu
   color: var(--color-text-disabled) !important;
   pointer-events: none !important;
 }
-.buttonchoice[data-enabled=false][data-type] .buttonchoice-wrapper .svg-icon[data-size] {
+.buttonchoice[data-enabled=false][data-severity] .buttonchoice-wrapper .svg-icon[data-size] {
   color: var(--color-text-disabled) !important;
 }
 
@@ -7109,14 +7109,14 @@ div[data-block$=ButtonChoice].buttonchoice[data-type] .buttonchoice-wrapper:focu
 .buttonchoice[data-theme=hide-icon] .buttonchoice-icon {
   display: none;
 }
-.buttonchoice[data-type=alert-info] .buttonchoice-wrapper {
+.buttonchoice[data-severity=info] .buttonchoice-wrapper {
   --btn-ring: var(--color-info);
   background-color: var(--color-info-light);
   box-shadow: inset 0 0 0 1px var(--btn-ring);
   color: var(--color-text);
 }
 
-.buttonchoice[data-type=alert-info][data-isselected=true] .buttonchoice-wrapper {
+.buttonchoice[data-severity=info][data-isselected=true] .buttonchoice-wrapper {
   --btn-focus: var(--color-neutral-0);
   --btn-focus-inner: var(--color-info-dark);
   --btn-ring: var(--color-info);
@@ -7125,14 +7125,14 @@ div[data-block$=ButtonChoice].buttonchoice[data-type] .buttonchoice-wrapper:focu
   color: var(--color-neutral-0);
 }
 
-.buttonchoice[data-type=alert-success] .buttonchoice-wrapper {
+.buttonchoice[data-severity=success] .buttonchoice-wrapper {
   --btn-ring: var(--color-success);
   background-color: var(--color-success-light);
   box-shadow: inset 0 0 0 1px var(--btn-ring);
   color: var(--color-text);
 }
 
-.buttonchoice[data-type=alert-success][data-isselected=true] .buttonchoice-wrapper {
+.buttonchoice[data-severity=success][data-isselected=true] .buttonchoice-wrapper {
   --btn-focus: var(--color-neutral-0);
   --btn-focus-inner: var(--color-success-dark);
   --btn-ring: var(--color-success);
@@ -7141,14 +7141,14 @@ div[data-block$=ButtonChoice].buttonchoice[data-type] .buttonchoice-wrapper:focu
   color: var(--color-neutral-0);
 }
 
-.buttonchoice[data-type=alert-warning] .buttonchoice-wrapper {
+.buttonchoice[data-severity=warning] .buttonchoice-wrapper {
   --btn-ring: var(--color-warning);
   background-color: var(--color-warning-light);
   box-shadow: inset 0 0 0 1px var(--btn-ring);
   color: var(--color-text);
 }
 
-.buttonchoice[data-type=alert-warning][data-isselected=true] .buttonchoice-wrapper {
+.buttonchoice[data-severity=warning][data-isselected=true] .buttonchoice-wrapper {
   --btn-focus: var(--color-neutral-0);
   --btn-focus-inner: var(--color-warning-dark);
   --btn-ring: var(--color-warning);
@@ -7157,14 +7157,14 @@ div[data-block$=ButtonChoice].buttonchoice[data-type] .buttonchoice-wrapper:focu
   color: var(--color-neutral-0);
 }
 
-.buttonchoice[data-type=alert-error] .buttonchoice-wrapper {
+.buttonchoice[data-severity=error] .buttonchoice-wrapper {
   --btn-ring: var(--color-error);
   background-color: var(--color-error-light);
   box-shadow: inset 0 0 0 1px var(--btn-ring);
   color: var(--color-text);
 }
 
-.buttonchoice[data-type=alert-error][data-isselected=true] .buttonchoice-wrapper {
+.buttonchoice[data-severity=error][data-isselected=true] .buttonchoice-wrapper {
   --btn-focus: var(--color-neutral-0);
   --btn-focus-inner: var(--color-error-dark);
   --btn-ring: var(--color-error);
@@ -8830,74 +8830,74 @@ div[data-block$=AlertBar] {
 .alertbar[data-shape=rounded] {
   border-radius: 9999px;
 }
-.alertbar[data-type=alert-info] {
+.alertbar[data-severity=info] {
   background-color: var(--color-info);
   border-color: var(--color-info);
 }
-.alertbar[data-type=alert-warning] {
+.alertbar[data-severity=warning] {
   background-color: var(--color-warning);
   border-color: var(--color-warning);
 }
-.alertbar[data-type=alert-success] {
+.alertbar[data-severity=success] {
   background-color: var(--color-success);
   border-color: var(--color-success);
 }
-.alertbar[data-type=alert-error] {
+.alertbar[data-severity=error] {
   background-color: var(--color-error);
   border-color: var(--color-error);
 }
-.alertbar[data-type=alert-warning] {
+.alertbar[data-severity=warning] {
   --iconcolor: var(--color-neutral-10);
   color: var(--color-neutral-10);
 }
-.alertbar[data-type=alert-warning] a,
-.alertbar[data-type=alert-warning] a:hover,
-.alertbar[data-type=alert-warning] a:focus,
-.alertbar[data-type=alert-warning] a:active,
-.alertbar[data-type=alert-warning] button,
-.alertbar[data-type=alert-warning] .btn,
-.alertbar[data-type=alert-warning] .svg-icon {
+.alertbar[data-severity=warning] a,
+.alertbar[data-severity=warning] a:hover,
+.alertbar[data-severity=warning] a:focus,
+.alertbar[data-severity=warning] a:active,
+.alertbar[data-severity=warning] button,
+.alertbar[data-severity=warning] .btn,
+.alertbar[data-severity=warning] .svg-icon {
   --iconcolor: var(--color-neutral-10);
   color: var(--color-neutral-10);
 }
-.alertbar[data-theme~=light][data-type=alert-info] {
+.alertbar[data-theme~=light][data-severity=info] {
   background-color: var(--color-info-light);
   border-color: var(--color-info);
   color: var(--color-info-dark);
 }
-.alertbar[data-theme~=light][data-type=alert-info] a,
-.alertbar[data-theme~=light][data-type=alert-info] .btn,
-.alertbar[data-theme~=light][data-type=alert-info] .svg-icon {
+.alertbar[data-theme~=light][data-severity=info] a,
+.alertbar[data-theme~=light][data-severity=info] .btn,
+.alertbar[data-theme~=light][data-severity=info] .svg-icon {
   color: var(--color-info-dark);
 }
-.alertbar[data-theme~=light][data-type=alert-warning] {
+.alertbar[data-theme~=light][data-severity=warning] {
   background-color: var(--color-warning-light);
   border-color: var(--color-warning);
   color: var(--color-warning-dark);
 }
-.alertbar[data-theme~=light][data-type=alert-warning] a,
-.alertbar[data-theme~=light][data-type=alert-warning] .btn,
-.alertbar[data-theme~=light][data-type=alert-warning] .svg-icon {
+.alertbar[data-theme~=light][data-severity=warning] a,
+.alertbar[data-theme~=light][data-severity=warning] .btn,
+.alertbar[data-theme~=light][data-severity=warning] .svg-icon {
   color: var(--color-warning-dark);
 }
-.alertbar[data-theme~=light][data-type=alert-success] {
+.alertbar[data-theme~=light][data-severity=success] {
   background-color: var(--color-success-light);
   border-color: var(--color-success);
   color: var(--color-success-dark);
 }
-.alertbar[data-theme~=light][data-type=alert-success] a,
-.alertbar[data-theme~=light][data-type=alert-success] .btn,
-.alertbar[data-theme~=light][data-type=alert-success] .svg-icon {
+.alertbar[data-theme~=light][data-severity=success] a,
+.alertbar[data-theme~=light][data-severity=success] .btn,
+.alertbar[data-theme~=light][data-severity=success] .svg-icon {
   color: var(--color-success-dark);
 }
-.alertbar[data-theme~=light][data-type=alert-error] {
+.alertbar[data-theme~=light][data-severity=error] {
   background-color: var(--color-error-light);
   border-color: var(--color-error);
   color: var(--color-error-dark);
 }
-.alertbar[data-theme~=light][data-type=alert-error] a,
-.alertbar[data-theme~=light][data-type=alert-error] .btn,
-.alertbar[data-theme~=light][data-type=alert-error] .svg-icon {
+.alertbar[data-theme~=light][data-severity=error] a,
+.alertbar[data-theme~=light][data-severity=error] .btn,
+.alertbar[data-theme~=light][data-severity=error] .svg-icon {
   color: var(--color-error-dark);
 }
 
@@ -9216,19 +9216,19 @@ div[data-block$=Status] {
 .status-label {
   min-width: 0;
 }
-.status[data-type=alert-info] {
+.status[data-severity=info] {
   --iconcolor: var(--color-info);
   color: var(--color-info);
 }
-.status[data-type=alert-warning] {
+.status[data-severity=warning] {
   --iconcolor: var(--color-warning);
   color: var(--color-warning);
 }
-.status[data-type=alert-success] {
+.status[data-severity=success] {
   --iconcolor: var(--color-success);
   color: var(--color-success);
 }
-.status[data-type=alert-error] {
+.status[data-severity=error] {
   --iconcolor: var(--color-error);
   color: var(--color-error);
 }
@@ -9272,28 +9272,28 @@ div[data-block$=Status] {
     width: 100%;
   }
 }
-.toast-notification[data-type=alert-info] {
+.toast-notification[data-severity=info] {
   background-color: var(--color-info);
 }
-.toast-notification[data-type=alert-info] .toast-notification-progress {
+.toast-notification[data-severity=info] .toast-notification-progress {
   background-color: var(--color-info-dark);
 }
-.toast-notification[data-type=alert-error] {
+.toast-notification[data-severity=error] {
   background-color: var(--color-error);
 }
-.toast-notification[data-type=alert-error] .toast-notification-progress {
+.toast-notification[data-severity=error] .toast-notification-progress {
   background-color: var(--color-error-dark);
 }
-.toast-notification[data-type=alert-success] {
+.toast-notification[data-severity=success] {
   background-color: var(--color-success);
 }
-.toast-notification[data-type=alert-success] .toast-notification-progress {
+.toast-notification[data-severity=success] .toast-notification-progress {
   background-color: var(--color-success-dark);
 }
-.toast-notification[data-type=alert-warning] {
+.toast-notification[data-severity=warning] {
   background-color: var(--color-warning);
 }
-.toast-notification[data-type=alert-warning] .toast-notification-progress {
+.toast-notification[data-severity=warning] .toast-notification-progress {
   background-color: var(--color-warning-dark);
 }
 .toast {
@@ -13367,10 +13367,6 @@ div[data-block$=Country] {
 
 .border-transparent {
   border-color: transparent;
-}
-
-div[data-block$=SVGIcon] {
-  display: contents;
 }
 
 .svg-icon {

@@ -1,17 +1,27 @@
 import { BaseComponent, type BaseComponentInit } from '@core/base';
-import { AlertTypes, getAlertAppearance, resolveAlertType, type AlertType } from '@utils/alert';
+import { getAlertAppearance } from '@utils/alert';
 import Helpers from '@utils/helpers';
+
+/** `SapphireSeverity` ids with an alert appearance. `default` and unknown values fall back to `info`. */
+type StatusSeverity = 'info' | 'success' | 'warning' | 'error';
+
+const SEVERITIES: readonly StatusSeverity[] = ['info', 'success', 'warning', 'error'];
+
+function resolveSeverity(value: string | null | undefined): StatusSeverity {
+	const normalized = (value ?? '').trim().toLowerCase() as StatusSeverity;
+	return SEVERITIES.includes(normalized) ? normalized : 'info';
+}
 
 export interface IStatus extends BaseComponentInit {
 	label: string;
+	severity: string;
 	size: string;
-	type: AlertType;
 }
 
 export default class Status extends BaseComponent {
 	#label = '';
+	#severity: StatusSeverity = 'info';
 	#size: string = 'm';
-	#type: AlertType = AlertTypes.Info;
 
 	constructor(config: IStatus) {
 		super(config);
@@ -46,8 +56,8 @@ export default class Status extends BaseComponent {
 		if (payload.label !== undefined) {
 			this.#label = payload.label ?? '';
 		}
-		if (payload.type !== undefined) {
-			this.#type = resolveAlertType(payload.type);
+		if (payload.severity !== undefined) {
+			this.#severity = resolveSeverity(payload.severity);
 		}
 		if (payload.size !== undefined) {
 			this.#size = payload.size ?? 'm';
@@ -57,10 +67,10 @@ export default class Status extends BaseComponent {
 	private render(): void {
 		if (!this.widgetEl) return;
 
-		const appearance = getAlertAppearance(this.#type);
+		const appearance = getAlertAppearance(`alert-${this.#severity}`);
 
 		this.widgetEl.classList.add('status');
-		this.widgetEl.dataset.type = this.#type;
+		this.widgetEl.dataset.severity = this.#severity;
 		this.widgetEl.dataset.size = this.#size;
 		this.widgetEl.replaceChildren();
 
