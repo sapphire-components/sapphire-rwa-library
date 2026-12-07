@@ -25,6 +25,12 @@
 			height: var(--component-height-small);
 			min-height: var(--component-height-small);
 		}
+
+		&.xsmall {
+			font-size: var(--component-font-size-xsmall);
+			height: var(--component-height-xsmall);
+			min-height: var(--component-height-xsmall);
+		}
 	}
 }
 
@@ -34,6 +40,10 @@
 
 .dropdown-container:has(.dropdown-display.small):after {
 	top: calc(var(--component-height-small) / 2 - 6px);
+}
+
+.dropdown-container:has(.dropdown-display.xsmall):after {
+	top: calc(var(--component-height-xsmall) / 2 - 6px);
 }
 
 .dropdown-container > select.dropdown-display {

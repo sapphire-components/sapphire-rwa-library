@@ -92,9 +92,17 @@
 	}
 }
 
+/* Icon-only buttons are squares sized by the component height of their size class. */
 .btn-icon {
-	padding: 8px;
-	&.btn-xsmall {
-		padding: 4px;
+	height: var(--component-height-medium);
+	justify-content: center;
+	padding: 0;
+	width: var(--component-height-medium);
+	@each $class, $token in ('btn-xsmall', 'xsmall'), ('btn-small', 'small'), ('btn-large', 'large') {
+		&.#{$class} {
+			height: var(--component-height-#{$token});
+			min-height: var(--component-height-#{$token});
+			width: var(--component-height-#{$token});
+		}
 	}
 }

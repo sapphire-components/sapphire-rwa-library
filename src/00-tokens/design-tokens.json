@@ -102,18 +102,25 @@
 	},
 	"component": {
 		"font-size": {
-			"xsmall": "12px",
+			"xsmall": "11px",
 			"small": "13px",
 			"medium": "14px",
-			"large": "14px",
+			"large": "16px",
 			"xlarge": "16px"
 		},
 		"height": {
-			"xsmall": "28px",
-			"small": "32px",
+			"xsmall": "24px",
+			"small": "30px",
 			"medium": "36px",
 			"large": "44px",
 			"xlarge": "54px"
+		},
+		"padding-inline": {
+			"xsmall": "8px",
+			"small": "10px",
+			"medium": "12px",
+			"large": "16px",
+			"xlarge": "20px"
 		}
 	}
 }

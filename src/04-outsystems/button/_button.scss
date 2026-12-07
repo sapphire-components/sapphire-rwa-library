@@ -15,7 +15,7 @@
 	height: auto;
 	min-height: var(--component-height-medium);
 	padding-block: 0;
-	padding-inline: 12px;
+	padding-inline: var(--component-padding-inline-medium);
 
 	&:hover {
 		background-color: var(--color-neutral-1);

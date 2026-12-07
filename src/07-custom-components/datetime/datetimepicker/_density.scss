@@ -7,7 +7,7 @@
 	gap: 6px;
 	height: var(--component-height-small);
 	min-height: var(--component-height-small);
-	padding-inline: 10px;
+	padding-inline: var(--component-padding-inline-small);
 }
 
 .datetimepicker-panel[data-density='compact'] {
@@ -81,13 +81,13 @@
 	}
 }
 
-// dense (xs): 28px trigger, 12px type, 26px day cells.
+// dense (xs): 24px trigger, 11px type, 26px day cells.
 .datetimepicker[data-density='dense'] .datetimepicker-trigger {
 	font-size: var(--component-font-size-xsmall);
 	gap: 4px;
 	height: var(--component-height-xsmall);
 	min-height: var(--component-height-xsmall);
-	padding-inline: 8px;
+	padding-inline: var(--component-padding-inline-xsmall);
 
 	.svg-icon[data-size] svg {
 		height: 12px;
@@ -166,13 +166,13 @@
 	}
 }
 
-// comfortable (l): 44px trigger, 14px type, 40px day cells.
+// comfortable (l): 44px trigger, 16px type, 40px day cells.
 .datetimepicker[data-density='comfortable'] .datetimepicker-trigger {
 	font-size: var(--component-font-size-large);
 	gap: 8px;
 	height: var(--component-height-large);
 	min-height: var(--component-height-large);
-	padding-inline: 16px;
+	padding-inline: var(--component-padding-inline-large);
 
 	.svg-icon[data-size] svg {
 		height: 20px;

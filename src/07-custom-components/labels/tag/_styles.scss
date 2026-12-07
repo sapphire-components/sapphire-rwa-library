@@ -11,7 +11,7 @@ div[data-block$='Tag']:has(> .tag) {
 	--tag-height: var(--component-height-medium);
 	--tag-icon: 14px;
 	--tag-line: 1.3;
-	--tag-pad: 10px;
+	--tag-pad: var(--component-padding-inline-medium);
 	--iconcolor: currentColor;
 	/* Icon and chevron sit on the first line when the label wraps. */
 	align-items: flex-start;

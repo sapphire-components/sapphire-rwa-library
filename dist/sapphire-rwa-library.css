@@ -1,4 +1,4 @@
-/*!  SapphireRWALibrary PROD v0.6.168 2026-12-07T14:41:24.545Z */
+/*!  SapphireRWALibrary PROD v0.6.169 2026-12-07T18:21:47.086Z */
 a:focus-visible,
 select:focus-visible,
 textarea:focus-visible,
@@ -1296,16 +1296,21 @@ sub,
   --color-warning: #E9A100;
   --color-warning-dark: #AF7900;
   --color-warning-light: #FBECCC;
-  --component-font-size-large: 14px;
+  --component-font-size-large: 16px;
   --component-font-size-medium: 14px;
   --component-font-size-small: 13px;
   --component-font-size-xlarge: 16px;
-  --component-font-size-xsmall: 12px;
+  --component-font-size-xsmall: 11px;
   --component-height-large: 44px;
   --component-height-medium: 36px;
-  --component-height-small: 32px;
+  --component-height-small: 30px;
   --component-height-xlarge: 54px;
-  --component-height-xsmall: 28px;
+  --component-height-xsmall: 24px;
+  --component-padding-inline-large: 16px;
+  --component-padding-inline-medium: 12px;
+  --component-padding-inline-small: 10px;
+  --component-padding-inline-xlarge: 20px;
+  --component-padding-inline-xsmall: 8px;
   --focus-ring-outer: color-mix(in srgb, var(--color-primary) 35%, white);
   --font-size-base: 14px;
   --font-size-h1: 30px;
@@ -1360,7 +1365,7 @@ sub,
 }
 
 :dir(rtl) .configuration-selector {
-  inset-inline-start: -192px;
+  inset-inline-start: -184px;
 }
 :dir(rtl) .configuration-selector:hover {
   transform: translateX(-180px);
@@ -2900,6 +2905,11 @@ input[data-checkbox]:is(:disabled, [disabled]):checked:after, input[data-checkbo
   height: var(--component-height-small);
   min-height: var(--component-height-small);
 }
+.dropdown-container > select.dropdown-display.xsmall {
+  font-size: var(--component-font-size-xsmall);
+  height: var(--component-height-xsmall);
+  min-height: var(--component-height-xsmall);
+}
 
 .dropdown-container:after {
   top: calc(var(--component-height-medium) / 2 - 6px);
@@ -2907,6 +2917,10 @@ input[data-checkbox]:is(:disabled, [disabled]):checked:after, input[data-checkbo
 
 .dropdown-container:has(.dropdown-display.small):after {
   top: calc(var(--component-height-small) / 2 - 6px);
+}
+
+.dropdown-container:has(.dropdown-display.xsmall):after {
+  top: calc(var(--component-height-xsmall) / 2 - 6px);
 }
 
 .dropdown-container > select.dropdown-display {
@@ -3541,7 +3555,7 @@ input.not-valid + span.validation-message {
   height: auto;
   min-height: var(--component-height-medium);
   padding-block: 0;
-  padding-inline: 12px;
+  padding-inline: var(--component-padding-inline-medium);
 }
 .btn:hover {
   background-color: var(--color-neutral-1);
@@ -3590,7 +3604,7 @@ input.not-valid + span.validation-message {
 .btn-xsmall {
   font-size: var(--component-font-size-xsmall);
   min-height: var(--component-height-xsmall);
-  padding-inline: 8px;
+  padding-inline: var(--component-padding-inline-xsmall);
 }
 .btn-xsmall .svg-icon[data-size] {
   height: 12px;
@@ -3604,7 +3618,7 @@ input.not-valid + span.validation-message {
 .btn-small {
   font-size: var(--component-font-size-small);
   min-height: var(--component-height-small);
-  padding-inline: 16px;
+  padding-inline: var(--component-padding-inline-small);
 }
 .btn-small .svg-icon[data-size] {
   height: 16px;
@@ -3618,12 +3632,7 @@ input.not-valid + span.validation-message {
 .btn-large {
   font-size: var(--component-font-size-large);
   min-height: var(--component-height-large);
-  padding-inline: 24px;
-}
-.btn-large.btn-icon {
-  height: var(--component-height-large);
-  padding: 0;
-  width: var(--component-height-large);
+  padding-inline: var(--component-padding-inline-large);
 }
 .btn-large .svg-icon[data-size] {
   height: 24px;
@@ -3723,11 +3732,27 @@ input.not-valid + span.validation-message {
   color: var(--color-primary-dark);
 }
 
+/* Icon-only buttons are squares sized by the component height of their size class. */
 .btn-icon {
-  padding: 8px;
+  height: var(--component-height-medium);
+  justify-content: center;
+  padding: 0;
+  width: var(--component-height-medium);
 }
 .btn-icon.btn-xsmall {
-  padding: 4px;
+  height: var(--component-height-xsmall);
+  min-height: var(--component-height-xsmall);
+  width: var(--component-height-xsmall);
+}
+.btn-icon.btn-small {
+  height: var(--component-height-small);
+  min-height: var(--component-height-small);
+  width: var(--component-height-small);
+}
+.btn-icon.btn-large {
+  height: var(--component-height-large);
+  min-height: var(--component-height-large);
+  width: var(--component-height-large);
 }
 .backofficeheader-breadcrumbs {
   margin-bottom: 24px;
@@ -6972,7 +6997,7 @@ div[data-block$=ButtonChoice].buttonchoice-wrapper,
   height: auto;
   min-height: var(--component-height-medium);
   padding-block: 0;
-  padding-inline: 12px;
+  padding-inline: var(--component-padding-inline-medium);
   user-select: none;
 }
 div[data-block$=ButtonChoice].buttonchoice-wrapper:hover,
@@ -7021,7 +7046,7 @@ div[data-block$=ButtonChoice].buttonchoice[data-intent] .buttonchoice-wrapper:fo
 .buttonchoice[data-size=xs] .buttonchoice-wrapper {
   font-size: var(--component-font-size-xsmall);
   min-height: var(--component-height-xsmall);
-  padding-inline: 8px;
+  padding-inline: var(--component-padding-inline-xsmall);
 }
 .buttonchoice[data-size=xs] .buttonchoice-wrapper .svg-icon[data-size] {
   height: 12px;
@@ -7035,7 +7060,7 @@ div[data-block$=ButtonChoice].buttonchoice[data-intent] .buttonchoice-wrapper:fo
 .buttonchoice[data-size=s] .buttonchoice-wrapper {
   font-size: var(--component-font-size-small);
   min-height: var(--component-height-small);
-  padding-inline: 16px;
+  padding-inline: var(--component-padding-inline-small);
 }
 .buttonchoice[data-size=s] .buttonchoice-wrapper .svg-icon[data-size] {
   height: 16px;
@@ -7049,7 +7074,7 @@ div[data-block$=ButtonChoice].buttonchoice[data-intent] .buttonchoice-wrapper:fo
 .buttonchoice[data-size=l] .buttonchoice-wrapper {
   font-size: var(--component-font-size-large);
   min-height: var(--component-height-large);
-  padding-inline: 24px;
+  padding-inline: var(--component-padding-inline-large);
 }
 .buttonchoice[data-size=l] .buttonchoice-wrapper .svg-icon[data-size] {
   height: 24px;
@@ -7219,7 +7244,7 @@ div[data-block$=ButtonChoice].buttonchoice[data-intent] .buttonchoice-wrapper:fo
   font-size: var(--component-font-size-xsmall);
   height: var(--component-height-xsmall);
   min-height: var(--component-height-xsmall);
-  padding-inline: 8px;
+  padding-inline: var(--component-padding-inline-xsmall);
 }
 .buttondropdown[data-size=xs] .btn .svg-icon[data-size] {
   height: 12px;
@@ -7243,7 +7268,7 @@ div[data-block$=ButtonChoice].buttonchoice[data-intent] .buttonchoice-wrapper:fo
   font-size: var(--component-font-size-small);
   height: var(--component-height-small);
   min-height: var(--component-height-small);
-  padding-inline: 16px;
+  padding-inline: var(--component-padding-inline-small);
 }
 .buttondropdown[data-size=s] .btn .svg-icon[data-size] {
   height: 16px;
@@ -7267,7 +7292,7 @@ div[data-block$=ButtonChoice].buttonchoice[data-intent] .buttonchoice-wrapper:fo
   font-size: var(--component-font-size-large);
   height: var(--component-height-large);
   min-height: var(--component-height-large);
-  padding-inline: 24px;
+  padding-inline: var(--component-padding-inline-large);
 }
 .buttondropdown[data-size=l] .btn .svg-icon[data-size] {
   height: 24px;
@@ -7432,7 +7457,7 @@ div[data-block$=Chip2] {
   line-height: 16px;
   min-height: var(--component-height-xsmall);
   padding-block: 0;
-  padding-inline: 8px;
+  padding-inline: var(--component-padding-inline-xsmall);
 }
 .chip-icon {
   display: grid;
@@ -7484,7 +7509,7 @@ div[data-block$=Chip2] {
   gap: 6px;
   line-height: 18px;
   min-height: var(--component-height-small);
-  padding-inline: 10px;
+  padding-inline: var(--component-padding-inline-small);
 }
 .chip[data-size=s] :is(.chip-icon, .chip-clear) .svg-icon[data-size] svg {
   height: 16px;
@@ -7496,7 +7521,7 @@ div[data-block$=Chip2] {
   gap: 8px;
   line-height: 20px;
   min-height: var(--component-height-medium);
-  padding-inline: 12px;
+  padding-inline: var(--component-padding-inline-medium);
 }
 .chip[data-size=m] :is(.chip-icon, .chip-clear) .svg-icon[data-size] svg {
   height: 16px;
@@ -7508,7 +7533,7 @@ div[data-block$=Chip2] {
   gap: 8px;
   line-height: 20px;
   min-height: var(--component-height-large);
-  padding-inline: 16px;
+  padding-inline: var(--component-padding-inline-large);
 }
 .chip[data-size=l] :is(.chip-icon, .chip-clear) .svg-icon[data-size] svg {
   height: 20px;
@@ -7791,7 +7816,7 @@ div[data-block$=SapphireCard] {
   gap: 6px;
   height: var(--component-height-small);
   min-height: var(--component-height-small);
-  padding-inline: 10px;
+  padding-inline: var(--component-padding-inline-small);
 }
 
 .datetimepicker-panel[data-density=compact] {
@@ -7857,7 +7882,7 @@ div[data-block$=SapphireCard] {
   gap: 4px;
   height: var(--component-height-xsmall);
   min-height: var(--component-height-xsmall);
-  padding-inline: 8px;
+  padding-inline: var(--component-padding-inline-xsmall);
 }
 .datetimepicker[data-density=dense] .datetimepicker-trigger .svg-icon[data-size] svg {
   height: 12px;
@@ -7927,7 +7952,7 @@ div[data-block$=SapphireCard] {
   gap: 8px;
   height: var(--component-height-large);
   min-height: var(--component-height-large);
-  padding-inline: 16px;
+  padding-inline: var(--component-padding-inline-large);
 }
 .datetimepicker[data-density=comfortable] .datetimepicker-trigger .svg-icon[data-size] svg {
   height: 20px;
@@ -8023,7 +8048,7 @@ div[data-block$=DateTimePicker] {
   height: var(--component-height-medium);
   min-height: var(--component-height-medium);
   padding-block: 0;
-  padding-inline: 12px;
+  padding-inline: var(--component-padding-inline-medium);
   transition: all 180ms linear;
   user-select: none;
   width: 100%;
@@ -8496,7 +8521,7 @@ div[data-block$=DateTimePicker] {
 .hourpicker[data-size=xs] {
   --hourpicker-icon: 12px;
   --hourpicker-icon-gap: 4px;
-  --hourpicker-input-pad: 8px;
+  --hourpicker-input-pad: var(--component-padding-inline-xsmall);
 }
 .hourpicker[data-size=xs] .hourpicker-component {
   gap: 4px;
@@ -8507,19 +8532,25 @@ div[data-block$=DateTimePicker] {
   font-size: var(--component-font-size-xsmall);
   height: var(--component-height-xsmall);
   min-height: var(--component-height-xsmall);
-  padding-inline: 6px;
+  padding-inline: var(--component-padding-inline-xsmall);
 }
 
+.hourpicker[data-size=s] {
+  --hourpicker-input-pad: var(--component-padding-inline-small);
+}
 .hourpicker[data-size=s] .hourpicker-input,
 .hourpicker[data-size=s] .hourpicker-select {
   font-size: var(--component-font-size-small);
   height: var(--component-height-small);
   min-height: var(--component-height-small);
 }
+.hourpicker[data-size=s] .hourpicker-select {
+  padding-inline: var(--component-padding-inline-small);
+}
 
 .hourpicker[data-size=l] {
   --hourpicker-icon: 20px;
-  --hourpicker-input-pad: 16px;
+  --hourpicker-input-pad: var(--component-padding-inline-large);
 }
 .hourpicker[data-size=l] .hourpicker-component {
   gap: 8px;
@@ -8531,11 +8562,11 @@ div[data-block$=DateTimePicker] {
   min-height: var(--component-height-large);
 }
 .hourpicker[data-size=l] .hourpicker-select {
-  padding-inline: 12px;
+  padding-inline: var(--component-padding-inline-large);
   width: 5rem;
 }
 .hourpicker[data-size=l] .hourpicker-period {
-  width: 5.25rem;
+  width: 6rem;
 }
 div[data-block$=HourPicker] {
   display: contents;
@@ -8545,7 +8576,7 @@ div[data-block$=HourPicker] {
   /* Input-mode metrics; the size presets in _sizes.scss override them. */
   --hourpicker-icon: 16px;
   --hourpicker-icon-gap: 8px;
-  --hourpicker-input-pad: 12px;
+  --hourpicker-input-pad: var(--component-padding-inline-medium);
   --hourpicker-input-width: 6.5rem;
   display: inline-flex;
   flex-direction: column;
@@ -8613,7 +8644,7 @@ div[data-block$=HourPicker] {
 }
 .hourpicker-select {
   padding-block: 0;
-  padding-inline: 8px;
+  padding-inline: var(--component-padding-inline-medium);
   width: 4.5rem;
 }
 .hourpicker-period {
@@ -9062,11 +9093,11 @@ div[data-block$=AlertBar] {
   --badge-theme-dot: var(--color-error);
 }
 /* Size presets from the SapphireSize input (data-size set by the block).
-   's' (32px) is the default and the fallback for any unsupported value; it lives in _styles.scss. */
+   's' (small tokens) is the default and the fallback for any unsupported value; it lives in _styles.scss. */
 .badge[data-size=xs] {
   --badge-gap: 4px;
   --badge-icon: 12px;
-  --badge-pad: 8px;
+  --badge-pad: var(--component-padding-inline-xsmall);
   font-size: var(--component-font-size-xsmall);
   height: var(--component-height-xsmall);
 }
@@ -9074,7 +9105,7 @@ div[data-block$=AlertBar] {
 .badge[data-size=m] {
   --badge-gap: 6px;
   --badge-icon: 16px;
-  --badge-pad: 12px;
+  --badge-pad: var(--component-padding-inline-medium);
   font-size: var(--component-font-size-medium);
   height: var(--component-height-medium);
 }
@@ -9082,19 +9113,19 @@ div[data-block$=AlertBar] {
 .badge[data-size=l] {
   --badge-gap: 8px;
   --badge-icon: 20px;
-  --badge-pad: 16px;
+  --badge-pad: var(--component-padding-inline-large);
   font-size: var(--component-font-size-large);
   height: var(--component-height-large);
 }
 
-/* 'xs2' (24px) sits below the smallest component token, so its values are set here. */
+/* 'xs2' has no component token of its own; it uses the xsmall tokens with a smaller dot. */
 .badge[data-size=xs2] {
   --badge-dot: 4px;
   --badge-gap: 4px;
   --badge-icon: 12px;
-  --badge-pad: 6px;
-  font-size: 11px;
-  height: 24px;
+  --badge-pad: var(--component-padding-inline-xsmall);
+  font-size: var(--component-font-size-xsmall);
+  height: var(--component-height-xsmall);
 }
 div[data-block$=Badge] {
   display: contents;
@@ -9105,7 +9136,7 @@ div[data-block$=Badge] {
   --badge-dot: 6px;
   --badge-gap: 6px;
   --badge-icon: 16px;
-  --badge-pad: 10px;
+  --badge-pad: var(--component-padding-inline-small);
   --iconcolor: var(--badge-icon-color);
   align-items: center;
   background-color: var(--badge-bg-color, var(--badge-theme-bg));
@@ -9764,7 +9795,7 @@ div[data-block$=Status] {
   font: inherit;
   gap: 8px;
   padding-block: 6px;
-  padding-inline: 10px;
+  padding-inline: var(--component-padding-inline-medium);
   text-align: start;
 }
 .phoneinput-country:focus-visible {
@@ -9838,7 +9869,7 @@ div[data-block$=Status] {
   min-width: 0;
   outline: none;
   padding-block: 6px;
-  padding-inline: 12px;
+  padding-inline: var(--component-padding-inline-medium);
   width: 100%;
 }
 .phoneinput-input::placeholder {
@@ -10012,6 +10043,10 @@ div[data-block$=Status] {
   font-size: var(--component-font-size-xsmall);
   height: var(--component-height-xsmall);
 }
+.phoneinput[data-size=xs] .phoneinput-field .phoneinput-country,
+.phoneinput[data-size=xs] .phoneinput-field .phoneinput-input {
+  padding-inline: var(--component-padding-inline-xsmall);
+}
 
 [data-tippy-root][data-size=xs] .phoneinput-panel {
   font-size: var(--component-font-size-xsmall);
@@ -10020,6 +10055,10 @@ div[data-block$=Status] {
 .phoneinput[data-size=s] .phoneinput-field {
   font-size: var(--component-font-size-small);
   height: var(--component-height-small);
+}
+.phoneinput[data-size=s] .phoneinput-field .phoneinput-country,
+.phoneinput[data-size=s] .phoneinput-field .phoneinput-input {
+  padding-inline: var(--component-padding-inline-small);
 }
 
 [data-tippy-root][data-size=s] .phoneinput-panel {
@@ -10030,18 +10069,21 @@ div[data-block$=Status] {
   font-size: var(--component-font-size-large);
   height: var(--component-height-large);
 }
+.phoneinput[data-size=l] .phoneinput-field .phoneinput-country,
+.phoneinput[data-size=l] .phoneinput-field .phoneinput-input {
+  padding-inline: var(--component-padding-inline-large);
+}
 
 [data-tippy-root][data-size=l] .phoneinput-panel {
   font-size: var(--component-font-size-large);
 }
 
-/* Compact paddings for the smaller fields. */
+/* Compact vertical padding for the smaller fields; inline padding comes from the size tokens above. */
 .phoneinput[data-size=xs] .phoneinput-country,
 .phoneinput[data-size=xs] .phoneinput-input,
 .phoneinput[data-size=s] .phoneinput-country,
 .phoneinput[data-size=s] .phoneinput-input {
   padding-block: 4px;
-  padding-inline: 8px;
 }
 .sapphiredropdown[data-haschips=true] .sapphiredropdown-chips {
   display: inline-flex;
@@ -10100,7 +10142,7 @@ div[data-block$=SapphireDropdown] {
   gap: 8px;
   height: var(--component-height-medium);
   padding-block: 0;
-  padding-inline: 12px;
+  padding-inline: var(--component-padding-inline-medium);
   transition: all 180ms linear;
   user-select: none;
   width: 100%;
@@ -10487,7 +10529,7 @@ div[data-block$=SapphireDropdown] {
 .sapphiredropdown[data-size=xs] .sapphiredropdown-trigger {
   font-size: var(--component-font-size-xsmall);
   height: var(--component-height-xsmall);
-  padding-inline: 8px;
+  padding-inline: var(--component-padding-inline-xsmall);
 }
 .sapphiredropdown[data-size=xs] .sapphiredropdown-trigger :is(.sapphiredropdown-clear, .sapphiredropdown-chevron) .svg-icon[data-size] svg {
   height: 12px;
@@ -10501,7 +10543,7 @@ div[data-block$=SapphireDropdown] {
 .sapphiredropdown[data-size=s] .sapphiredropdown-trigger {
   font-size: var(--component-font-size-small);
   height: var(--component-height-small);
-  padding-inline: 8px;
+  padding-inline: var(--component-padding-inline-small);
 }
 .sapphiredropdown[data-size=s] .sapphiredropdown-trigger :is(.sapphiredropdown-clear, .sapphiredropdown-chevron) .svg-icon[data-size] svg {
   height: 16px;
@@ -10515,7 +10557,7 @@ div[data-block$=SapphireDropdown] {
 .sapphiredropdown[data-size=l] .sapphiredropdown-trigger {
   font-size: var(--component-font-size-large);
   height: var(--component-height-large);
-  padding-inline: 12px;
+  padding-inline: var(--component-padding-inline-large);
 }
 .sapphiredropdown[data-size=l] .sapphiredropdown-trigger :is(.sapphiredropdown-clear, .sapphiredropdown-chevron) .svg-icon[data-size] svg {
   height: 20px;
@@ -11052,7 +11094,7 @@ div[data-block$=SapphireInput] {
 .sapphireinput {
   --sapphireinput-gap: 6px;
   --sapphireinput-inset: 10px;
-  --sapphireinput-pad: 16px;
+  --sapphireinput-pad: var(--component-padding-inline-medium);
   --sapphireinput-slot: 20px;
   --sapphireinput-one-slot: calc(var(--sapphireinput-inset) + var(--sapphireinput-slot) + var(--sapphireinput-gap));
   --sapphireinput-two-slots: calc(var(--sapphireinput-inset) + 2 * var(--sapphireinput-slot) + var(--sapphireinput-gap));
@@ -11198,7 +11240,7 @@ div[data-block$=SapphireInput] {
 .sapphireinput[data-size=xs] {
   --sapphireinput-gap: 4px;
   --sapphireinput-inset: 6px;
-  --sapphireinput-pad: 8px;
+  --sapphireinput-pad: var(--component-padding-inline-xsmall);
   --sapphireinput-slot: 16px;
 }
 .sapphireinput[data-size=xs] .form-control[data-input] {
@@ -11213,7 +11255,7 @@ div[data-block$=SapphireInput] {
 .sapphireinput[data-size=s] {
   --sapphireinput-gap: 4px;
   --sapphireinput-inset: 8px;
-  --sapphireinput-pad: 12px;
+  --sapphireinput-pad: var(--component-padding-inline-small);
   --sapphireinput-slot: 18px;
 }
 .sapphireinput[data-size=s] .form-control[data-input] {
@@ -11228,7 +11270,7 @@ div[data-block$=SapphireInput] {
 .sapphireinput[data-size=l] {
   --sapphireinput-gap: 8px;
   --sapphireinput-inset: 12px;
-  --sapphireinput-pad: 16px;
+  --sapphireinput-pad: var(--component-padding-inline-large);
   --sapphireinput-slot: 24px;
 }
 .sapphireinput[data-size=l] .form-control[data-input] {
@@ -11283,7 +11325,7 @@ div[data-block$=SapphireInput] {
   --tag-gap: 4px;
   --tag-height: var(--component-height-xsmall);
   --tag-icon: 12px;
-  --tag-pad: 8px;
+  --tag-pad: var(--component-padding-inline-xsmall);
 }
 
 .tag[data-density=compact] {
@@ -11291,7 +11333,7 @@ div[data-block$=SapphireInput] {
   --tag-gap: 4px;
   --tag-height: var(--component-height-small);
   --tag-icon: 14px;
-  --tag-pad: 8px;
+  --tag-pad: var(--component-padding-inline-small);
 }
 
 .tag[data-density=comfortable] {
@@ -11299,7 +11341,7 @@ div[data-block$=SapphireInput] {
   --tag-gap: 6px;
   --tag-height: var(--component-height-large);
   --tag-icon: 16px;
-  --tag-pad: 12px;
+  --tag-pad: var(--component-padding-inline-large);
 }
 /* Base theme: a neutral grey tag. */
 .tag,
@@ -11366,7 +11408,7 @@ div[data-block$=Tag]:has(> .tag) {
   --tag-height: var(--component-height-medium);
   --tag-icon: 14px;
   --tag-line: 1.3;
-  --tag-pad: 10px;
+  --tag-pad: var(--component-padding-inline-medium);
   --iconcolor: currentColor;
   /* Icon and chevron sit on the first line when the label wraps. */
   align-items: flex-start;

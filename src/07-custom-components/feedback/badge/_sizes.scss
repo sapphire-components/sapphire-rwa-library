@@ -1,21 +1,21 @@
 /* Size presets from the SapphireSize input (data-size set by the block).
-   's' (32px) is the default and the fallback for any unsupported value; it lives in _styles.scss. */
-@each $size, $token, $pad, $gap, $icon in ('xs', 'xsmall', 8px, 4px, 12px), ('m', 'medium', 12px, 6px, 16px), ('l', 'large', 16px, 8px, 20px) {
+   's' (small tokens) is the default and the fallback for any unsupported value; it lives in _styles.scss. */
+@each $size, $token, $gap, $icon in ('xs', 'xsmall', 4px, 12px), ('m', 'medium', 6px, 16px), ('l', 'large', 8px, 20px) {
 	.badge[data-size='#{$size}'] {
 		--badge-gap: #{$gap};
 		--badge-icon: #{$icon};
-		--badge-pad: #{$pad};
+		--badge-pad: var(--component-padding-inline-#{$token});
 		font-size: var(--component-font-size-#{$token});
 		height: var(--component-height-#{$token});
 	}
 }
 
-/* 'xs2' (24px) sits below the smallest component token, so its values are set here. */
+/* 'xs2' has no component token of its own; it uses the xsmall tokens with a smaller dot. */
 .badge[data-size='xs2'] {
 	--badge-dot: 4px;
 	--badge-gap: 4px;
 	--badge-icon: 12px;
-	--badge-pad: 6px;
-	font-size: 11px;
-	height: 24px;
+	--badge-pad: var(--component-padding-inline-xsmall);
+	font-size: var(--component-font-size-xsmall);
+	height: var(--component-height-xsmall);
 }

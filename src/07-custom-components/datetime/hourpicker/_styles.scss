@@ -8,7 +8,7 @@ div[data-block$='HourPicker'] {
 	/* Input-mode metrics; the size presets in _sizes.scss override them. */
 	--hourpicker-icon: 16px;
 	--hourpicker-icon-gap: 8px;
-	--hourpicker-input-pad: 12px;
+	--hourpicker-input-pad: var(--component-padding-inline-medium);
 	--hourpicker-input-width: 6.5rem;
 	display: inline-flex;
 	flex-direction: column;
@@ -74,7 +74,7 @@ div[data-block$='HourPicker'] {
 
 	&-select {
 		padding-block: 0;
-		padding-inline: 8px;
+		padding-inline: var(--component-padding-inline-medium);
 		width: 4.5rem;
 	}
 

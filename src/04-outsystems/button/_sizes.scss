@@ -1,7 +1,7 @@
 .btn-xsmall {
 	font-size: var(--component-font-size-xsmall);
 	min-height: var(--component-height-xsmall);
-	padding-inline: 8px;
+	padding-inline: var(--component-padding-inline-xsmall);
 	.svg-icon[data-size] {
 		height: 12px;
 		width: 12px;
@@ -15,7 +15,7 @@
 .btn-small {
 	font-size: var(--component-font-size-small);
 	min-height: var(--component-height-small);
-	padding-inline: 16px;
+	padding-inline: var(--component-padding-inline-small);
 	.svg-icon[data-size] {
 		height: 16px;
 		width: 16px;
@@ -29,12 +29,7 @@
 .btn-large {
 	font-size: var(--component-font-size-large);
 	min-height: var(--component-height-large);
-	padding-inline: 24px;
-	&.btn-icon {
-		height: var(--component-height-large);
-		padding: 0;
-		width: var(--component-height-large);
-	}
+	padding-inline: var(--component-padding-inline-large);
 	.svg-icon[data-size] {
 		height: 24px;
 		width: 24px;

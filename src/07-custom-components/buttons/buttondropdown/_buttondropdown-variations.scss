@@ -53,13 +53,13 @@
 
 /* Size presets from the SapphireSize input, matching .btn-xsmall/.btn-small/.btn-large.
    'm' (and any unsupported value) keeps the default .btn metrics, so it has no rule. */
-@each $size, $token, $padding, $icon in ('xs', 'xsmall', 8px, 12px), ('s', 'small', 16px, 16px), ('l', 'large', 24px, 24px) {
+@each $size, $token, $icon in ('xs', 'xsmall', 12px), ('s', 'small', 16px), ('l', 'large', 24px) {
 	.buttondropdown[data-size='#{$size}'] {
 		.btn {
 			font-size: var(--component-font-size-#{$token});
 			height: var(--component-height-#{$token});
 			min-height: var(--component-height-#{$token});
-			padding-inline: $padding;
+			padding-inline: var(--component-padding-inline-#{$token});
 			.svg-icon[data-size] {
 				height: $icon;
 				width: $icon;

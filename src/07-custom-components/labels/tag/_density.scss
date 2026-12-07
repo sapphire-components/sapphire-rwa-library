@@ -5,7 +5,7 @@
 	--tag-gap: 4px;
 	--tag-height: var(--component-height-xsmall);
 	--tag-icon: 12px;
-	--tag-pad: 8px;
+	--tag-pad: var(--component-padding-inline-xsmall);
 }
 
 .tag[data-density='compact'] {
@@ -13,7 +13,7 @@
 	--tag-gap: 4px;
 	--tag-height: var(--component-height-small);
 	--tag-icon: 14px;
-	--tag-pad: 8px;
+	--tag-pad: var(--component-padding-inline-small);
 }
 
 .tag[data-density='comfortable'] {
@@ -21,5 +21,5 @@
 	--tag-gap: 6px;
 	--tag-height: var(--component-height-large);
 	--tag-icon: 16px;
-	--tag-pad: 12px;
+	--tag-pad: var(--component-padding-inline-large);
 }

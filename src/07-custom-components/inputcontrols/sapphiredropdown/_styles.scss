@@ -22,7 +22,7 @@ div[data-block$='SapphireDropdown'] {
 		gap: 8px;
 		height: var(--component-height-medium);
 		padding-block: 0;
-		padding-inline: 12px;
+		padding-inline: var(--component-padding-inline-medium);
 		transition: all 180ms linear;
 		user-select: none;
 		width: 100%;
@@ -395,11 +395,11 @@ div[data-block$='SapphireDropdown'] {
 
 /* Size presets from the SapphireSize input (data-size set by the block).
    'm' (and any unsupported value) keeps the default trigger metrics. */
-@each $size, $token, $padding, $icon in ('xs', 'xsmall', 8px, 12px), ('s', 'small', 8px, 16px), ('l', 'large', 12px, 20px) {
+@each $size, $token, $icon in ('xs', 'xsmall', 12px), ('s', 'small', 16px), ('l', 'large', 20px) {
 	.sapphiredropdown[data-size='#{$size}'] .sapphiredropdown-trigger {
 		font-size: var(--component-font-size-#{$token});
 		height: var(--component-height-#{$token});
-		padding-inline: $padding;
+		padding-inline: var(--component-padding-inline-#{$token});
 		:is(.sapphiredropdown-clear, .sapphiredropdown-chevron) .svg-icon[data-size] svg {
 			height: $icon;
 			width: $icon;

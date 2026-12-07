@@ -25,7 +25,7 @@ div[data-block$='DateTimePicker'] {
 		height: var(--component-height-medium);
 		min-height: var(--component-height-medium);
 		padding-block: 0;
-		padding-inline: 12px;
+		padding-inline: var(--component-padding-inline-medium);
 		transition: all 180ms linear;
 		user-select: none;
 		width: 100%;

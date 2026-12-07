@@ -12,7 +12,7 @@ div[data-block$='SapphireInput'] {
 .sapphireinput {
 	--sapphireinput-gap: 6px;
 	--sapphireinput-inset: 10px;
-	--sapphireinput-pad: 16px;
+	--sapphireinput-pad: var(--component-padding-inline-medium);
 	--sapphireinput-slot: 20px;
 	--sapphireinput-one-slot: calc(var(--sapphireinput-inset) + var(--sapphireinput-slot) + var(--sapphireinput-gap));
 	--sapphireinput-two-slots: calc(var(--sapphireinput-inset) + 2 * var(--sapphireinput-slot) + var(--sapphireinput-gap));
@@ -155,11 +155,11 @@ div[data-block$='SapphireInput'] {
 
 /* Size presets from the SapphireSize input (data-size set by the block).
    'm' (and any unsupported value) keeps the defaults above. */
-@each $size, $token, $inset, $slot, $gap, $pad, $icon in ('xs', 'xsmall', 6px, 16px, 4px, 8px, 12px), ('s', 'small', 8px, 18px, 4px, 12px, 16px), ('l', 'large', 12px, 24px, 8px, 16px, 20px) {
+@each $size, $token, $inset, $slot, $gap, $icon in ('xs', 'xsmall', 6px, 16px, 4px, 12px), ('s', 'small', 8px, 18px, 4px, 16px), ('l', 'large', 12px, 24px, 8px, 20px) {
 	.sapphireinput[data-size='#{$size}'] {
 		--sapphireinput-gap: #{$gap};
 		--sapphireinput-inset: #{$inset};
-		--sapphireinput-pad: #{$pad};
+		--sapphireinput-pad: var(--component-padding-inline-#{$token});
 		--sapphireinput-slot: #{$slot};
 		.form-control[data-input] {
 			font-size: var(--component-font-size-#{$token});

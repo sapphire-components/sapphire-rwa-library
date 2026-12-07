@@ -18,7 +18,7 @@ div[data-block$='Chip2'] {
 	line-height: 16px;
 	min-height: var(--component-height-xsmall);
 	padding-block: 0;
-	padding-inline: 8px;
+	padding-inline: var(--component-padding-inline-xsmall);
 
 	&-icon {
 		display: grid;
@@ -59,13 +59,13 @@ div[data-block$='Chip2'] {
 	width: 12px;
 }
 
-@each $size, $token, $pad, $gap, $line, $icon in ('s', 'small', 10px, 6px, 18px, 16px), ('m', 'medium', 12px, 8px, 20px, 16px), ('l', 'large', 16px, 8px, 20px, 20px) {
+@each $size, $token, $gap, $line, $icon in ('s', 'small', 6px, 18px, 16px), ('m', 'medium', 8px, 20px, 16px), ('l', 'large', 8px, 20px, 20px) {
 	.chip[data-size='#{$size}'] {
 		font-size: var(--component-font-size-#{$token});
 		gap: $gap;
 		line-height: $line;
 		min-height: var(--component-height-#{$token});
-		padding-inline: $pad;
+		padding-inline: var(--component-padding-inline-#{$token});
 
 		:is(.chip-icon, .chip-clear) .svg-icon[data-size] svg {
 			height: $icon;

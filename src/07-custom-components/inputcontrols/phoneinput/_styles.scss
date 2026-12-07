@@ -40,7 +40,7 @@
 		font: inherit;
 		gap: 8px;
 		padding-block: 6px;
-		padding-inline: 10px;
+		padding-inline: var(--component-padding-inline-medium);
 		text-align: start;
 
 		@include focus-visible();
@@ -105,7 +105,7 @@
 		min-width: 0;
 		outline: none;
 		padding-block: 6px;
-		padding-inline: 12px;
+		padding-inline: var(--component-padding-inline-medium);
 		width: 100%;
 
 		&::placeholder {
@@ -283,6 +283,10 @@
 	.phoneinput[data-size='#{$size}'] .phoneinput-field {
 		font-size: var(--component-font-size-#{$token});
 		height: var(--component-height-#{$token});
+		.phoneinput-country,
+		.phoneinput-input {
+			padding-inline: var(--component-padding-inline-#{$token});
+		}
 	}
 
 	[data-tippy-root][data-size='#{$size}'] .phoneinput-panel {
@@ -290,12 +294,11 @@
 	}
 }
 
-/* Compact paddings for the smaller fields. */
+/* Compact vertical padding for the smaller fields; inline padding comes from the size tokens above. */
 .phoneinput[data-size='xs'],
 .phoneinput[data-size='s'] {
 	.phoneinput-country,
 	.phoneinput-input {
 		padding-block: 4px;
-		padding-inline: 8px;
 	}
 }

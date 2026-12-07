@@ -13,19 +13,19 @@ A compact label for a status or category. Colour comes from `Intent`, or from `C
 
 ###### Input parameters
 
-| Name         | Type              | Description                                                                                                                                         |
-| ------------ | ----------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `Color`      | `SapphireColor`   | Colour theme used while `Intent` is `none`: `neutral`, `info`, `success`, `warning` or `error`. Empty keeps the neutral grey tag.                   |
-| `Clamp`      | `Integer`         | Number of lines shown before the label is cut with an ellipsis. Empty or `0` shows all lines.                                                       |
-| `Density`    | `SapphireDensity` | Height, type and padding preset. `dense` (28px, 12px type), `compact` (32px, 13px), `default` (36px, 14px) and `comfortable` (44px, 14px).          |
-| `HasOptions` | `Boolean`         | When `True`, adds a chevron and opens the `Options` placeholder in a popover when the tag is activated.                                             |
-| `HasRemove`  | `Boolean`         | When `True`, adds an `x` button at the end of the tag that fires `Remove`. Defaults to `False`.                                                     |
-| `Identifier` | `Text`            | Optional identifier written to `data-identifier` on the root and passed back in `Remove`.                                                           |
-| `IconName`   | `Text`            | Icon shown before the label, from the icon sprite. Its size follows `Density` and it takes the label colour. Empty hides it.                        |
-| `MaxWidth`   | `Integer`         | Maximum width in pixels. Empty or `0` means no limit beyond the parent's width.                                                                     |
-| `Intent`     | `SapphireIntent`  | Semantic theme: `none`, `info`, `success`, `warning` or `error`. Any value other than `none` wins over `Color`. Unknown values fall back to `none`. |
-| `Shape`      | `Shape`           | Corner style: `soft` (small radius, default), `rounded` (pill) or `none` (square corners).                                                          |
-| `Width`      | `SapphireSize`    | Fixed width preset (`xs2`–`xl12`, `full`). `auto` (default) sizes the tag to its content.                                                           |
+| Name         | Type              | Description                                                                                                                                                               |
+| ------------ | ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Color`      | `SapphireColor`   | Colour theme used while `Intent` is `none`: `neutral`, `info`, `success`, `warning` or `error`. Empty keeps the neutral grey tag.                                         |
+| `Clamp`      | `Integer`         | Number of lines shown before the label is cut with an ellipsis. Empty or `0` shows all lines.                                                                             |
+| `Density`    | `SapphireDensity` | Height, type and padding preset. `dense` (24px, 11px type, 8px padding), `compact` (30px, 13px, 10px), `default` (36px, 14px, 12px) and `comfortable` (44px, 16px, 16px). |
+| `HasOptions` | `Boolean`         | When `True`, adds a chevron and opens the `Options` placeholder in a popover when the tag is activated.                                                                   |
+| `HasRemove`  | `Boolean`         | When `True`, adds an `x` button at the end of the tag that fires `Remove`. Defaults to `False`.                                                                           |
+| `Identifier` | `Text`            | Optional identifier written to `data-identifier` on the root and passed back in `Remove`.                                                                                 |
+| `IconName`   | `Text`            | Icon shown before the label, from the icon sprite. Its size follows `Density` and it takes the label colour. Empty hides it.                                              |
+| `MaxWidth`   | `Integer`         | Maximum width in pixels. Empty or `0` means no limit beyond the parent's width.                                                                                           |
+| `Intent`     | `SapphireIntent`  | Semantic theme: `none`, `info`, `success`, `warning` or `error`. Any value other than `none` wins over `Color`. Unknown values fall back to `none`.                       |
+| `Shape`      | `Shape`           | Corner style: `soft` (small radius, default), `rounded` (pill) or `none` (square corners).                                                                                |
+| `Width`      | `SapphireSize`    | Fixed width preset (`xs2`–`xl12`, `full`). `auto` (default) sizes the tag to its content.                                                                                 |
 
 <hr>
 

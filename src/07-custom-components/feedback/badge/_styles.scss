@@ -7,7 +7,7 @@ div[data-block$='Badge'] {
 	--badge-dot: 6px;
 	--badge-gap: 6px;
 	--badge-icon: 16px;
-	--badge-pad: 10px;
+	--badge-pad: var(--component-padding-inline-small);
 	--iconcolor: var(--badge-icon-color);
 	align-items: center;
 	background-color: var(--badge-bg-color, var(--badge-theme-bg));
