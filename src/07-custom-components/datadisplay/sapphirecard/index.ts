@@ -1,6 +1,6 @@
 import { BaseComponent, type BaseComponentInit } from '@core/base';
 import Helpers from '@utils/helpers';
-import { resolveSapphireSeverity, type SapphireSeverity } from '@utils/severity';
+import { resolveSapphireIntent, type SapphireIntent } from '@utils/intent';
 
 interface ISapphireCardConfig {
 	HasExpandable: boolean;
@@ -30,7 +30,7 @@ interface ISapphireCard extends BaseComponentInit {
 	enabled: boolean;
 	height: number;
 	maxHeight: number;
-	severity: SapphireSeverity;
+	intent: SapphireIntent;
 	status: SapphireCardStatus;
 	theme: string;
 }
@@ -55,7 +55,7 @@ export default class SapphireCard extends BaseComponent {
 	private isSelected = false;
 	private maxHeight = 0;
 	private missingHeaderWarned = false;
-	private severity: SapphireSeverity = 'default';
+	private intent: SapphireIntent = 'none';
 	private status: SapphireCardStatus = 'default';
 	private theme = '';
 
@@ -142,8 +142,8 @@ export default class SapphireCard extends BaseComponent {
 		if (payload.maxHeight !== undefined) {
 			this.maxHeight = this.readSize(payload.maxHeight);
 		}
-		if (payload.severity !== undefined) {
-			this.severity = resolveSapphireSeverity(payload.severity);
+		if (payload.intent !== undefined) {
+			this.intent = resolveSapphireIntent(payload.intent);
 		}
 		if (payload.status !== undefined) {
 			this.status = this.readOption(payload.status, STATUSES);
@@ -264,7 +264,7 @@ export default class SapphireCard extends BaseComponent {
 		root.dataset.isfavorite = this.isFavorite ? 'true' : 'false';
 		root.dataset.isopen = this.isOpen ? 'true' : 'false';
 		root.dataset.isselected = this.isSelected ? 'true' : 'false';
-		root.dataset.severity = this.severity;
+		root.dataset.intent = this.intent;
 		root.dataset.status = this.status;
 
 		if (this.theme) {

@@ -20,41 +20,41 @@ A full-height panel that slides in from the trailing edge of the viewport (the r
 
 | Name            | Type           | Description                                                                                                                                          |
 | --------------- | -------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `CloseOnEsc`    | `Boolean`      | When `True` (the default), `Escape` and a backdrop click close the panel and fire `Toggle`.                                                         |
-| `Enabled`       | `Boolean`      | Written to `data-enabled` on the root. Defaults to `True`.                                                                                          |
-| `ExtendedClass` | `Text`         | Extra CSS classes added to the panel root, separated by spaces.                                                                                     |
-| `HasClose`      | `Boolean`      | When `True` (the default), shows the close button in the top trailing corner.                                                                       |
-| `HasOverlay`    | `Boolean`      | When `True` (the default), shows a backdrop, locks page scroll, and traps Tab inside the open panel.                                                |
-| `Identifier`    | `Text`         | Optional identifier, written to `data-identifier` and passed back on `Toggle`.                                                                      |
-| `IsOpen`        | `Boolean`      | Controls visibility. Defaults to `False`. A change from the parent updates the panel without firing `Toggle`.                                       |
-| `Padding`       | `SapphireSize` | Padding of the header, body, and footer, written to `data-padding`. Defaults to `base` (16px). The body end padding is 8px.                         |
-| `Theme`         | `Text`         | Optional space-separated theme tokens, written to `data-theme`.                                                                                     |
+| `CloseOnEsc`    | `Boolean`      | When `True` (the default), `Escape` and a backdrop click close the panel and fire `Toggle`.                                                          |
+| `Enabled`       | `Boolean`      | Written to `data-enabled` on the root. Defaults to `True`.                                                                                           |
+| `ExtendedClass` | `Text`         | Extra CSS classes added to the panel root, separated by spaces.                                                                                      |
+| `HasClose`      | `Boolean`      | When `True` (the default), shows the close button in the top trailing corner.                                                                        |
+| `HasOverlay`    | `Boolean`      | When `True` (the default), shows a backdrop, locks page scroll, and traps Tab inside the open panel.                                                 |
+| `Identifier`    | `Text`         | Optional identifier, written to `data-identifier` and passed back on `Toggle`.                                                                       |
+| `IsOpen`        | `Boolean`      | Controls visibility. Defaults to `False`. A change from the parent updates the panel without firing `Toggle`.                                        |
+| `Padding`       | `SapphireSize` | Padding of the header, body, and footer, written to `data-padding`. Defaults to `base` (16px). The body end padding is 8px.                          |
+| `Theme`         | `Text`         | Optional space-separated theme tokens, written to `data-theme`.                                                                                      |
 | `Width`         | `SapphireSize` | Width preset (`auto`, `xs`–`xl12`, `full`, and so on) written to `data-widthcomponent`. The panel grows up to that width. Defaults to `xl2` (280px). |
 
 <hr>
 
 ###### Placeholders
 
-| Name           | Description                                                                          |
-| -------------- | ------------------------------------------------------------------------------------ |
-| `Header`       | Top section for a title or custom content. Hidden when empty.                       |
+| Name           | Description                                                                           |
+| -------------- | ------------------------------------------------------------------------------------- |
+| `Header`       | Top section for a title or custom content. Hidden when empty.                         |
 | `Body`         | Main content. Grows to fill the space between the header and the footer, and scrolls. |
-| `FooterLeft`   | Left-aligned content in the footer grid (for example a secondary action).           |
-| `FooterCenter` | Center-aligned content in the footer grid.                                           |
-| `FooterRight`  | Right-aligned content in the footer grid (for example a primary action).            |
+| `FooterLeft`   | Left-aligned content in the footer grid (for example a secondary action).             |
+| `FooterCenter` | Center-aligned content in the footer grid.                                            |
+| `FooterRight`  | Right-aligned content in the footer grid (for example a primary action).              |
 
 <hr>
 
 ###### Events
 
-| Name     | Description                                                                                                                    | Arguments                                |
-| -------- | ------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------- |
-| `Toggle` | Fired when the panel opens or closes from the close button, `Escape`, a backdrop click, or `toggle()`.                        | `Identifier` (`Text`), `IsOpen` (`Boolean`) |
+| Name     | Description                                                                                            | Arguments                                   |
+| -------- | ------------------------------------------------------------------------------------------------------ | ------------------------------------------- |
+| `Toggle` | Fired when the panel opens or closes from the close button, `Escape`, a backdrop click, or `toggle()`. | `Identifier` (`Text`), `IsOpen` (`Boolean`) |
 
 <hr>
 
 ###### Client methods
 
-| Name       | Description                                                          |
-| ---------- | -------------------------------------------------------------------- |
-| `toggle()` | Flips `IsOpen`, shows or hides the panel, and fires `Toggle`.       |
+| Name       | Description                                                   |
+| ---------- | ------------------------------------------------------------- |
+| `toggle()` | Flips `IsOpen`, shows or hides the panel, and fires `Toggle`. |

@@ -8,8 +8,8 @@ The `LabelValue` helper does not own field logic or validation. It only handles 
 
 ###### Input parameters
 
-| Name              | Type           | Description                                                                                                                                                  |
-| ----------------- | -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Name              | Type           | Description                                                                                                                                                 |
+| ----------------- | -------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `ExtendedClass`   | `Text`         | Extra CSS classes added to the component root, separated by spaces.                                                                                         |
 | `IsMandatory`     | `Boolean`      | When `True`, appends a red asterisk (`*`) after the label text.                                                                                             |
 | `LabelTopPadding` | `Integer`      | Top padding of the label in pixels when `Orientation` is `Horizontal`, to align it with the control. Use `2` for a checkbox and `6` for an input (default). |
@@ -21,8 +21,8 @@ The `LabelValue` helper does not own field logic or validation. It only handles 
 
 ###### Placeholders
 
-| Name    | Description                                                                 |
-| ------- | --------------------------------------------------------------------------- |
-| `Hint`  | Optional helper text shown below the control.                               |
-| `Label` | Label text displayed next to or above the control.                          |
-| `Value` | The form control or read-only content associated with the label.            |
+| Name    | Description                                                      |
+| ------- | ---------------------------------------------------------------- |
+| `Hint`  | Optional helper text shown below the control.                    |
+| `Label` | Label text displayed next to or above the control.               |
+| `Value` | The form control or read-only content associated with the label. |

@@ -44,6 +44,7 @@ import ScrollableContent from '@/07-custom-components/layout/scrollablecontent';
 import SidePanel from '@/07-custom-components/overlay/sidepanel';
 import Skeleton from '@/07-custom-components/feedback/skeleton';
 import Status from '@/07-custom-components/feedback/status';
+import Tag from '@/07-custom-components/labels/tag';
 import Toast from '@/07-custom-components/feedback/toast';
 import WeekDayPicker from '@/07-custom-components/datetime/weekdaypicker';
 import Iframe from '@/07-custom-components/datadisplay/iframe';
@@ -120,6 +121,7 @@ const SapphireRWALibrary = {
 	TabContent,
 	TabHeader,
 	TableWrapper,
+	Tag,
 	Tabs,
 	TitleLeadCaption,
 	Toast: new Toast(),

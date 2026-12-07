@@ -29,3 +29,29 @@
 	--badge-theme-label: var(--color-error-dark);
 	--badge-theme-dot: var(--color-error);
 }
+
+/* Intent (SapphireIntent) wins over Color. 'none' leaves Color in control.
+   Placed after the Color rules so equal specificity resolves in its favour. */
+.badge[data-intent='info'] {
+	--badge-theme-bg: var(--color-info-light);
+	--badge-theme-label: var(--color-info-dark);
+	--badge-theme-dot: var(--color-info);
+}
+
+.badge[data-intent='success'] {
+	--badge-theme-bg: var(--color-success-light);
+	--badge-theme-label: var(--color-success-dark);
+	--badge-theme-dot: var(--color-success);
+}
+
+.badge[data-intent='warning'] {
+	--badge-theme-bg: var(--color-warning-light);
+	--badge-theme-label: color-mix(in srgb, var(--color-warning-dark) 80%, black);
+	--badge-theme-dot: var(--color-warning-dark);
+}
+
+.badge[data-intent='error'] {
+	--badge-theme-bg: var(--color-error-light);
+	--badge-theme-label: var(--color-error-dark);
+	--badge-theme-dot: var(--color-error);
+}

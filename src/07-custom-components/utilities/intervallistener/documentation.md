@@ -12,15 +12,15 @@ A block with no visual output that receives the ticks of intervals started with 
 
 ###### Input parameters
 
-| Name         | Type      | Description                                                                                                            |
-| ------------ | --------- | ---------------------------------------------------------------------------------------------------------------------- |
-| `IntervalId` | `Text`    | Interval to listen to. Empty listens to every interval. Can be bound to a variable to switch interval at runtime.      |
-| `Enabled`    | `Boolean` | Optional, defaults to `True`. When `False`, ticks are ignored and `OnTick` is not raised. The interval keeps running.  |
+| Name         | Type      | Description                                                                                                           |
+| ------------ | --------- | --------------------------------------------------------------------------------------------------------------------- |
+| `IntervalId` | `Text`    | Interval to listen to. Empty listens to every interval. Can be bound to a variable to switch interval at runtime.     |
+| `Enabled`    | `Boolean` | Optional, defaults to `True`. When `False`, ticks are ignored and `OnTick` is not raised. The interval keeps running. |
 
 <hr>
 
 ###### Events
 
-| Name     | Parameters                                 | Description                                                                                                 |
-| -------- | ------------------------------------------ | ----------------------------------------------------------------------------------------------------------- |
+| Name     | Parameters                                 | Description                                                                                                                                         |
+| -------- | ------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `OnTick` | `IntervalId` (`Text`), `Count` (`Integer`) | Raised on every tick of the interval. `Count` is the number of ticks since `IntervalStart`, and `IntervalPause` / `IntervalResume` do not reset it. |

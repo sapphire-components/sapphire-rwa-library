@@ -20,55 +20,55 @@ A calendar date picker, with optional time, that generates its UI inside the wid
 
 ###### Input parameters
 
-| Name                | Type                       | Description                                                                                                         |
-| ------------------- | -------------------------- | ------------------------------------------------------------------------------------------------------------------- |
-| `Config`            | `DateTimePickerConfig`     | Selection, navigation and display options. See the structure below.                                                 |
-| `ConfigTime`        | `DateTimePickerConfigTime` | Time options. See the structure below.                                                                              |
+| Name                | Type                       | Description                                                                                                                                                                                                                                                                                                    |
+| ------------------- | -------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Config`            | `DateTimePickerConfig`     | Selection, navigation and display options. See the structure below.                                                                                                                                                                                                                                            |
+| `ConfigTime`        | `DateTimePickerConfigTime` | Time options. See the structure below.                                                                                                                                                                                                                                                                         |
 | `Density`           | `SapphireDensity`          | Spacing preset for the trigger and the calendar. `Dense` (xs: 28px trigger, 12px type, 26px day cells), `Compact` (s: 32px trigger, 13px type, 30px cells), `Default` (m: 36px trigger, 14px type, 36px cells) or `Comfortable` (l: 44px trigger, 14px type, 40px cells). Panel controls scale with the cells. |
-| `Disabled`          | `DateTime List`            | Days that are shown but cannot be selected. Only the date part is used; `NullDate` items are ignored.              |
-| `Enabled`           | `Boolean`                  | Enables or disables interaction.                                                                                    |
-| `IsValid`           | `Boolean`                  | When `False`, marks the component invalid and shows `ValidationMessage`.                                            |
-| `Locale`            | `Text`                     | BCP 47 locale for labels (e.g. `pt-PT`). Empty falls back to the application locale.                               |
-| `Placeholder`       | `Text`                     | Trigger text when there is no value.                                                                                |
-| `Selected`          | `DateTime List`            | Current value. Single mode uses the first item; multiple mode uses one item per day; range mode uses the earliest and latest items. Empty list means no value. |
-| `SelectedText`      | `Text`                     | Multiple only. When set and more than one date is picked, the trigger shows `"<count> <SelectedText>"` (e.g. `3 dates`). |
-| `ValidationMessage` | `Text`                     | Message shown below the component while `IsValid` is `False`.                                                       |
-| `Width`             | `SapphireScale`            | Width preset for the trigger (`auto`, `xs`–`xl12`, `full`, etc.).                                                    |
+| `Disabled`          | `DateTime List`            | Days that are shown but cannot be selected. Only the date part is used; `NullDate` items are ignored.                                                                                                                                                                                                          |
+| `Enabled`           | `Boolean`                  | Enables or disables interaction.                                                                                                                                                                                                                                                                               |
+| `IsValid`           | `Boolean`                  | When `False`, marks the component invalid and shows `ValidationMessage`.                                                                                                                                                                                                                                       |
+| `Locale`            | `Text`                     | BCP 47 locale for labels (e.g. `pt-PT`). Empty falls back to the application locale.                                                                                                                                                                                                                           |
+| `Placeholder`       | `Text`                     | Trigger text when there is no value.                                                                                                                                                                                                                                                                           |
+| `Selected`          | `DateTime List`            | Current value. Single mode uses the first item; multiple mode uses one item per day; range mode uses the earliest and latest items. Empty list means no value.                                                                                                                                                 |
+| `SelectedText`      | `Text`                     | Multiple only. When set and more than one date is picked, the trigger shows `"<count> <SelectedText>"` (e.g. `3 dates`).                                                                                                                                                                                       |
+| `ValidationMessage` | `Text`                     | Message shown below the component while `IsValid` is `False`.                                                                                                                                                                                                                                                  |
+| `Width`             | `SapphireScale`            | Width preset for the trigger (`auto`, `xs`–`xl12`, `full`, etc.).                                                                                                                                                                                                                                              |
 
 <hr>
 
 ###### `DateTimePickerConfig` structure
 
-| Property              | Type      | Description                                                                                                                                                         |
-| --------------------- | --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `DisplayFormat`       | `Text`    | Optional mask for the trigger text, same tokens as the `DateTimeFormat` client action (e.g. `d/m/Y`, `d M Y H:i`). Empty uses the locale's medium date (and time). |
-| `HasApplyButton`      | `Boolean` | When `True`, the panel shows an **Apply** button and picks stay a draft until it is pressed; see Overview. `False` (default) applies every pick immediately.         |
-| `HasClear`            | `Boolean` | When `True`, shows a clear control on the trigger while there is a value and the component is enabled. Clearing emits `Change` with an empty list, right away (even with `HasApplyButton`).     |
-| `Inline`              | `Boolean` | When `True`, renders the calendar in place instead of a trigger + popup.                                                                                            |
-| `MaxDate`             | `Date`    | Latest selectable date, inclusive. `NullDate()` means no limit.                                                                                                     |
-| `MinDate`             | `Date`    | Earliest selectable date, inclusive. `NullDate()` means no limit.                                                                                                   |
-| `Mode`                | `DateTimePickerMode` | `Single` (default), `Multiple` or `Range`. See Overview.                                                                                                     |
-| `MonthYearNavigation` | `Boolean` | When `True`, the header title opens month and year grids for faster jumps.                                                                                          |
-| `RangeTwoCalendars`   | `Boolean` | `Range` mode only. `True` (default) shows two months side by side; `False` shows one. Always one month on viewports under 640px.                                 |
-| `WeekStart`           | `Integer` | First day of the week, ISO: `1` Monday (default) … `7` Sunday.                                                                                                     |
+| Property              | Type                 | Description                                                                                                                                                                                 |
+| --------------------- | -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `DisplayFormat`       | `Text`               | Optional mask for the trigger text, same tokens as the `DateTimeFormat` client action (e.g. `d/m/Y`, `d M Y H:i`). Empty uses the locale's medium date (and time).                          |
+| `HasApplyButton`      | `Boolean`            | When `True`, the panel shows an **Apply** button and picks stay a draft until it is pressed; see Overview. `False` (default) applies every pick immediately.                                |
+| `HasClear`            | `Boolean`            | When `True`, shows a clear control on the trigger while there is a value and the component is enabled. Clearing emits `Change` with an empty list, right away (even with `HasApplyButton`). |
+| `Inline`              | `Boolean`            | When `True`, renders the calendar in place instead of a trigger + popup.                                                                                                                    |
+| `MaxDate`             | `Date`               | Latest selectable date, inclusive. `NullDate()` means no limit.                                                                                                                             |
+| `MinDate`             | `Date`               | Earliest selectable date, inclusive. `NullDate()` means no limit.                                                                                                                           |
+| `Mode`                | `DateTimePickerMode` | `Single` (default), `Multiple` or `Range`. See Overview.                                                                                                                                    |
+| `MonthYearNavigation` | `Boolean`            | When `True`, the header title opens month and year grids for faster jumps.                                                                                                                  |
+| `RangeTwoCalendars`   | `Boolean`            | `Range` mode only. `True` (default) shows two months side by side; `False` shows one. Always one month on viewports under 640px.                                                            |
+| `WeekStart`           | `Integer`            | First day of the week, ISO: `1` Monday (default) … `7` Sunday.                                                                                                                              |
 
 <hr>
 
 ###### `DateTimePickerConfigTime` structure
 
-| Property        | Type            | Description                                                                                      |
-| --------------- | --------------- | ------------------------------------------------------------------------------------------------ |
-| `HasTime`       | `Boolean`       | When `True` (`Single` mode), shows time dropdowns and keeps the picked time in the emitted value.  |
-| `TimeFormat`    | `TimeFormat`    | `24h` (default) or `12h` with an AM/PM dropdown. Display only; values stay 24h.                 |
-| `TimePrecision` | `TimePrecision` | `hour`, `minute` (default), or `second`. Controls which time dropdowns appear.                  |
-| `TimeStep`      | `Integer`       | Minute step for `minute` precision, second step for `second`. `0` or empty defaults to `30`.    |
+| Property        | Type            | Description                                                                                       |
+| --------------- | --------------- | ------------------------------------------------------------------------------------------------- |
+| `HasTime`       | `Boolean`       | When `True` (`Single` mode), shows time dropdowns and keeps the picked time in the emitted value. |
+| `TimeFormat`    | `TimeFormat`    | `24h` (default) or `12h` with an AM/PM dropdown. Display only; values stay 24h.                   |
+| `TimePrecision` | `TimePrecision` | `hour`, `minute` (default), or `second`. Controls which time dropdowns appear.                    |
+| `TimeStep`      | `Integer`       | Minute step for `minute` precision, second step for `second`. `0` or empty defaults to `30`.      |
 
 <hr>
 
 ###### Events
 
-| Name     | Description                                                                                                                              | Arguments                                              |
-| -------- | ---------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------ |
-| `Change` | Fired when the value changes: a day is picked or toggled, a range is completed, a time dropdown changes, or the value is cleared. Not fired for the same value. | `Identifier` (`Text`), `DateTimeList` (`DateTime List`) |
-| `Blur`   | Fired when focus leaves the component. The trigger, its clear control and the calendar popup count as one, so moving between them does not fire it. | `Identifier` (`Text`)                                  |
-| `Clear`  | Fired when the user clears the value: the trigger ✕ (right away), or the footer **Clear** followed by **Apply**. Fired after `Change`. Not fired for footer Clear without Apply. | `Identifier` (`Text`)                                  |
+| Name     | Description                                                                                                                                                                      | Arguments                                               |
+| -------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------- |
+| `Change` | Fired when the value changes: a day is picked or toggled, a range is completed, a time dropdown changes, or the value is cleared. Not fired for the same value.                  | `Identifier` (`Text`), `DateTimeList` (`DateTime List`) |
+| `Blur`   | Fired when focus leaves the component. The trigger, its clear control and the calendar popup count as one, so moving between them does not fire it.                              | `Identifier` (`Text`)                                   |
+| `Clear`  | Fired when the user clears the value: the trigger ✕ (right away), or the footer **Clear** followed by **Apply**. Fired after `Change`. Not fired for footer Clear without Apply. | `Identifier` (`Text`)                                   |

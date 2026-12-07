@@ -22,18 +22,18 @@ Structured content layout for the **Popup** widget from Service Studio. Use it w
 
 ###### Input parameters
 
-| Name            | Type           | Description                                                                                                                                        |
-| --------------- | -------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `CloseOnEsc`    | `Boolean`      | When `True` (default), pressing `Escape` fires the `Close` event.                                                                                  |
-| `ExtendedClass` | `Text`         | Extra CSS classes added to the component root, separated by spaces.                                                                                |
-| `HasClose`      | `Boolean`      | When `True` (default), shows the top-right close button and reserves header space for it. When `False`, the close button is hidden.               |
-| `HasSeparators` | `Boolean`      | When `True`, draws separators between the header/body and body/footer sections. Default `False`.                                                   |
-| `Height`        | `Integer`      | Fixed height of the popup content in pixels. When `0` (default), height grows with content (still limited by the viewport max-height).            |
-| `MinHeight`     | `Integer`      | Minimum height of the popup content in pixels. Ignored when `Height` is set. When `0` (default), no minimum is applied.                           |
-| `Padding`       | `SapphireSize` | Spacing preset for the dialog padding and section gaps. Supported values: `none`, `s`, `base` (default), `m`, `l`, `xl`.                          |
-| `Theme`         | `Text`         | Space-separated theme tokens, reflected as `data-theme` on the root. `printdocument` is used by the `PrintDocument` pattern.                       |
-| `URL`           | `Text`         | When set, loads this URL in an iframe inside the popup and hides the content of all placeholders. When empty (default), the placeholders show.     |
-| `Width`         | `SapphireSize` | Width preset for the dialog. Supported values: `s` (400px), `m` (600px), `l` (960px, default), `xl` (1200px), `full` (viewport minus 48px).       |
+| Name            | Type           | Description                                                                                                                                    |
+| --------------- | -------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| `CloseOnEsc`    | `Boolean`      | When `True` (default), pressing `Escape` fires the `Close` event.                                                                              |
+| `ExtendedClass` | `Text`         | Extra CSS classes added to the component root, separated by spaces.                                                                            |
+| `HasClose`      | `Boolean`      | When `True` (default), shows the top-right close button and reserves header space for it. When `False`, the close button is hidden.            |
+| `HasSeparators` | `Boolean`      | When `True`, draws separators between the header/body and body/footer sections. Default `False`.                                               |
+| `Height`        | `Integer`      | Fixed height of the popup content in pixels. When `0` (default), height grows with content (still limited by the viewport max-height).         |
+| `MinHeight`     | `Integer`      | Minimum height of the popup content in pixels. Ignored when `Height` is set. When `0` (default), no minimum is applied.                        |
+| `Padding`       | `SapphireSize` | Spacing preset for the dialog padding and section gaps. Supported values: `none`, `s`, `base` (default), `m`, `l`, `xl`.                       |
+| `Theme`         | `Text`         | Space-separated theme tokens, reflected as `data-theme` on the root. `printdocument` is used by the `PrintDocument` pattern.                   |
+| `URL`           | `Text`         | When set, loads this URL in an iframe inside the popup and hides the content of all placeholders. When empty (default), the placeholders show. |
+| `Width`         | `SapphireSize` | Width preset for the dialog. Supported values: `s` (400px), `m` (600px), `l` (960px, default), `xl` (1200px), `full` (viewport minus 48px).    |
 
 <hr>
 

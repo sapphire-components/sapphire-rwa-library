@@ -17,16 +17,16 @@ A layout helper that wraps a platform `Input` placed in a placeholder. The input
 
 ###### Input parameters
 
-| Name         | Type            | Description                                                                                                         |
-| ------------ | --------------- | ------------------------------------------------------------------------------------------------------------------- |
-| `AlignToEnd` | `Boolean`       | When `True`, aligns the input text to the end edge (`text-align: end`). When `False`, text aligns to the start.     |
-| `EnableTextAssistance` | `Boolean` | When `True`, leaves assistive input behaviour to the screen author. When `False`, turns off `autocapitalize`, `autocomplete`, `autocorrect`, `spellcheck`, and predictive text on the wrapped input. |
-| `Enabled`    | `Boolean`       | Enables or disables the field. When `False`, applies disabled styling, blocks input interaction, and disables clear. |
-| `HasClear`   | `Boolean`       | When `True`, shows a clear control while the wrapped input has content.                                             |
-| `HasPasswordStrength` | `Boolean` | When `True`, shows a password strength meter under the input for any input type in the placeholder.               |
-| `IconName`   | `Text`          | Optional leading icon name. Empty string hides the icon.                                                            |
-| `Size`       | `SapphireSize`  | Height, font size and padding preset for the input, from the component tokens: `xs` (28px / 12px), `s` (32px / 13px), `l` (44px / 14px). Other values keep the default (36px / 14px). |
-| `Width`      | `SapphireScale` | Width preset for the wrapper (`auto`, `xs`–`xl12`, `full`, etc.).                                                    |
+| Name                   | Type            | Description                                                                                                                                                                                          |
+| ---------------------- | --------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `AlignToEnd`           | `Boolean`       | When `True`, aligns the input text to the end edge (`text-align: end`). When `False`, text aligns to the start.                                                                                      |
+| `EnableTextAssistance` | `Boolean`       | When `True`, leaves assistive input behaviour to the screen author. When `False`, turns off `autocapitalize`, `autocomplete`, `autocorrect`, `spellcheck`, and predictive text on the wrapped input. |
+| `Enabled`              | `Boolean`       | Enables or disables the field. When `False`, applies disabled styling, blocks input interaction, and disables clear.                                                                                 |
+| `HasClear`             | `Boolean`       | When `True`, shows a clear control while the wrapped input has content.                                                                                                                              |
+| `HasPasswordStrength`  | `Boolean`       | When `True`, shows a password strength meter under the input for any input type in the placeholder.                                                                                                  |
+| `IconName`             | `Text`          | Optional leading icon name. Empty string hides the icon.                                                                                                                                             |
+| `Size`                 | `SapphireSize`  | Height, font size and padding preset for the input, from the component tokens: `xs` (28px / 12px), `s` (32px / 13px), `l` (44px / 14px). Other values keep the default (36px / 14px).                |
+| `Width`                | `SapphireScale` | Width preset for the wrapper (`auto`, `xs`–`xl12`, `full`, etc.).                                                                                                                                    |
 
 <hr>
 
@@ -40,7 +40,7 @@ A layout helper that wraps a platform `Input` placed in a placeholder. The input
 
 ###### Events
 
-| Name       | Description                                                                                                   | Arguments                                                                 |
-| ---------- | ------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------- |
-| `Clear`    | Fired when the clear control is activated (click or `Enter` / `Space`). Clear the input value in the handler. | `Identifier` (`Text`)                                                     |
-| `Strength` | Fired when the measured password strength changes. The first reading does not fire.                          | `Level` (`Text`): `empty`, `weak`, `medium`, or `strong`                 |
+| Name       | Description                                                                                                   | Arguments                                                |
+| ---------- | ------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------- |
+| `Clear`    | Fired when the clear control is activated (click or `Enter` / `Space`). Clear the input value in the handler. | `Identifier` (`Text`)                                    |
+| `Strength` | Fired when the measured password strength changes. The first reading does not fire.                           | `Level` (`Text`): `empty`, `weak`, `medium`, or `strong` |

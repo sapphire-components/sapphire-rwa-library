@@ -14,42 +14,42 @@ A combobox for choosing one or many options from a list. It supports client- or 
 
 ###### Input parameters
 
-| Name                | Type                      | Description                                                                                                                                          |
-| ------------------- | ------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `AllowAdd`          | `Boolean`                 | When `True`, shows an add action in the panel for the current text.                                                                                 |
-| `Enabled`           | `Boolean`                 | Enables or disables interaction. Disabled fields are not interactive.                                                                               |
-| `HasChips`          | `Boolean`                 | When `True`, selected options render as clearable chips. When `False`, the field shows the single selected `Label`.                                 |
-| `IsLoading`         | `Boolean`                 | When `True`, shows the loading state. A non-virtual list is replaced by a spinner.                                                                  |
-| `Keyword`           | `Text`                    | Search the current `OptionValues` belong to. Empty on server-side search leaves the list empty.                                                     |
-| `OptionValues`      | `AutocompleteOption List` | Options rendered in the list. Entries without a string `Value` are ignored.                                                                         |
-| `SearchDebounce`    | `Integer`                 | Delay in milliseconds before `Search` fires while typing. Used only when `SearchServerSide` is `True`.                                              |
-| `SearchPageSize`    | `Integer`                 | Page size for the virtual server-side list. `0` disables virtualization.                                                                            |
-| `SearchServerSide`  | `Boolean`                 | When `True`, the parent filters and pages through `Search` and `Scroll`. When `False`, `OptionValues` are filtered locally by `Label`.              |
-| `SearchStartIndex`  | `Integer`                 | Start index of the `OptionValues` page currently supplied. The new page is pinned to this index when the rows arrive.                               |
-| `SearchTotalCount`  | `Integer`                 | Total number of server matches. Sizes the virtual scroll. `0` disables virtualization.                                                              |
-| `SelectedValues`    | `AutocompleteOption List` | Current selection. Single select keeps at most one entry, and the field shows that entry's `Label`.                                                 |
-| `TextAdd`           | `Text`                    | Label of the add action. The current text is appended while the field is not empty.                                                                 |
-| `TextNoRecords`     | `Text`                    | Message shown when the list has no matches.                                                                                                         |
-| `TextPrompt`        | `Text`                    | Placeholder for the field, and the panel message while a server-side search has no `Keyword` yet.                                                   |
-| `Theme`             | `Text`                    | Optional theme token applied as `data-theme` on the root. Empty removes it.                                                                         |
+| Name               | Type                      | Description                                                                                                                            |
+| ------------------ | ------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| `AllowAdd`         | `Boolean`                 | When `True`, shows an add action in the panel for the current text.                                                                    |
+| `Enabled`          | `Boolean`                 | Enables or disables interaction. Disabled fields are not interactive.                                                                  |
+| `HasChips`         | `Boolean`                 | When `True`, selected options render as clearable chips. When `False`, the field shows the single selected `Label`.                    |
+| `IsLoading`        | `Boolean`                 | When `True`, shows the loading state. A non-virtual list is replaced by a spinner.                                                     |
+| `Keyword`          | `Text`                    | Search the current `OptionValues` belong to. Empty on server-side search leaves the list empty.                                        |
+| `OptionValues`     | `AutocompleteOption List` | Options rendered in the list. Entries without a string `Value` are ignored.                                                            |
+| `SearchDebounce`   | `Integer`                 | Delay in milliseconds before `Search` fires while typing. Used only when `SearchServerSide` is `True`.                                 |
+| `SearchPageSize`   | `Integer`                 | Page size for the virtual server-side list. `0` disables virtualization.                                                               |
+| `SearchServerSide` | `Boolean`                 | When `True`, the parent filters and pages through `Search` and `Scroll`. When `False`, `OptionValues` are filtered locally by `Label`. |
+| `SearchStartIndex` | `Integer`                 | Start index of the `OptionValues` page currently supplied. The new page is pinned to this index when the rows arrive.                  |
+| `SearchTotalCount` | `Integer`                 | Total number of server matches. Sizes the virtual scroll. `0` disables virtualization.                                                 |
+| `SelectedValues`   | `AutocompleteOption List` | Current selection. Single select keeps at most one entry, and the field shows that entry's `Label`.                                    |
+| `TextAdd`          | `Text`                    | Label of the add action. The current text is appended while the field is not empty.                                                    |
+| `TextNoRecords`    | `Text`                    | Message shown when the list has no matches.                                                                                            |
+| `TextPrompt`       | `Text`                    | Placeholder for the field, and the panel message while a server-side search has no `Keyword` yet.                                      |
+| `Theme`            | `Text`                    | Optional theme token applied as `data-theme` on the root. Empty removes it.                                                            |
 
 <hr>
 
 ###### `AutocompleteOption` structure
 
-| Property | Type   | Description                                                                          |
-| -------- | ------ | ------------------------------------------------------------------------------------ |
-| `Label`  | `Text` | Text shown in the list, the field, and chips. Client-side search matches this.      |
+| Property | Type   | Description                                                                                |
+| -------- | ------ | ------------------------------------------------------------------------------------------ |
+| `Label`  | `Text` | Text shown in the list, the field, and chips. Client-side search matches this.             |
 | `Value`  | `Text` | Stable identifier. Selection, chips, and list matching use this. Empty values are dropped. |
 
 <hr>
 
 ###### Events
 
-| Name     | Description                                                                                                      | Arguments                                                      |
-| -------- | ---------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------- |
-| `Add`    | Fired when the add action is activated. The parent adds the option; the selection is not changed here.          | `Identifier` (`Text`), `Value` (`Text`)                        |
-| `Clear`  | Fired when the field clear control removes the typed text.                                                      | `Identifier` (`Text`)                                          |
-| `Scroll` | Fired when a virtual server-side list is scrolled to a page that is not loaded.                                 | `Identifier` (`Text`), `StartIndex` (`Integer`)                |
-| `Search` | Fired (debounced) with the current keyword. Used when `SearchServerSide` is `True`.                             | `Identifier` (`Text`), `EmittedKeyword` (`Text`)               |
+| Name     | Description                                                                                                                | Arguments                                                        |
+| -------- | -------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------- |
+| `Add`    | Fired when the add action is activated. The parent adds the option; the selection is not changed here.                     | `Identifier` (`Text`), `Value` (`Text`)                          |
+| `Clear`  | Fired when the field clear control removes the typed text.                                                                 | `Identifier` (`Text`)                                            |
+| `Scroll` | Fired when a virtual server-side list is scrolled to a page that is not loaded.                                            | `Identifier` (`Text`), `StartIndex` (`Integer`)                  |
+| `Search` | Fired (debounced) with the current keyword. Used when `SearchServerSide` is `True`.                                        | `Identifier` (`Text`), `EmittedKeyword` (`Text`)                 |
 | `Select` | Fired when the user chooses an option or removes a chip. The list is the full selection, including one-item single select. | `Identifier` (`Text`), `EmittedList` (`AutocompleteOption List`) |

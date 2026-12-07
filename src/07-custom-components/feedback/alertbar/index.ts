@@ -1,5 +1,5 @@
 import Helpers from '@utils/helpers';
-import { getSeverityIcon, resolveSemanticSeverity, type SemanticSeverity } from '@utils/severity';
+import { getIntentIcon, resolveSemanticIntent, SapphireIntents, type SapphireIntent } from '@utils/intent';
 import { BaseComponent, type BaseComponentInit } from '@core/base';
 import { resolveShapeType, ShapeTypes, type ShapeType } from '@utils/shape';
 
@@ -9,7 +9,7 @@ export interface IAlertBar extends BaseComponentInit {
 	};
 	enabled: boolean;
 	hasClose: boolean;
-	severity: string;
+	intent: string;
 	shape: ShapeType;
 	size: string;
 	theme: string;
@@ -28,7 +28,7 @@ export default class AlertBar extends BaseComponent {
 	#iconEl: HTMLElement | null = null;
 	#resizeFrame = 0;
 	#resizeObserver: ResizeObserver | null = null;
-	#severity: SemanticSeverity = 'info';
+	#intent: SapphireIntent = SapphireIntents.Info;
 	#shape: ShapeType = ShapeTypes.Rounded;
 	#size = 'm';
 	#theme = '';
@@ -91,8 +91,10 @@ export default class AlertBar extends BaseComponent {
 		if (payload.hasClose !== undefined) {
 			this.#hasClose = Boolean(payload.hasClose);
 		}
-		if (payload.severity !== undefined) {
-			this.#severity = resolveSemanticSeverity(payload.severity);
+		if (payload.intent !== undefined) {
+			// `none` gives a neutral bar; empty and unknown values keep the `info` default.
+			const isNone = (payload.intent ?? '').trim().toLowerCase() === SapphireIntents.None;
+			this.#intent = isNone ? SapphireIntents.None : resolveSemanticIntent(payload.intent);
 		}
 		if (payload.shape !== undefined) {
 			this.#shape = resolveShapeType(payload.shape);
@@ -119,7 +121,7 @@ export default class AlertBar extends BaseComponent {
 		const host = this.widgetEl;
 		host.dataset.enabled = this.#enabled ? 'true' : 'false';
 		host.dataset.hasclose = this.#hasClose ? 'true' : 'false';
-		host.dataset.severity = this.#severity;
+		host.dataset.intent = this.#intent;
 		host.dataset.shape = this.#shape;
 		host.dataset.size = this.#size;
 		if (this.#theme) {
@@ -189,7 +191,8 @@ export default class AlertBar extends BaseComponent {
 	private buildIcon(): void {
 		if (!this.#contentEl) return;
 
-		const icon = getSeverityIcon(this.#severity);
+		// A neutral bar keeps the info glyph, so its layout matches the other intents.
+		const icon = getIntentIcon(this.#intent === SapphireIntents.None ? SapphireIntents.Info : this.#intent);
 
 		if (!this.#iconEl?.isConnected) {
 			this.#iconEl = document.createElement('span');

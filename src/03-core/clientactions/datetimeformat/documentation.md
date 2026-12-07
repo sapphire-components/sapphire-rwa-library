@@ -21,13 +21,13 @@ Use `SapphireRWALibrary.DateTimeFormat` when you need a locale-aware date and/or
 
 ###### Input parameters
 
-| Name        | Type                    | Description                                                                                                                                                          |
-| ----------- | ----------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `DateTime`  | `Date`                  | The date/time to format. If empty, or the OutSystems null date (`1900-01-01 00:00:00`), the current date/time (`new Date()`) is used.                                |
-| `Locale`    | `Text`                  | BCP 47 locale code (for example `en-US`, `pt-PT`). If empty, falls back to `SapphireRWALibrary.State.locale`.                                                        |
-| `DateStyle`   | `Text`                  | Optional date preset passed to `Intl.DateTimeFormat`. Supported values: `full`, `long`, `medium`, `short`. Omit to leave the date part unset. Ignored when `MaskPattern` is set. |
-| `TimeStyle`   | `Text`                  | Optional time preset passed to `Intl.DateTimeFormat`. Supported values: `full`, `long`, `medium`, `short`. Omit to leave the time part unset. Ignored when `MaskPattern` is set. |
-| `MaskPattern` | `Text`                  | Optional token pattern. When non-empty, the result is built from these tokens instead of `DateStyle`, `TimeStyle`, and the field settings in `Options`. Literal characters are copied as-is. |
+| Name          | Type                    | Description                                                                                                                                                                                                              |
+| ------------- | ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `DateTime`    | `Date`                  | The date/time to format. If empty, or the OutSystems null date (`1900-01-01 00:00:00`), the current date/time (`new Date()`) is used.                                                                                    |
+| `Locale`      | `Text`                  | BCP 47 locale code (for example `en-US`, `pt-PT`). If empty, falls back to `SapphireRWALibrary.State.locale`.                                                                                                            |
+| `DateStyle`   | `Text`                  | Optional date preset passed to `Intl.DateTimeFormat`. Supported values: `full`, `long`, `medium`, `short`. Omit to leave the date part unset. Ignored when `MaskPattern` is set.                                         |
+| `TimeStyle`   | `Text`                  | Optional time preset passed to `Intl.DateTimeFormat`. Supported values: `full`, `long`, `medium`, `short`. Omit to leave the time part unset. Ignored when `MaskPattern` is set.                                         |
+| `MaskPattern` | `Text`                  | Optional token pattern. When non-empty, the result is built from these tokens instead of `DateStyle`, `TimeStyle`, and the field settings in `Options`. Literal characters are copied as-is.                             |
 | `Options`     | `DateTimeFormatOptions` | Optional object merged into the formatter options after `DateStyle` / `TimeStyle`. Use for advanced `Intl.DateTimeFormat` settings not covered by the style presets. `timeZone` still applies when `MaskPattern` is set. |
 
 <hr>
@@ -53,30 +53,30 @@ Use `SapphireRWALibrary.DateTimeFormat` when you need a locale-aware date and/or
 
 Each character below is a token. Any other character, including spaces and punctuation, is copied into the result. Prefix a token with `\` to print that character instead of formatting it (`Y-m-d\Z` keeps a literal `Z`).
 
-| Token | Description                                              | Example                                      |
-| ----- | -------------------------------------------------------- | -------------------------------------------- |
-| `d`   | Day of the month, 2 digits                               | `01` to `31`                                 |
-| `D`   | Short weekday name for `Locale`                          | `Mon`                                        |
-| `l`   | Full weekday name for `Locale`                           | `Monday`                                     |
-| `j`   | Day of the month                                         | `1` to `31`                                  |
-| `J`   | Day of the month with an English ordinal suffix          | `1st`, `2nd`, `3rd`, `4th`                   |
-| `w`   | Weekday number                                           | `0` (Sunday) through `6` (Saturday)          |
-| `W`   | ISO week number                                          | `1` through `53`                             |
-| `F`   | Full month name for `Locale`                             | `January`                                    |
-| `m`   | Month number, 2 digits                                   | `01` through `12`                            |
-| `n`   | Month number                                             | `1` through `12`                             |
-| `M`   | Short month name for `Locale`                            | `Jan`                                        |
-| `U`   | Seconds since the Unix epoch                             | `1413704993`                                 |
-| `y`   | Year, 2 digits                                           | `99` or `03`                                 |
-| `Y`   | Year, 4 digits                                           | `1999` or `2003`                             |
-| `Z`   | ISO date-time in UTC                                     | `2017-03-04T01:23:43.000Z`                   |
-| `H`   | Hour, 24-hour, 2 digits                                  | `00` to `23`                                 |
-| `h`   | Hour, 12-hour                                            | `1` to `12`                                  |
-| `G`   | Hour, 12-hour, 2 digits                                  | `01` to `12`                                 |
-| `i`   | Minutes, 2 digits                                        | `00` to `59`                                 |
-| `S`   | Seconds, 2 digits                                        | `00` to `59`                                 |
-| `s`   | Seconds                                                  | `0` to `59`                                  |
-| `K`   | Day period for `Locale`                                  | `AM` or `PM`                                 |
+| Token | Description                                     | Example                             |
+| ----- | ----------------------------------------------- | ----------------------------------- |
+| `d`   | Day of the month, 2 digits                      | `01` to `31`                        |
+| `D`   | Short weekday name for `Locale`                 | `Mon`                               |
+| `l`   | Full weekday name for `Locale`                  | `Monday`                            |
+| `j`   | Day of the month                                | `1` to `31`                         |
+| `J`   | Day of the month with an English ordinal suffix | `1st`, `2nd`, `3rd`, `4th`          |
+| `w`   | Weekday number                                  | `0` (Sunday) through `6` (Saturday) |
+| `W`   | ISO week number                                 | `1` through `53`                    |
+| `F`   | Full month name for `Locale`                    | `January`                           |
+| `m`   | Month number, 2 digits                          | `01` through `12`                   |
+| `n`   | Month number                                    | `1` through `12`                    |
+| `M`   | Short month name for `Locale`                   | `Jan`                               |
+| `U`   | Seconds since the Unix epoch                    | `1413704993`                        |
+| `y`   | Year, 2 digits                                  | `99` or `03`                        |
+| `Y`   | Year, 4 digits                                  | `1999` or `2003`                    |
+| `Z`   | ISO date-time in UTC                            | `2017-03-04T01:23:43.000Z`          |
+| `H`   | Hour, 24-hour, 2 digits                         | `00` to `23`                        |
+| `h`   | Hour, 12-hour                                   | `1` to `12`                         |
+| `G`   | Hour, 12-hour, 2 digits                         | `01` to `12`                        |
+| `i`   | Minutes, 2 digits                               | `00` to `59`                        |
+| `S`   | Seconds, 2 digits                               | `00` to `59`                        |
+| `s`   | Seconds                                         | `0` to `59`                         |
+| `K`   | Day period for `Locale`                         | `AM` or `PM`                        |
 
 Examples for `en-US`: `d/m/Y H:i` → `04/03/2026 13:05`. `l, F j, Y` → `Wednesday, March 4, 2026`.
 

@@ -19,7 +19,7 @@ A collapsible menu section for side navigation. A clickable header (optional ico
 | --------------- | --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `ExtendedClass` | `Text`    | Extra CSS classes added to the `.dropdownmenu` root.                                                                                                          |
 | `IconName`      | `Text`    | Leading icon in the header (`SapphireSize` `S`). Empty hides the icon. Hidden on nested menus.                                                                |
-| `Identifier`    | `Text`    | Reflected as `data-identifier` on the root. Also the key for the saved open state, so it must be unique among menus. The component emits no events.          |
+| `Identifier`    | `Text`    | Reflected as `data-identifier` on the root. Also the key for the saved open state, so it must be unique among menus. The component emits no events.           |
 | `IsOpen`        | `Boolean` | Initial `data-isopen` value rendered on the root. The script then applies the saved local storage state (closed if none), and changes after init are ignored. |
 | `ItemId`        | `Text`    | Reflected as `data-itemid` on the root. Key for the saved open state when `Identifier` is empty.                                                              |
 | `ItemParentId`  | `Text`    | Reflected as `data-itemparentid` on the root. Not read by the script.                                                                                         |
@@ -37,8 +37,8 @@ A collapsible menu section for side navigation. A clickable header (optional ico
 
 ###### Client methods
 
-| Name      | Description                                           |
-| --------- | ----------------------------------------------------- |
-| `open()`  | Opens the menu and saves the state to local storage.  |
-| `close()` | Closes the menu and saves the state to local storage. |
+| Name                                     | Description                                                                                                                        |
+| ---------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| `open()`                                 | Opens the menu and saves the state to local storage.                                                                               |
+| `close()`                                | Closes the menu and saves the state to local storage.                                                                              |
 | `markTraditionalLinksActive(screenName)` | Adds `active` to links in the menu whose path ends in `{screenName}.aspx`, preferring links in the current module. Called on init. |

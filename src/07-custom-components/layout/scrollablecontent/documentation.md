@@ -11,21 +11,21 @@ A vertical content layout with a fixed header, a scrollable body, and an optiona
 
 ###### Input parameters
 
-| Name        | Type            | Description                                                                                                         |
-| ----------- | --------------- | ------------------------------------------------------------------------------------------------------------------- |
-| `Enabled`   | `Boolean`       | Enables or disables the component visually / interactively as configured in the widget.                             |
-| `Height`    | `Text`          | Fixed height of the container in pixels. When empty / unset, height is not forced and content can grow naturally.   |
-| `MaxHeight` | `Integer`       | Maximum height of the container in pixels. When `0`, no max-height is applied.                                      |
-| `Width`     | `SapphireScale` | Width preset for the container (`auto`, `xs`–`xl12`, `full`, etc.).                                                  |
+| Name        | Type            | Description                                                                                                       |
+| ----------- | --------------- | ----------------------------------------------------------------------------------------------------------------- |
+| `Enabled`   | `Boolean`       | Enables or disables the component visually / interactively as configured in the widget.                           |
+| `Height`    | `Text`          | Fixed height of the container in pixels. When empty / unset, height is not forced and content can grow naturally. |
+| `MaxHeight` | `Integer`       | Maximum height of the container in pixels. When `0`, no max-height is applied.                                    |
+| `Width`     | `SapphireScale` | Width preset for the container (`auto`, `xs`–`xl12`, `full`, etc.).                                               |
 
 <hr>
 
 ###### Placeholders
 
-| Name           | Description                                                                                       |
-| -------------- | ------------------------------------------------------------------------------------------------- |
-| `Header`       | Top section for a title or custom content. Hidden when empty.                                     |
-| `Body`         | Main scrollable content area. Grows to fill remaining space between header and footer.            |
-| `FooterLeft`   | Left-aligned content in the footer grid (e.g. secondary actions).                                 |
-| `FooterCenter` | Center-aligned content in the footer grid.                                                        |
-| `FooterRight`  | Right-aligned content in the footer grid (e.g. primary actions).                                  |
+| Name           | Description                                                                            |
+| -------------- | -------------------------------------------------------------------------------------- |
+| `Header`       | Top section for a title or custom content. Hidden when empty.                          |
+| `Body`         | Main scrollable content area. Grows to fill remaining space between header and footer. |
+| `FooterLeft`   | Left-aligned content in the footer grid (e.g. secondary actions).                      |
+| `FooterCenter` | Center-aligned content in the footer grid.                                             |
+| `FooterRight`  | Right-aligned content in the footer grid (e.g. primary actions).                       |

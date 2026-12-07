@@ -19,11 +19,11 @@ div[data-block$='SapphireCard'] {
 		border-color: var(--color-primary);
 	}
 
-	// Severity: a light background and a thicker start edge in the semantic color. `default` draws neither.
-	@each $severity in info, success, warning, error {
-		&[data-severity='#{$severity}'] {
-			background-color: var(--color-#{$severity}-light);
-			border-inline-start: 4px solid var(--color-#{$severity});
+	// Intent: a light background and a thicker start edge in the semantic color. `none` draws neither.
+	@each $intent in info, success, warning, error {
+		&[data-intent='#{$intent}'] {
+			background-color: var(--color-#{$intent}-light);
+			border-inline-start: 4px solid var(--color-#{$intent});
 		}
 	}
 

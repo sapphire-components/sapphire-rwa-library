@@ -20,3 +20,14 @@
 		--iconcolor: #{$value};
 	}
 }
+
+/* Intent (SapphireIntent) wins over IconColor and BgColor. 'none' leaves them in control.
+   The icon always sits on the light surface in the dark colour, with or without a shape
+   (see _styles-shape.scss for the no-shape case). Placed after the colour loop so equal specificity resolves in its favour. */
+@each $intent in (info, success, warning, error) {
+	.svg-icon[data-intent='#{$intent}'] {
+		--bgcolor: var(--color-#{$intent}-light);
+		--bgcolor-transparent: color-mix(in srgb, var(--color-#{$intent}) 20%, transparent);
+		--iconcolor: var(--color-#{$intent}-dark);
+	}
+}

@@ -12,15 +12,15 @@ The helper does not create the checkbox or the label content itself. You provide
 
 ###### Input parameters
 
-| Name    | Type            | Description |
-| ------- | --------------- | ----------- |
+| Name    | Type            | Description                                                                                   |
+| ------- | --------------- | --------------------------------------------------------------------------------------------- |
 | `Width` | `SapphireScale` | Width preset for the helper container (used by the platform to size the inline-flex wrapper). |
 
 <hr>
 
 ###### Placeholders
 
-| Name       | Description |
-| ---------- | ----------- |
-| `Checkbox` | The platform checkbox input/markup to display. |
+| Name       | Description                                         |
+| ---------- | --------------------------------------------------- |
+| `Checkbox` | The platform checkbox input/markup to display.      |
 | `Label`    | The label text/markup associated with the checkbox. |

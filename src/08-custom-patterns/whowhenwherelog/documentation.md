@@ -18,14 +18,14 @@ For `en-US`, a full sentence reads: `Prescribed on 2026-03-14 at 09:30 by Dr. Si
 
 ###### Input parameters
 
-| Name         | Type      | Description                                                                                                                                                       |
-| ------------ | --------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `Action`     | `Text`    | Catalog key for the verb that opens the sentence. Translated for `Locale`. Empty omits the verb.                                                                  |
+| Name         | Type      | Description                                                                                                                                                          |
+| ------------ | --------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Action`     | `Text`    | Catalog key for the verb that opens the sentence. Translated for `Locale`. Empty omits the verb.                                                                     |
 | `Date`       | `Date`    | Date shown as `YYYY-MM-DD` using the UTC calendar date. The translated "on" is included only when `Action` is present. Empty or invalid omits the date and the word. |
-| `Hour12`     | `Boolean` | When `True`, `Time` uses a 12-hour clock with `AM` / `PM`. When `False`, `Time` is `HH:mm`.                                                                       |
-| `Locale`     | `Text`    | BCP 47 locale for `Action` and the connecting words (for example `en-US`, `pt-PT`). Empty falls back to `SapphireRWALibrary.State.locale`, then `en-US`.          |
-| `Location`   | `Text`    | Place shown after the translated "in". Empty omits it.                                                                                                            |
-| `OnBehalfOf` | `Text`    | Person shown after the translated "on behalf of". Empty omits it.                                                                                                 |
-| `Specialty`  | `Text`    | Specialty shown after the translated "from". Empty omits it.                                                                                                      |
-| `Time`       | `Text`    | Time shown after the translated "at". Accepts `HH`, `HH:mm`, or `HH:mm:ss`. Display is `HH:mm`, or `h:mm AM` / `h:mm PM` when `Hour12` is `True`. Empty omits it. |
-| `Who`        | `Text`    | Person shown after the translated "by". Empty omits it.                                                                                                           |
+| `Hour12`     | `Boolean` | When `True`, `Time` uses a 12-hour clock with `AM` / `PM`. When `False`, `Time` is `HH:mm`.                                                                          |
+| `Locale`     | `Text`    | BCP 47 locale for `Action` and the connecting words (for example `en-US`, `pt-PT`). Empty falls back to `SapphireRWALibrary.State.locale`, then `en-US`.             |
+| `Location`   | `Text`    | Place shown after the translated "in". Empty omits it.                                                                                                               |
+| `OnBehalfOf` | `Text`    | Person shown after the translated "on behalf of". Empty omits it.                                                                                                    |
+| `Specialty`  | `Text`    | Specialty shown after the translated "from". Empty omits it.                                                                                                         |
+| `Time`       | `Text`    | Time shown after the translated "at". Accepts `HH`, `HH:mm`, or `HH:mm:ss`. Display is `HH:mm`, or `h:mm AM` / `h:mm PM` when `Hour12` is `True`. Empty omits it.    |
+| `Who`        | `Text`    | Person shown after the translated "by". Empty omits it.                                                                                                              |

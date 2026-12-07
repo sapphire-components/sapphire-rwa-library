@@ -9,15 +9,15 @@ A layout helper that wraps filter UI content into a horizontal bar. When `IsStic
 
 ###### Input parameters
 
-| Name       | Type      | Description |
-| ---------- | --------- | ----------- |
+| Name       | Type      | Description                                                             |
+| ---------- | --------- | ----------------------------------------------------------------------- |
 | `IsSticky` | `Boolean` | When `True`, pins the bar to the top of the page while content scrolls. |
 
 <hr>
 
 ###### Placeholders
 
-| Name      | Description |
-| --------- | ----------- |
+| Name      | Description                                                                          |
+| --------- | ------------------------------------------------------------------------------------ |
 | `Actions` | Optional area for filter actions (buttons, menus, etc.) displayed in the bar header. |
-| `Content` | The main filter UI/content rendered inside the bar. |
+| `Content` | The main filter UI/content rendered inside the bar.                                  |

@@ -1,7 +1,7 @@
 import Helpers from '@utils/helpers';
 import { BaseComponent, type BaseComponentInit } from '@core/base';
 import { ValidationMessage } from '@utils/validation-message';
-import { resolveSapphireSeverity, type SapphireSeverity } from '@utils/severity';
+import { resolveSapphireIntent, type SapphireIntent } from '@utils/intent';
 
 export interface IButtonChoice extends BaseComponentInit {
 	actions: {
@@ -13,7 +13,7 @@ export interface IButtonChoice extends BaseComponentInit {
 	groupName: string;
 	isSelected: boolean;
 	isValid: boolean;
-	severity: string | null;
+	intent: string | null;
 	validationMessage: string;
 }
 
@@ -35,7 +35,7 @@ export default class ButtonChoice extends BaseComponent {
 	#isValid = true;
 	#validationMessage = '';
 	#validationMessageCtrl!: ValidationMessage;
-	#severity: SapphireSeverity = 'default';
+	#intent: SapphireIntent = 'none';
 	#wrapperEl!: HTMLElement;
 	buttonChoiceContentEl!: HTMLElement;
 
@@ -166,8 +166,8 @@ export default class ButtonChoice extends BaseComponent {
 		if (payload.validationMessage !== undefined) {
 			this.#validationMessage = String(payload.validationMessage ?? '');
 		}
-		if (payload.severity !== undefined) {
-			this.#severity = resolveSapphireSeverity(payload.severity);
+		if (payload.intent !== undefined) {
+			this.#intent = resolveSapphireIntent(payload.intent);
 		}
 
 		this.reflectState();
@@ -225,7 +225,7 @@ export default class ButtonChoice extends BaseComponent {
 		this.widgetEl.dataset.allowunselect = this.#allowUnselect ? 'true' : 'false';
 		this.widgetEl.dataset.groupname = this.#groupName;
 		this.widgetEl.dataset.isvalid = this.#isValid ? 'true' : 'false';
-		this.widgetEl.dataset.severity = this.#severity;
+		this.widgetEl.dataset.intent = this.#intent;
 	}
 
 	private currentIconName(): string {

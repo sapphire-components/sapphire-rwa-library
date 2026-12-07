@@ -11,7 +11,7 @@ A bordered card with a header, a body, and a three-part footer. The header can e
 - **ActionsWhenOpen** is shown while the body is visible (open, or not expandable). **ActionsWhenClosed** is shown only while an expandable card is closed. Both sit at the end of the **Header** (right in LTR, left in RTL).
 - `Height` and `MaxHeight` apply while the body is visible. Only **Content** scrolls. A closed expandable card stays the height of its header.
 - `Density` sets the padding on **Header**, **Content**, and **Footer**. All `SapphireDensity` values are supported. An unknown value falls back to `default`.
-- `Severity` is written to `data-severity` on the root. `Info`, `Success`, `Warning`, and `Error` get a light background (`--color-<severity>-light`) and a 4px start border in that semantic color. `Default` draws neither. `Discontinued` status wins over the severity background. An unknown value falls back to `default`.
+- `Intent` is written to `data-intent` on the root. `Info`, `Success`, `Warning`, and `Error` get a light background (`--color-<intent>-light`) and a 4px start border in that semantic color. `Default` draws neither. `Discontinued` status wins over the intent background. An unknown value falls back to `default`.
 - `Status` is written to `data-status` on the root. Only `Discontinued` has a look for now: a darker grey background (`--color-neutral-3`). The other statuses are reflected but not styled. An unknown value falls back to `default`.
 - `Theme` is written to `data-theme` on the root and updated from `parametersChanged`. An empty theme removes the attribute.
 - **FooterLeft**, **FooterCenter**, and **FooterRight** size to their content. Left content stays on the left, center content stays centered, and right content stays on the right. A center-only footer stays centered because the empty side placeholders take no width. A **Content** or **Footer** with no children takes no space.
@@ -20,21 +20,21 @@ A bordered card with a header, a body, and a three-part footer. The header can e
 
 ###### Input parameters
 
-| Name            | Type               | Description                                                                                                                                                                      |
-| --------------- | ------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `Density`       | `SapphireDensity`  | Padding of the header, content, and footer. `dense` is 4px, `compact` is 8px, `default` is 16px, `comfortable` is 24px. Unknown values fall back to `default`.                   |
-| `Enabled`       | `Boolean`          | Enables or disables header toggle and the favorite / selectable icon clicks.                                                                                                     |
-| `HasExpandable` | `Boolean`          | When `True`, a header click toggles the body. When `False`, header, content, and footer stay visible and the header does not toggle.                                             |
-| `HasFavorite`   | `Boolean`          | When `True`, shows the favorite icon under the selectable icon.                                                                                                                  |
-| `HasSelectable` | `Boolean`          | When `True`, shows the selectable icon at the start of the header.                                                                                                               |
-| `Height`        | `Integer`          | Fixed height in pixels while the body is visible. When `0`, height is not forced.                                                                                                |
-| `IsFavorite`    | `Boolean`          | Favorite state. `True` shows `star-full`; `False` shows `star`. Updated from outside without firing `ToggleFavorite`.                                                            |
-| `IsOpen`        | `Boolean`          | Open state of an expandable card. Updated from outside without firing `ToggleOpen`.                                                                                              |
-| `IsSelected`    | `Boolean`          | Selected state. `True` shows `check-square`; `False` shows `square`. Updated from outside without firing `ToggleSelect`.                                                         |
-| `MaxHeight`     | `Integer`          | Maximum height in pixels while the body is visible. When `0`, no max-height is applied.                                                                                          |
-| `Severity`      | `SapphireSeverity` | Semantic severity, reflected as `data-severity`. `Info`, `Success`, `Warning`, and `Error` get a light background and a 4px start border in that color. `Default` draws neither. |
-| `Status`        | `SapphireStatus`   | Record status, reflected as `data-status`. `Discontinued` gives the card a darker grey background. Other statuses are not styled yet.                                            |
-| `Theme`         | `Text`             | Space-separated theme tokens, reflected as `data-theme`. Empty removes the attribute. Updated on `parametersChanged`.                                                            |
+| Name            | Type              | Description                                                                                                                                                                  |
+| --------------- | ----------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Density`       | `SapphireDensity` | Padding of the header, content, and footer. `dense` is 4px, `compact` is 8px, `default` is 16px, `comfortable` is 24px. Unknown values fall back to `default`.               |
+| `Enabled`       | `Boolean`         | Enables or disables header toggle and the favorite / selectable icon clicks.                                                                                                 |
+| `HasExpandable` | `Boolean`         | When `True`, a header click toggles the body. When `False`, header, content, and footer stay visible and the header does not toggle.                                         |
+| `HasFavorite`   | `Boolean`         | When `True`, shows the favorite icon under the selectable icon.                                                                                                              |
+| `HasSelectable` | `Boolean`         | When `True`, shows the selectable icon at the start of the header.                                                                                                           |
+| `Height`        | `Integer`         | Fixed height in pixels while the body is visible. When `0`, height is not forced.                                                                                            |
+| `IsFavorite`    | `Boolean`         | Favorite state. `True` shows `star-full`; `False` shows `star`. Updated from outside without firing `ToggleFavorite`.                                                        |
+| `IsOpen`        | `Boolean`         | Open state of an expandable card. Updated from outside without firing `ToggleOpen`.                                                                                          |
+| `IsSelected`    | `Boolean`         | Selected state. `True` shows `check-square`; `False` shows `square`. Updated from outside without firing `ToggleSelect`.                                                     |
+| `MaxHeight`     | `Integer`         | Maximum height in pixels while the body is visible. When `0`, no max-height is applied.                                                                                      |
+| `Intent`        | `SapphireIntent`  | Semantic intent, reflected as `data-intent`. `Info`, `Success`, `Warning`, and `Error` get a light background and a 4px start border in that color. `Default` draws neither. |
+| `Status`        | `SapphireStatus`  | Record status, reflected as `data-status`. `Discontinued` gives the card a darker grey background. Other statuses are not styled yet.                                        |
+| `Theme`         | `Text`            | Space-separated theme tokens, reflected as `data-theme`. Empty removes the attribute. Updated on `parametersChanged`.                                                        |
 
 <hr>
 

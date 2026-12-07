@@ -19,10 +19,10 @@ Sends an event of `Type` with `Data` to this window and to every other window, t
 
 **Input parameters**
 
-| Name   | Type            | Description                                                                                               |
-| ------ | --------------- | --------------------------------------------------------------------------------------------------------- |
+| Name   | Type            | Description                                                                                             |
+| ------ | --------------- | ------------------------------------------------------------------------------------------------------- |
 | `Type` | `Text`          | Name of the event. Optional. Listeners with the same `Type`, and listeners with `Type` `*`, receive it. |
-| `Data` | `KeyValue List` | Payload. Each item has a `Key` and a `Value`, both `Text`. Mandatory.                                     |
+| `Data` | `KeyValue List` | Payload. Each item has a `Key` and a `Value`, both `Text`. Mandatory.                                   |
 
 <hr>
 
@@ -32,14 +32,14 @@ Has no visual output. It registers when the block is ready and unregisters when 
 
 **Input parameters**
 
-| Name   | Type   | Description                                                                                                                         |
-| ------ | ------ | ----------------------------------------------------------------------------------------------------------------------------------- |
+| Name   | Type   | Description                                                                                                                        |
+| ------ | ------ | ---------------------------------------------------------------------------------------------------------------------------------- |
 | `Type` | `Text` | Name of the event to listen to. Use `*` to receive every event. Empty listens only for events sent with an empty `Type`. Optional. |
 
 **Events**
 
-| Name       | Parameters               | Description                                                                     |
-| ---------- | ------------------------ | ------------------------------------------------------------------------------- |
+| Name       | Parameters               | Description                                                                        |
+| ---------- | ------------------------ | ---------------------------------------------------------------------------------- |
 | `Received` | `Data` (`KeyValue List`) | Raised when a matching event arrives. `Data` is the list passed to `EventEmitter`. |
 
 <hr>

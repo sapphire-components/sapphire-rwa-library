@@ -1,4 +1,4 @@
-.buttonchoice[data-severity='info'] {
+.buttonchoice[data-intent='info'] {
 	.buttonchoice-wrapper {
 		--btn-ring: var(--color-info);
 		background-color: var(--color-info-light);
@@ -7,7 +7,7 @@
 	}
 }
 
-.buttonchoice[data-severity='info'][data-isselected='true'] {
+.buttonchoice[data-intent='info'][data-isselected='true'] {
 	.buttonchoice-wrapper {
 		--btn-focus: var(--color-neutral-0);
 		--btn-focus-inner: var(--color-info-dark);
@@ -18,7 +18,7 @@
 	}
 }
 
-.buttonchoice[data-severity='success'] {
+.buttonchoice[data-intent='success'] {
 	.buttonchoice-wrapper {
 		--btn-ring: var(--color-success);
 		background-color: var(--color-success-light);
@@ -27,7 +27,7 @@
 	}
 }
 
-.buttonchoice[data-severity='success'][data-isselected='true'] {
+.buttonchoice[data-intent='success'][data-isselected='true'] {
 	.buttonchoice-wrapper {
 		--btn-focus: var(--color-neutral-0);
 		--btn-focus-inner: var(--color-success-dark);
@@ -38,7 +38,7 @@
 	}
 }
 
-.buttonchoice[data-severity='warning'] {
+.buttonchoice[data-intent='warning'] {
 	.buttonchoice-wrapper {
 		--btn-ring: var(--color-warning);
 		background-color: var(--color-warning-light);
@@ -47,7 +47,7 @@
 	}
 }
 
-.buttonchoice[data-severity='warning'][data-isselected='true'] {
+.buttonchoice[data-intent='warning'][data-isselected='true'] {
 	.buttonchoice-wrapper {
 		--btn-focus: var(--color-neutral-0);
 		--btn-focus-inner: var(--color-warning-dark);
@@ -58,7 +58,7 @@
 	}
 }
 
-.buttonchoice[data-severity='error'] {
+.buttonchoice[data-intent='error'] {
 	.buttonchoice-wrapper {
 		--btn-ring: var(--color-error);
 		background-color: var(--color-error-light);
@@ -67,7 +67,7 @@
 	}
 }
 
-.buttonchoice[data-severity='error'][data-isselected='true'] {
+.buttonchoice[data-intent='error'][data-isselected='true'] {
 	.buttonchoice-wrapper {
 		--btn-focus: var(--color-neutral-0);
 		--btn-focus-inner: var(--color-error-dark);

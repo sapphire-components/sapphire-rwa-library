@@ -1,6 +1,7 @@
 .svg-icon[data-size='xs2'],
 .svg-icon[data-size='xs'] {
-	&[data-shape]:not([data-shape='']) {
+	&[data-shape]:not([data-shape='']),
+	&:is([data-intent='info'], [data-intent='success'], [data-intent='warning'], [data-intent='error']) {
 		height: 12px;
 		width: 12px;
 		svg {
@@ -15,7 +16,8 @@
 }
 
 .svg-icon[data-size='s'] {
-	&[data-shape]:not([data-shape='']) {
+	&[data-shape]:not([data-shape='']),
+	&:is([data-intent='info'], [data-intent='success'], [data-intent='warning'], [data-intent='error']) {
 		height: 16px;
 		width: 16px;
 		svg {
@@ -30,7 +32,8 @@
 }
 
 .svg-icon[data-size='m'] {
-	&[data-shape]:not([data-shape='']) {
+	&[data-shape]:not([data-shape='']),
+	&:is([data-intent='info'], [data-intent='success'], [data-intent='warning'], [data-intent='error']) {
 		height: 24px;
 		width: 24px;
 		svg {
@@ -45,7 +48,8 @@
 }
 
 .svg-icon[data-size='l'] {
-	&[data-shape]:not([data-shape='']) {
+	&[data-shape]:not([data-shape='']),
+	&:is([data-intent='info'], [data-intent='success'], [data-intent='warning'], [data-intent='error']) {
 		height: 32px;
 		width: 32px;
 		svg {
@@ -66,7 +70,8 @@
 .svg-icon[data-size='xl5'],
 .svg-icon[data-size='xl6'],
 .svg-icon[data-size='xl7'] {
-	&[data-shape]:not([data-shape='']) {
+	&[data-shape]:not([data-shape='']),
+	&:is([data-intent='info'], [data-intent='success'], [data-intent='warning'], [data-intent='error']) {
 		height: 40px;
 		width: 40px;
 		svg {

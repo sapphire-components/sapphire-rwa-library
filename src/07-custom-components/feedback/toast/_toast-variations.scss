@@ -1,25 +1,25 @@
 @use 'sass:color';
 
 .toast-notification {
-	&[data-severity='info'] {
+	&[data-intent='info'] {
 		background-color: var(--color-info);
 		.toast-notification-progress {
 			background-color: var(--color-info-dark);
 		}
 	}
-	&[data-severity='error'] {
+	&[data-intent='error'] {
 		background-color: var(--color-error);
 		.toast-notification-progress {
 			background-color: var(--color-error-dark);
 		}
 	}
-	&[data-severity='success'] {
+	&[data-intent='success'] {
 		background-color: var(--color-success);
 		.toast-notification-progress {
 			background-color: var(--color-success-dark);
 		}
 	}
-	&[data-severity='warning'] {
+	&[data-intent='warning'] {
 		background-color: var(--color-warning);
 		.toast-notification-progress {
 			background-color: var(--color-warning-dark);

@@ -18,17 +18,17 @@ A tabbed layout made of three widgets: `Tabs` (the shell), `TabHeader` (one head
 
 ###### Input parameters
 
-| Name            | Type      | Description                                                                                                                                                  |
-| --------------- | --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `ActiveTab`     | `Integer` | 0-based index of the selected tab. Reflected as `data-activetab` on the root. Updates after init call `setTabIndex` (fires `Change`, then re-renders).       |
-| `BottomDistance`| `Integer` | Extra pixels reserved below the content when `IsFullHeight` is `True` on the page (not inside a popup). Written as `--tabs-bottom-distance`. `0` is `0px`.   |
-| `Enabled`       | `Boolean` | Reflected as `data-enabled` on `.sapphire-tabs`. Header clicks and keyboard are not gated on this flag.                                                      |
-| `HasScroll`     | `Boolean` | When `True`, sets `data-hasscroll="true"` so `.sapphire-tabs-content` scrolls vertically.                                                                     |
-| `Height`        | `Integer` | Inline `height` on `.sapphire-tabs` in pixels. `0` leaves height unset.                                                                                       |
-| `IsFullHeight`  | `Boolean` | When `True`, sets `data-isfullheight="true"` and sizes `.sapphire-tabs-content` to fill the remaining viewport (or popup body) as described above.            |
-| `MaxHeight`     | `Integer` | Inline `max-height` on `.sapphire-tabs` in pixels. `0` leaves it unset.                                                                                       |
-| `MinHeight`     | `Integer` | Inline `min-height` on `.sapphire-tabs` in pixels. `0` leaves it unset.                                                                                       |
-| `Theme`         | `Text`    | Visual variant. Empty / default is underline tabs. `button` and `pills` are supported; if the value contains `pills`, overflow is turned off.                 |
+| Name             | Type      | Description                                                                                                                                                |
+| ---------------- | --------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `ActiveTab`      | `Integer` | 0-based index of the selected tab. Reflected as `data-activetab` on the root. Updates after init call `setTabIndex` (fires `Change`, then re-renders).     |
+| `BottomDistance` | `Integer` | Extra pixels reserved below the content when `IsFullHeight` is `True` on the page (not inside a popup). Written as `--tabs-bottom-distance`. `0` is `0px`. |
+| `Enabled`        | `Boolean` | Reflected as `data-enabled` on `.sapphire-tabs`. Header clicks and keyboard are not gated on this flag.                                                    |
+| `HasScroll`      | `Boolean` | When `True`, sets `data-hasscroll="true"` so `.sapphire-tabs-content` scrolls vertically.                                                                  |
+| `Height`         | `Integer` | Inline `height` on `.sapphire-tabs` in pixels. `0` leaves height unset.                                                                                    |
+| `IsFullHeight`   | `Boolean` | When `True`, sets `data-isfullheight="true"` and sizes `.sapphire-tabs-content` to fill the remaining viewport (or popup body) as described above.         |
+| `MaxHeight`      | `Integer` | Inline `max-height` on `.sapphire-tabs` in pixels. `0` leaves it unset.                                                                                    |
+| `MinHeight`      | `Integer` | Inline `min-height` on `.sapphire-tabs` in pixels. `0` leaves it unset.                                                                                    |
+| `Theme`          | `Text`    | Visual variant. Empty / default is underline tabs. `button` and `pills` are supported; if the value contains `pills`, overflow is turned off.              |
 
 <hr>
 
@@ -65,8 +65,8 @@ One panel. Nest these in the `Tabs` content area, in the **same order** as the h
 
 Input parameters:
 
-| Name      | Type      | Description                                              |
-| --------- | --------- | -------------------------------------------------------- |
+| Name      | Type      | Description                                                     |
+| --------- | --------- | --------------------------------------------------------------- |
 | `Enabled` | `Boolean` | Widget input; not currently applied by the `TabContent` script. |
 
 Placeholders:

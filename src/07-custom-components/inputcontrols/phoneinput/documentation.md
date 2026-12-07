@@ -17,22 +17,22 @@ A phone field with a country dropdown and a number input. The closed dropdown sh
 
 ###### Input parameters
 
-| Name                | Type      | Description                                                                                                                                                          |
-| ------------------- | --------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `CountryCode`       | `Text`    | ISO 3166-1 alpha-2 country code. `UK` maps to `GB`. Empty falls through to `DialCode`, then the default country.                                                     |
-| `DialCode`          | `Integer` | Calling code without `+` (for example `351`). Used when `CountryCode` is empty.                                                                                      |
-| `Enabled`           | `Boolean` | Enables or disables the dropdown and the number input.                                                                                                               |
-| `FavoriteCountries` | `Text`    | Countries pinned to the top. Comma, space, or semicolon separated (`PT, US, GB`), or a JSON array (`["PT","US","GB"]`). Unknown codes are ignored.                   |
-| `Locale`            | `Text`    | BCP 47 locale for country names and list order (for example `en-US`, `pt-PT`). Empty or invalid values fall back to `SapphireRWALibrary.State.locale`, then `en-US`. |
-| `PhoneNumber`       | `Text`    | National digits for the selected country. An international value (`+351912345678` or `00351912345678`) selects the country and stores the national digits.           |
+| Name                | Type           | Description                                                                                                                                                                                                                                                                                                                         |
+| ------------------- | -------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `CountryCode`       | `Text`         | ISO 3166-1 alpha-2 country code. `UK` maps to `GB`. Empty falls through to `DialCode`, then the default country.                                                                                                                                                                                                                    |
+| `DialCode`          | `Integer`      | Calling code without `+` (for example `351`). Used when `CountryCode` is empty.                                                                                                                                                                                                                                                     |
+| `Enabled`           | `Boolean`      | Enables or disables the dropdown and the number input.                                                                                                                                                                                                                                                                              |
+| `FavoriteCountries` | `Text`         | Countries pinned to the top. Comma, space, or semicolon separated (`PT, US, GB`), or a JSON array (`["PT","US","GB"]`). Unknown codes are ignored.                                                                                                                                                                                  |
+| `Locale`            | `Text`         | BCP 47 locale for country names and list order (for example `en-US`, `pt-PT`). Empty or invalid values fall back to `SapphireRWALibrary.State.locale`, then `en-US`.                                                                                                                                                                |
+| `PhoneNumber`       | `Text`         | National digits for the selected country. An international value (`+351912345678` or `00351912345678`) selects the country and stores the national digits.                                                                                                                                                                          |
 | `Size`              | `SapphireSize` | Height and type preset for the field. Supported: `xs` (28px, 12px type), `s` (32px, 13px type), `m` / `base` (36px, 14px type, default), `l` (44px, 14px type). The country panel text uses the same type size; its rows keep their padding, so their height follows the type, not the field height. Other values fall back to `m`. |
 
 <hr>
 
 ###### Events
 
-| Name     | Description                                            | Arguments                                                              |
-| -------- | ------------------------------------------------------ | ---------------------------------------------------------------------- |
+| Name     | Description                                            | Arguments                                                                                     |
+| -------- | ------------------------------------------------------ | --------------------------------------------------------------------------------------------- |
 | `Change` | Fired when the user changes the country or the number. | `CountryCode` (`Text`), `DialCode` (`Integer`), `PhoneNumber` (`Text`), `IsValid` (`Boolean`) |
 
 <hr>

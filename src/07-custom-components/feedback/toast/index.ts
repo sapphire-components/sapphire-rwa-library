@@ -1,12 +1,12 @@
 import Helpers from '@utils/helpers';
-import { getSeverityIcon, resolveSemanticSeverity, type SemanticSeverity } from '@utils/severity';
+import { getIntentIcon, resolveSemanticIntent, type SemanticIntent } from '@utils/intent';
 import { tmplToastMessage } from './templates';
 
 export interface IToastMessage {
 	body: string;
 	hasClose: boolean;
 	id: number;
-	severity: string;
+	intent: string;
 	timeToLive: number;
 	title: string;
 }
@@ -22,7 +22,7 @@ export default class Toast {
 	createToastNotification(message: IToastMessage): void {
 		message.id = ++this.nextId;
 
-		message.severity = resolveSemanticSeverity(message.severity);
+		message.intent = resolveSemanticIntent(message.intent);
 
 		this.list.push(message);
 		this.addToastMessage(message);
@@ -50,7 +50,7 @@ export default class Toast {
 		let toastMessageClose = fragment.querySelector('.toast-notification-content-close') as HTMLElement;
 
 		toastMessage.setAttribute('data-id', String(message.id));
-		toastMessage.setAttribute('data-severity', message.severity);
+		toastMessage.setAttribute('data-intent', message.intent);
 		toastMessage.style.setProperty('--time-to-live', `${message.timeToLive}s`);
 		toastMessageTitle.innerText = message.title || '';
 		toastMessageBody.innerHTML = message.body;
@@ -61,7 +61,7 @@ export default class Toast {
 		}
 
 		const toastMessageIcon = toastMessage.querySelector('.toast-notification-content-icon') as HTMLElement;
-		toastMessageIcon.innerHTML = Helpers.placeIcon(getSeverityIcon(message.severity as SemanticSeverity), 'm');
+		toastMessageIcon.innerHTML = Helpers.placeIcon(getIntentIcon(message.intent as SemanticIntent), 'm');
 
 		this.elToastContainer.prepend(toastMessage);
 		this.updateCloseAllVisibility();

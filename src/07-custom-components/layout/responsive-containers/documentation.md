@@ -13,20 +13,20 @@ Arranges its children into responsive columns, either as a CSS grid or as a maso
 
 ###### Input parameters
 
-| Name            | Type           | Description                                                                                                                                                    |
-| --------------- | -------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `Columns`       | `Integer`      | Fixed column count for `grid` and `masonry`. Ignores available width. `0` (default) uses `MinColWidth` instead.                                                 |
-| `ExtendedClass` | `Text`         | Extra CSS classes added to the component root, separated by spaces.                                                                                            |
-| `Gap`           | `SapphireSize` | Space between items. Spacing steps `none` to `xl4`. Defaults to `m` (24px). In `grid` this is the grid gap. In `masonry` it spaces columns and stacked cards.   |
-| `Identifier`    | `Text`         | Optional identifier, rendered as `data-identifier` on the component root.                                                                                      |
-| `Layout`        | `Layout`       | `Grid` (default) or `Masonry`.                                                                                                                                 |
+| Name            | Type           | Description                                                                                                                                                                    |
+| --------------- | -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `Columns`       | `Integer`      | Fixed column count for `grid` and `masonry`. Ignores available width. `0` (default) uses `MinColWidth` instead.                                                                |
+| `ExtendedClass` | `Text`         | Extra CSS classes added to the component root, separated by spaces.                                                                                                            |
+| `Gap`           | `SapphireSize` | Space between items. Spacing steps `none` to `xl4`. Defaults to `m` (24px). In `grid` this is the grid gap. In `masonry` it spaces columns and stacked cards.                  |
+| `Identifier`    | `Text`         | Optional identifier, rendered as `data-identifier` on the component root.                                                                                                      |
+| `Layout`        | `Layout`       | `Grid` (default) or `Masonry`.                                                                                                                                                 |
 | `MinColWidth`   | `Integer`      | Minimum column width, in pixels. Used when `Columns` is `0`. Defaults to `320`. Drives `minmax` in `grid` and the `columns` width in `masonry`. Capped at the container width. |
-| `Theme`         | `Text`         | Optional space-separated theme tokens, rendered as `data-theme` on the component root.                                                                         |
+| `Theme`         | `Text`         | Optional space-separated theme tokens, rendered as `data-theme` on the component root.                                                                                         |
 
 <hr>
 
 ###### Placeholders
 
-| Name         | Description                                                                                                                    |
-| ------------ | ------------------------------------------------------------------------------------------------------------------------------ |
+| Name         | Description                                                                                                                      |
+| ------------ | -------------------------------------------------------------------------------------------------------------------------------- |
 | `Containers` | Elements to place in the layout. Each direct child becomes an item. A single List inside is unwrapped so its rows are the items. |

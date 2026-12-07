@@ -1,16 +1,16 @@
 import { BaseComponent, type BaseComponentInit } from '@core/base';
-import { getSeverityIcon, resolveSemanticSeverity, type SemanticSeverity } from '@utils/severity';
+import { getIntentIcon, resolveSemanticIntent, type SemanticIntent } from '@utils/intent';
 import Helpers from '@utils/helpers';
 
 export interface IStatus extends BaseComponentInit {
 	label: string;
-	severity: string;
+	intent: string;
 	size: string;
 }
 
 export default class Status extends BaseComponent {
 	#label = '';
-	#severity: SemanticSeverity = 'info';
+	#intent: SemanticIntent = 'info';
 	#size: string = 'm';
 
 	constructor(config: IStatus) {
@@ -46,8 +46,8 @@ export default class Status extends BaseComponent {
 		if (payload.label !== undefined) {
 			this.#label = payload.label ?? '';
 		}
-		if (payload.severity !== undefined) {
-			this.#severity = resolveSemanticSeverity(payload.severity);
+		if (payload.intent !== undefined) {
+			this.#intent = resolveSemanticIntent(payload.intent);
 		}
 		if (payload.size !== undefined) {
 			this.#size = payload.size ?? 'm';
@@ -57,10 +57,10 @@ export default class Status extends BaseComponent {
 	private render(): void {
 		if (!this.widgetEl) return;
 
-		const icon = getSeverityIcon(this.#severity);
+		const icon = getIntentIcon(this.#intent);
 
 		this.widgetEl.classList.add('status');
-		this.widgetEl.dataset.severity = this.#severity;
+		this.widgetEl.dataset.intent = this.#intent;
 		this.widgetEl.dataset.size = this.#size;
 		this.widgetEl.replaceChildren();
 

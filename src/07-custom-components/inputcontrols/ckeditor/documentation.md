@@ -16,13 +16,13 @@ A rich-text editor built on CKEditor 5 Classic (open-source / vanilla JS). The w
 
 ###### Input parameters
 
-| Name          | Type      | Description                                                                                                                              |
-| ------------- | --------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
-| `Content`     | `Text`    | HTML content of the editor. Applied on init only. To replace content after init, call `SetCKEditorContent`.                              |
-| `Enabled`     | `Boolean` | Enables or disables editing. When `False`, the editor is read-only and uses disabled styling.                                            |
-| `HasToolbar`  | `Boolean` | When `True`, shows the Classic toolbar. When `False`, the toolbar is hidden.                                                             |
-| `Height`      | `Integer` | Editor height in pixels. `0` leaves height unset. Applied at init and reapplied on widget resize.                                        |
-| `Placeholder` | `Text`    | Placeholder shown when the editor is empty.                                                                                              |
+| Name          | Type      | Description                                                                                                 |
+| ------------- | --------- | ----------------------------------------------------------------------------------------------------------- |
+| `Content`     | `Text`    | HTML content of the editor. Applied on init only. To replace content after init, call `SetCKEditorContent`. |
+| `Enabled`     | `Boolean` | Enables or disables editing. When `False`, the editor is read-only and uses disabled styling.               |
+| `HasToolbar`  | `Boolean` | When `True`, shows the Classic toolbar. When `False`, the toolbar is hidden.                                |
+| `Height`      | `Integer` | Editor height in pixels. `0` leaves height unset. Applied at init and reapplied on widget resize.           |
+| `Placeholder` | `Text`    | Placeholder shown when the editor is empty.                                                                 |
 
 <hr>
 
@@ -40,17 +40,17 @@ Fixed Classic toolbar (token-string `ToolbarOptions` is not supported yet). Cont
 
 ###### Events
 
-| Name               | Description                                                                                                                                                                                          | Arguments                                                  |
-| ------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------- |
-| `Blur`             | Fired when the editor loses focus.                                                                                                                                                                   | `Identifier` (`Text`)                                      |
-| `Change`           | Fired on every user edit. Empty editor → `""`. Does not fire for `SetCKEditorContent`, and does not fire while Source is on.                                                                         | `Identifier` (`Text`), `Text` (`Text`), `Html` (`Text`)    |
-| `ChangeDetection`  | Fired when live `Change` reporting starts or stops. `IsActive` is `False` while Source is on and `True` when Source is turned off. Starts active; not fired on init.                                | `Identifier` (`Text`), `IsActive` (`Boolean`)              |
-| `Focus`            | Fired when the editor gains focus.                                                                                                                                                                   | `Identifier` (`Text`)                                      |
+| Name              | Description                                                                                                                                                          | Arguments                                               |
+| ----------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------- |
+| `Blur`            | Fired when the editor loses focus.                                                                                                                                   | `Identifier` (`Text`)                                   |
+| `Change`          | Fired on every user edit. Empty editor → `""`. Does not fire for `SetCKEditorContent`, and does not fire while Source is on.                                         | `Identifier` (`Text`), `Text` (`Text`), `Html` (`Text`) |
+| `ChangeDetection` | Fired when live `Change` reporting starts or stops. `IsActive` is `False` while Source is on and `True` when Source is turned off. Starts active; not fired on init. | `Identifier` (`Text`), `IsActive` (`Boolean`)           |
+| `Focus`           | Fired when the editor gains focus.                                                                                                                                   | `Identifier` (`Text`)                                   |
 
 <hr>
 
 ###### Client Actions
 
-| Name                 | Description                                                                                                                                                                                                                   | Arguments                                 |
-| -------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------- |
+| Name                 | Description                                                                                                                                                                                                                                                                                      | Arguments                                 |
+| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------- |
 | `SetCKEditorContent` | Global client action to replace the editor HTML from outside (instead of changing the `Content` input). Sanitized with DOMPurify and applied silently (does not fire `Change`). `Identifier` must match the widget instance. Call `SapphireRWALibrary.CKEditor.setContent(Identifier, Content)`. | `Identifier` (`Text`), `Content` (`Text`) |

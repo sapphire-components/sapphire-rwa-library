@@ -11,12 +11,12 @@ A horizontal rule. Color, thickness, vertical margins, and width come from input
 
 ###### Input parameters
 
-| Name            | Type            | Description                                                                                                |
-| --------------- | --------------- | ---------------------------------------------------------------------------------------------------------- |
-| `ExtendedClass` | `Text`          | Extra CSS classes added to the component root.                                                            |
-| `Identifier`    | `Text`          | Optional identifier written to `data-identifier`.                                                          |
-| `MarginBottom`  | `SapphireSize`  | Space below the line. Defaults to `base`.                                                                  |
-| `MarginTop`     | `SapphireSize`  | Space above the line. Defaults to `base`.                                                                  |
-| `Theme`         | `Text`          | Optional space-separated theme tokens written to `data-theme`.                                             |
-| `Thickness`     | `Integer`       | Line height in pixels. Defaults to `1`.                                                                    |
+| Name            | Type            | Description                                                                                                 |
+| --------------- | --------------- | ----------------------------------------------------------------------------------------------------------- |
+| `ExtendedClass` | `Text`          | Extra CSS classes added to the component root.                                                              |
+| `Identifier`    | `Text`          | Optional identifier written to `data-identifier`.                                                           |
+| `MarginBottom`  | `SapphireSize`  | Space below the line. Defaults to `base`.                                                                   |
+| `MarginTop`     | `SapphireSize`  | Space above the line. Defaults to `base`.                                                                   |
+| `Theme`         | `Text`          | Optional space-separated theme tokens written to `data-theme`.                                              |
+| `Thickness`     | `Integer`       | Line height in pixels. Defaults to `1`.                                                                     |
 | `Width`         | `SapphireScale` | Width preset (`auto`, `xs`–`xl12`, `full`, etc.) applied through `data-widthcomponent`. Defaults to `full`. |

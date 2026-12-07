@@ -2,6 +2,12 @@
 	background-color: transparent;
 }
 
+/* An intent with no shape still shows its light background (see _styles.scss), as a circle. */
+.svg-icon:is([data-intent='info'], [data-intent='success'], [data-intent='warning'], [data-intent='error']):is(:not([data-shape]), [data-shape='']) {
+	background-color: var(--bgcolor);
+	border-radius: 9999px;
+}
+
 .svg-icon[data-shape='none'] {
 	border-radius: 0;
 }

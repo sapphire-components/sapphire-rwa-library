@@ -13,25 +13,25 @@ Start an interval with `IntervalStart`. To react to its ticks, place an `Interva
 
 ###### Client actions
 
-| Name                      | Returns               | Description                                                                                                                                                          |
-| ------------------------- | --------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `IntervalStart`           | `Text`                | Creates an interval and turns it on. Returns its `IntervalId`, or empty when `Milliseconds` is not greater than `0`.                                                |
-| `IntervalPause`           | `Boolean`             | Turns the interval off. It stays registered and can be resumed. Returns `False` when the id is unknown.                                                             |
-| `IntervalResume`          | `Boolean`             | Turns a paused interval back on. The next tick fires a full `Milliseconds` later. Has no effect on a running interval. Returns `False` when the id is unknown.       |
-| `IntervalSetMilliseconds` | `Boolean`             | Changes the cadence and keeps the tick count. A running interval restarts its wait from now. A paused interval stays paused. Returns `False` when the id is unknown or `Milliseconds` is not greater than `0`. |
-| `IntervalClear`           | `Boolean`             | Stops and removes the interval, in every tab when shared. Returns `False` when the id is unknown.                                                                   |
-| `IntervalClearAll`        | —                     | Stops and removes every interval of this tab. Shared intervals are removed from every tab.                                                                          |
-| `IntervalIsActive`        | `Boolean`              | `True` when the interval exists and is on (not paused). For a shared interval, the result is the same in every tab.                                                |
+| Name                      | Returns   | Description                                                                                                                                                                                                    |
+| ------------------------- | --------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `IntervalStart`           | `Text`    | Creates an interval and turns it on. Returns its `IntervalId`, or empty when `Milliseconds` is not greater than `0`.                                                                                           |
+| `IntervalPause`           | `Boolean` | Turns the interval off. It stays registered and can be resumed. Returns `False` when the id is unknown.                                                                                                        |
+| `IntervalResume`          | `Boolean` | Turns a paused interval back on. The next tick fires a full `Milliseconds` later. Has no effect on a running interval. Returns `False` when the id is unknown.                                                 |
+| `IntervalSetMilliseconds` | `Boolean` | Changes the cadence and keeps the tick count. A running interval restarts its wait from now. A paused interval stays paused. Returns `False` when the id is unknown or `Milliseconds` is not greater than `0`. |
+| `IntervalClear`           | `Boolean` | Stops and removes the interval, in every tab when shared. Returns `False` when the id is unknown.                                                                                                              |
+| `IntervalClearAll`        | —         | Stops and removes every interval of this tab. Shared intervals are removed from every tab.                                                                                                                     |
+| `IntervalIsActive`        | `Boolean` | `True` when the interval exists and is on (not paused). For a shared interval, the result is the same in every tab.                                                                                            |
 
 <hr>
 
 ###### Input parameters
 
-| Name               | Type      | Used by                                     | Description                                                                                                                                                            |
-| ------------------ | --------- | ------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `IntervalId`       | `Text`    | All except `IntervalClearAll`               | Name of the interval. In `IntervalStart`, leave it empty to get a generated id (`interval-…`), returned by the action. Starting an id that already exists replaces it. |
-| `Milliseconds`     | `Integer` | `IntervalStart`, `IntervalSetMilliseconds`  | Time between ticks, in milliseconds. Must be greater than `0`. Optional in `IntervalStart`, where it defaults to `1000` (1 second). Mandatory in `IntervalSetMilliseconds`. |
-| `SharedAcrossTabs` | `Boolean` | `IntervalStart`                             | Optional, defaults to `False`. `False`: the interval exists only in this tab. `True`: it is shared with every open tab of the app.                                    |
+| Name               | Type      | Used by                                    | Description                                                                                                                                                                 |
+| ------------------ | --------- | ------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `IntervalId`       | `Text`    | All except `IntervalClearAll`              | Name of the interval. In `IntervalStart`, leave it empty to get a generated id (`interval-…`), returned by the action. Starting an id that already exists replaces it.      |
+| `Milliseconds`     | `Integer` | `IntervalStart`, `IntervalSetMilliseconds` | Time between ticks, in milliseconds. Must be greater than `0`. Optional in `IntervalStart`, where it defaults to `1000` (1 second). Mandatory in `IntervalSetMilliseconds`. |
+| `SharedAcrossTabs` | `Boolean` | `IntervalStart`                            | Optional, defaults to `False`. `False`: the interval exists only in this tab. `True`: it is shared with every open tab of the app.                                          |
 
 <hr>
 

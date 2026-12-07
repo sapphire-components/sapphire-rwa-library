@@ -1,3 +1,4 @@
+@use 'sass:string';
 @use '../../../01-foundations/_mixins.scss' as *;
 
 div[data-block$='AlertBar'] {
@@ -39,8 +40,8 @@ div[data-block$='AlertBar'] {
 	&-icon,
 	.alertbar-close {
 		&::before {
-			// `unquote` keeps the escape, so the built CSS stays ASCII-only.
-			content: unquote('"\\200b" / ""');
+			// `string.unquote` keeps the escape, so the built CSS stays ASCII-only.
+			content: string.unquote('"\\200b" / ""');
 			width: 0;
 		}
 	}
@@ -148,27 +149,32 @@ div[data-block$='AlertBar'] {
 		border-radius: 9999px;
 	}
 
-	&[data-severity='info'] {
+	&[data-intent='none'] {
+		background-color: var(--color-neutral-9);
+		border-color: var(--color-neutral-9);
+	}
+
+	&[data-intent='info'] {
 		background-color: var(--color-info);
 		border-color: var(--color-info);
 	}
 
-	&[data-severity='warning'] {
+	&[data-intent='warning'] {
 		background-color: var(--color-warning);
 		border-color: var(--color-warning);
 	}
 
-	&[data-severity='success'] {
+	&[data-intent='success'] {
 		background-color: var(--color-success);
 		border-color: var(--color-success);
 	}
 
-	&[data-severity='error'] {
+	&[data-intent='error'] {
 		background-color: var(--color-error);
 		border-color: var(--color-error);
 	}
 
-	&[data-severity='warning'] {
+	&[data-intent='warning'] {
 		color: var(--color-neutral-10);
 
 		a,
@@ -183,7 +189,18 @@ div[data-block$='AlertBar'] {
 	}
 
 	&[data-theme~='light'] {
-		&[data-severity='info'] {
+		&[data-intent='none'] {
+			background-color: var(--color-neutral-1);
+			border-color: var(--color-neutral-4);
+			color: var(--color-neutral-10);
+			a,
+			.btn,
+			.svg-icon {
+				color: var(--color-neutral-10);
+			}
+		}
+
+		&[data-intent='info'] {
 			background-color: var(--color-info-light);
 			border-color: var(--color-info);
 			color: var(--color-info-dark);
@@ -196,7 +213,7 @@ div[data-block$='AlertBar'] {
 
 		// `warning-dark` on `warning-light` is about 3.2:1, below AA for text.
 		// Text uses `neutral-10`; the icon and close control keep `warning-dark` (non-text, 3:1).
-		&[data-severity='warning'] {
+		&[data-intent='warning'] {
 			background-color: var(--color-warning-light);
 			border-color: var(--color-warning);
 			color: var(--color-neutral-10);
@@ -212,7 +229,7 @@ div[data-block$='AlertBar'] {
 			}
 		}
 
-		&[data-severity='success'] {
+		&[data-intent='success'] {
 			background-color: var(--color-success-light);
 			border-color: var(--color-success);
 			color: var(--color-success-dark);
@@ -223,7 +240,7 @@ div[data-block$='AlertBar'] {
 			}
 		}
 
-		&[data-severity='error'] {
+		&[data-intent='error'] {
 			background-color: var(--color-error-light);
 			border-color: var(--color-error);
 			color: var(--color-error-dark);

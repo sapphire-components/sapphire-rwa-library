@@ -15,17 +15,17 @@ A compact HSV color picker. The host shows a swatch of the committed color; acti
 
 ###### Input parameters
 
-| Name         | Type      | Description                                                                                                                                                         |
-| ------------ | --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Name         | Type      | Description                                                                                                                                                                                                                                |
+| ------------ | --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `AllowEmpty` | `Boolean` | When `False`, Apply cannot emit an empty value, the hex input is styled invalid while empty or malformed, and Clear is hidden. When `True`, Clear commits an empty value (fires `Change` and closes). Apply may also emit an empty string. |
-| `Enabled`    | `Boolean` | Enables or disables interaction. Disabled pickers ignore clicks and close any open overlay without emitting.                                                        |
-| `ShowInput`  | `Boolean` | When `True`, shows an editable hex field in the overlay. When `False`, color can only be chosen from the HSV plane.                                                 |
-| `Value`      | `Text`    | Committed hexadecimal color (`#rrggbb` or `#rgb`). Empty means no color. Updates while the overlay is closed refresh the trigger; an open draft is not overwritten. |
+| `Enabled`    | `Boolean` | Enables or disables interaction. Disabled pickers ignore clicks and close any open overlay without emitting.                                                                                                                               |
+| `ShowInput`  | `Boolean` | When `True`, shows an editable hex field in the overlay. When `False`, color can only be chosen from the HSV plane.                                                                                                                        |
+| `Value`      | `Text`    | Committed hexadecimal color (`#rrggbb` or `#rgb`). Empty means no color. Updates while the overlay is closed refresh the trigger; an open draft is not overwritten.                                                                        |
 
 <hr>
 
 ###### Events
 
-| Name     | Description                                                                                     | Arguments                               |
-| -------- | ----------------------------------------------------------------------------------------------- | --------------------------------------- |
+| Name     | Description                                                                                                    | Arguments                               |
+| -------- | -------------------------------------------------------------------------------------------------------------- | --------------------------------------- |
 | `Change` | Fired when Apply is pressed with a valid color, or when Clear commits an empty value (`AllowEmpty` is `True`). | `Identifier` (`Text`), `Value` (`Text`) |
