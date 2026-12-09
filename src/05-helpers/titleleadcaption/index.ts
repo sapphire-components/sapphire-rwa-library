@@ -1,7 +1,7 @@
 import { BaseComponent, type BaseComponentInit } from '@core/base';
 
 // SapphireSize ids that have a `.margin-bottom-*` utility in the spacing scale.
-const MARGIN_BOTTOM_SIZES = ['none', 'xs3', 'xs2', 'xs', 's', 'base', 'm', 'l', 'xl', 'xl2', 'xl3', 'xl4'] as const;
+const MARGIN_BOTTOM_SIZES = ['none', 'xs3', 'xs2', 'xs', 's', 'base', 'm', 'l', 'xl', 'xl2', 'xl3', 'xl4', 'xl5', 'xl6', 'xl7', 'xl8', 'xl9', 'xl10', 'xl11', 'xl12'] as const;
 
 interface ITitleLeadCaption extends BaseComponentInit {
 	actions: {};

@@ -10,7 +10,15 @@ $sapphire-spacing:
 	'xl' 40px,
 	'xl2' 48px,
 	'xl3' 64px,
-	'xl4' 100px;
+	'xl4' 80px,
+	'xl5' 96px,
+	'xl6' 128px,
+	'xl7' 160px,
+	'xl8' 192px,
+	'xl9' 256px,
+	'xl10' 320px,
+	'xl11' 384px,
+	'xl12' 512px;
 
 @each $key, $value in $sapphire-spacing {
 	.margin-#{$key} {

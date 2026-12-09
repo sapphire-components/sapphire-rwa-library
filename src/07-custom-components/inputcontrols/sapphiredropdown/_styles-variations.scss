@@ -29,3 +29,8 @@
 		color: var(--color-text-disabled);
 	}
 }
+
+// Inside-traditional layout: pill-shaped triggers.
+.layout[data-theme~='inside-traditional'] .sapphiredropdown-trigger {
+	border-radius: 100px;
+}

@@ -1,4 +1,4 @@
-/*!  SapphireRWALibrary PROD v0.6.169 2026-12-07T18:21:47.086Z */
+/*!  SapphireRWALibrary PROD v0.6.170 2026-12-09T14:54:52.276Z */
 a:focus-visible,
 select:focus-visible,
 textarea:focus-visible,
@@ -1329,9 +1329,17 @@ sub,
   --space-none: 0;
   --space-s: 8px;
   --space-xl: 40px;
+  --space-xl10: 320px;
+  --space-xl11: 384px;
+  --space-xl12: 512px;
   --space-xl2: 48px;
   --space-xl3: 64px;
-  --space-xl4: 100px;
+  --space-xl4: 80px;
+  --space-xl5: 96px;
+  --space-xl6: 128px;
+  --space-xl7: 160px;
+  --space-xl8: 192px;
+  --space-xl9: 256px;
   --space-xs: 4px;
   --space-xs2: 2px;
   --space-xs3: 1px;
@@ -7238,6 +7246,14 @@ div[data-block$=ButtonChoice].buttonchoice[data-intent] .buttonchoice-wrapper:fo
   box-shadow: inset 1px 0 0 0 var(--color-error), inset 0 1px 0 0 var(--color-error), inset 0 -1px 0 0 var(--color-error);
 }
 
+/* Disabled split arrow keeps its own border (inline-start removed), so the
+   inset ring on top of it doubles the top, end and bottom edges. Keep the
+   border, tint it with the ring colour and drop the ring. */
+.buttondropdown[data-issplitbutton=true][data-enabled=false] .buttondropdown-arrow {
+  border-color: var(--btn-ring);
+  box-shadow: none;
+}
+
 /* Size presets from the SapphireSize input, matching .btn-xsmall/.btn-small/.btn-large.
    'm' (and any unsupported value) keeps the default .btn metrics, so it has no rule. */
 .buttondropdown[data-size=xs] .btn {
@@ -7350,6 +7366,19 @@ div[data-block$=ButtonChoice].buttonchoice[data-intent] .buttonchoice-wrapper:fo
 
 .buttondropdown:not([data-isvalid=false]):not([data-enabled=false]) :is(.buttondropdown-label, .buttondropdown-arrow).btn-tertiary:focus-visible {
   box-shadow: inset 0 0 0 2px var(--btn-focus, var(--color-primary-dark));
+}
+
+.layout[data-theme~=inside-traditional] .buttondropdown .buttondropdown-label,
+.layout[data-theme~=inside-traditional] .buttondropdown .buttondropdown-arrow {
+  border-radius: 100px;
+}
+.layout[data-theme~=inside-traditional] .buttondropdown[data-issplitbutton=true] .buttondropdown-label {
+  border-end-end-radius: 0;
+  border-start-end-radius: 0;
+}
+.layout[data-theme~=inside-traditional] .buttondropdown[data-issplitbutton=true] .buttondropdown-arrow {
+  border-end-start-radius: 0;
+  border-start-start-radius: 0;
 }
 div[data-block$=ButtonDropdown] {
   display: inline-flex;
@@ -7752,6 +7781,7 @@ div[data-block$=SapphireCard] {
 .sapphirecard-header-actionswhenclosed, .sapphirecard-header-actionswhenopen {
   flex: 0 0 auto;
   margin-inline-start: auto;
+  text-align: right;
 }
 .sapphirecard-header-actionswhenclosed:empty, .sapphirecard-header-actionswhenopen:empty {
   display: none;
@@ -10109,6 +10139,10 @@ div[data-block$=Status] {
 .sapphiredropdown[data-enabled=false] .sapphiredropdown-clear,
 .sapphiredropdown[data-enabled=false] .sapphiredropdown-chevron {
   color: var(--color-text-disabled);
+}
+
+.layout[data-theme~=inside-traditional] .sapphiredropdown-trigger {
+  border-radius: 100px;
 }
 div[data-block$=SapphireDropdown] {
   display: contents;
@@ -15499,47 +15533,399 @@ div[data-block$=LazyList].lazylist .list.list-group,
 }
 
 .margin-xl4 {
-  margin: 100px !important;
+  margin: 80px !important;
 }
 
 .margin-inline-xl4 {
-  margin-inline: 100px !important;
+  margin-inline: 80px !important;
 }
 
 .margin-block-xl4 {
-  margin-block: 100px !important;
+  margin-block: 80px !important;
 }
 
 .margin-inline-start-xl4 {
-  margin-inline-start: 100px !important;
+  margin-inline-start: 80px !important;
 }
 
 .margin-inline-end-xl4 {
-  margin-inline-end: 100px !important;
+  margin-inline-end: 80px !important;
 }
 
 .margin-block-start-xl4 {
-  margin-block-start: 100px !important;
+  margin-block-start: 80px !important;
 }
 
 .margin-block-end-xl4 {
-  margin-block-end: 100px !important;
+  margin-block-end: 80px !important;
 }
 
 .margin-top-xl4 {
-  margin-top: 100px !important;
+  margin-top: 80px !important;
 }
 
 .margin-right-xl4 {
-  margin-right: 100px !important;
+  margin-right: 80px !important;
 }
 
 .margin-bottom-xl4 {
-  margin-bottom: 100px !important;
+  margin-bottom: 80px !important;
 }
 
 .margin-left-xl4 {
-  margin-left: 100px !important;
+  margin-left: 80px !important;
+}
+
+.margin-xl5 {
+  margin: 96px !important;
+}
+
+.margin-inline-xl5 {
+  margin-inline: 96px !important;
+}
+
+.margin-block-xl5 {
+  margin-block: 96px !important;
+}
+
+.margin-inline-start-xl5 {
+  margin-inline-start: 96px !important;
+}
+
+.margin-inline-end-xl5 {
+  margin-inline-end: 96px !important;
+}
+
+.margin-block-start-xl5 {
+  margin-block-start: 96px !important;
+}
+
+.margin-block-end-xl5 {
+  margin-block-end: 96px !important;
+}
+
+.margin-top-xl5 {
+  margin-top: 96px !important;
+}
+
+.margin-right-xl5 {
+  margin-right: 96px !important;
+}
+
+.margin-bottom-xl5 {
+  margin-bottom: 96px !important;
+}
+
+.margin-left-xl5 {
+  margin-left: 96px !important;
+}
+
+.margin-xl6 {
+  margin: 128px !important;
+}
+
+.margin-inline-xl6 {
+  margin-inline: 128px !important;
+}
+
+.margin-block-xl6 {
+  margin-block: 128px !important;
+}
+
+.margin-inline-start-xl6 {
+  margin-inline-start: 128px !important;
+}
+
+.margin-inline-end-xl6 {
+  margin-inline-end: 128px !important;
+}
+
+.margin-block-start-xl6 {
+  margin-block-start: 128px !important;
+}
+
+.margin-block-end-xl6 {
+  margin-block-end: 128px !important;
+}
+
+.margin-top-xl6 {
+  margin-top: 128px !important;
+}
+
+.margin-right-xl6 {
+  margin-right: 128px !important;
+}
+
+.margin-bottom-xl6 {
+  margin-bottom: 128px !important;
+}
+
+.margin-left-xl6 {
+  margin-left: 128px !important;
+}
+
+.margin-xl7 {
+  margin: 160px !important;
+}
+
+.margin-inline-xl7 {
+  margin-inline: 160px !important;
+}
+
+.margin-block-xl7 {
+  margin-block: 160px !important;
+}
+
+.margin-inline-start-xl7 {
+  margin-inline-start: 160px !important;
+}
+
+.margin-inline-end-xl7 {
+  margin-inline-end: 160px !important;
+}
+
+.margin-block-start-xl7 {
+  margin-block-start: 160px !important;
+}
+
+.margin-block-end-xl7 {
+  margin-block-end: 160px !important;
+}
+
+.margin-top-xl7 {
+  margin-top: 160px !important;
+}
+
+.margin-right-xl7 {
+  margin-right: 160px !important;
+}
+
+.margin-bottom-xl7 {
+  margin-bottom: 160px !important;
+}
+
+.margin-left-xl7 {
+  margin-left: 160px !important;
+}
+
+.margin-xl8 {
+  margin: 192px !important;
+}
+
+.margin-inline-xl8 {
+  margin-inline: 192px !important;
+}
+
+.margin-block-xl8 {
+  margin-block: 192px !important;
+}
+
+.margin-inline-start-xl8 {
+  margin-inline-start: 192px !important;
+}
+
+.margin-inline-end-xl8 {
+  margin-inline-end: 192px !important;
+}
+
+.margin-block-start-xl8 {
+  margin-block-start: 192px !important;
+}
+
+.margin-block-end-xl8 {
+  margin-block-end: 192px !important;
+}
+
+.margin-top-xl8 {
+  margin-top: 192px !important;
+}
+
+.margin-right-xl8 {
+  margin-right: 192px !important;
+}
+
+.margin-bottom-xl8 {
+  margin-bottom: 192px !important;
+}
+
+.margin-left-xl8 {
+  margin-left: 192px !important;
+}
+
+.margin-xl9 {
+  margin: 256px !important;
+}
+
+.margin-inline-xl9 {
+  margin-inline: 256px !important;
+}
+
+.margin-block-xl9 {
+  margin-block: 256px !important;
+}
+
+.margin-inline-start-xl9 {
+  margin-inline-start: 256px !important;
+}
+
+.margin-inline-end-xl9 {
+  margin-inline-end: 256px !important;
+}
+
+.margin-block-start-xl9 {
+  margin-block-start: 256px !important;
+}
+
+.margin-block-end-xl9 {
+  margin-block-end: 256px !important;
+}
+
+.margin-top-xl9 {
+  margin-top: 256px !important;
+}
+
+.margin-right-xl9 {
+  margin-right: 256px !important;
+}
+
+.margin-bottom-xl9 {
+  margin-bottom: 256px !important;
+}
+
+.margin-left-xl9 {
+  margin-left: 256px !important;
+}
+
+.margin-xl10 {
+  margin: 320px !important;
+}
+
+.margin-inline-xl10 {
+  margin-inline: 320px !important;
+}
+
+.margin-block-xl10 {
+  margin-block: 320px !important;
+}
+
+.margin-inline-start-xl10 {
+  margin-inline-start: 320px !important;
+}
+
+.margin-inline-end-xl10 {
+  margin-inline-end: 320px !important;
+}
+
+.margin-block-start-xl10 {
+  margin-block-start: 320px !important;
+}
+
+.margin-block-end-xl10 {
+  margin-block-end: 320px !important;
+}
+
+.margin-top-xl10 {
+  margin-top: 320px !important;
+}
+
+.margin-right-xl10 {
+  margin-right: 320px !important;
+}
+
+.margin-bottom-xl10 {
+  margin-bottom: 320px !important;
+}
+
+.margin-left-xl10 {
+  margin-left: 320px !important;
+}
+
+.margin-xl11 {
+  margin: 384px !important;
+}
+
+.margin-inline-xl11 {
+  margin-inline: 384px !important;
+}
+
+.margin-block-xl11 {
+  margin-block: 384px !important;
+}
+
+.margin-inline-start-xl11 {
+  margin-inline-start: 384px !important;
+}
+
+.margin-inline-end-xl11 {
+  margin-inline-end: 384px !important;
+}
+
+.margin-block-start-xl11 {
+  margin-block-start: 384px !important;
+}
+
+.margin-block-end-xl11 {
+  margin-block-end: 384px !important;
+}
+
+.margin-top-xl11 {
+  margin-top: 384px !important;
+}
+
+.margin-right-xl11 {
+  margin-right: 384px !important;
+}
+
+.margin-bottom-xl11 {
+  margin-bottom: 384px !important;
+}
+
+.margin-left-xl11 {
+  margin-left: 384px !important;
+}
+
+.margin-xl12 {
+  margin: 512px !important;
+}
+
+.margin-inline-xl12 {
+  margin-inline: 512px !important;
+}
+
+.margin-block-xl12 {
+  margin-block: 512px !important;
+}
+
+.margin-inline-start-xl12 {
+  margin-inline-start: 512px !important;
+}
+
+.margin-inline-end-xl12 {
+  margin-inline-end: 512px !important;
+}
+
+.margin-block-start-xl12 {
+  margin-block-start: 512px !important;
+}
+
+.margin-block-end-xl12 {
+  margin-block-end: 512px !important;
+}
+
+.margin-top-xl12 {
+  margin-top: 512px !important;
+}
+
+.margin-right-xl12 {
+  margin-right: 512px !important;
+}
+
+.margin-bottom-xl12 {
+  margin-bottom: 512px !important;
+}
+
+.margin-left-xl12 {
+  margin-left: 512px !important;
 }
 .text-decoration-line-through {
   text-decoration: line-through;

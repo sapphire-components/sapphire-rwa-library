@@ -51,6 +51,14 @@
 	}
 }
 
+/* Disabled split arrow keeps its own border (inline-start removed), so the
+   inset ring on top of it doubles the top, end and bottom edges. Keep the
+   border, tint it with the ring colour and drop the ring. */
+.buttondropdown[data-issplitbutton='true'][data-enabled='false'] .buttondropdown-arrow {
+	border-color: var(--btn-ring);
+	box-shadow: none;
+}
+
 /* Size presets from the SapphireSize input, matching .btn-xsmall/.btn-small/.btn-large.
    'm' (and any unsupported value) keeps the default .btn metrics, so it has no rule. */
 @each $size, $token, $icon in ('xs', 'xsmall', 12px), ('s', 'small', 16px), ('l', 'large', 24px) {
@@ -107,4 +115,23 @@
 
 .buttondropdown:not([data-isvalid='false']):not([data-enabled='false']) :is(.buttondropdown-label, .buttondropdown-arrow).btn-tertiary:focus-visible {
 	box-shadow: inset 0 0 0 2px var(--btn-focus, var(--color-primary-dark));
+}
+
+// Inside-traditional layout: pill-shaped buttons. A split button keeps
+// square inner corners where the label meets the arrow.
+.layout[data-theme~='inside-traditional'] .buttondropdown {
+	.buttondropdown-label,
+	.buttondropdown-arrow {
+		border-radius: 100px;
+	}
+	&[data-issplitbutton='true'] {
+		.buttondropdown-label {
+			border-end-end-radius: 0;
+			border-start-end-radius: 0;
+		}
+		.buttondropdown-arrow {
+			border-end-start-radius: 0;
+			border-start-start-radius: 0;
+		}
+	}
 }

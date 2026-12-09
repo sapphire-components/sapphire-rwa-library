@@ -3,7 +3,7 @@ import { BaseComponent, type BaseComponentInit } from '@core/base';
 type Layout = 'grid' | 'masonry';
 
 // SapphireSize ids that have a matching --space-* token.
-const GAP_SIZES = ['none', 'xs3', 'xs2', 'xs', 's', 'base', 'm', 'l', 'xl', 'xl2', 'xl3', 'xl4'] as const;
+const GAP_SIZES = ['none', 'xs3', 'xs2', 'xs', 's', 'base', 'm', 'l', 'xl', 'xl2', 'xl3', 'xl4', 'xl5', 'xl6', 'xl7', 'xl8', 'xl9', 'xl10', 'xl11', 'xl12'] as const;
 type GapSize = (typeof GAP_SIZES)[number];
 // Matches the block's Gap default (Entities.SapphireSize.M).
 const DEFAULT_GAP: GapSize = 'm';

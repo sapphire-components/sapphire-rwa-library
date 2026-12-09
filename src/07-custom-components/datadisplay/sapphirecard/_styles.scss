@@ -151,6 +151,7 @@ div[data-block$='SapphireCard'] {
 	&-header-actionswhenopen {
 		flex: 0 0 auto;
 		margin-inline-start: auto;
+		text-align: right;
 
 		// An empty slot would still take the header gap.
 		&:empty {

@@ -18,15 +18,15 @@ Values used for spacing, paddings and margins.
 | `XL`   | `xl`   | 40px        | 240px       |
 | `XL2`  | `xl2`  | 48px        | 280px       |
 | `XL3`  | `xl3`  | 64px        | 320px       |
-| `XL4`  | `xl4`  | 100px       | 360px       |
-| `XL5`  | `xl5`  |             | 400px       |
-| `XL6`  | `xl6`  |             | 480px       |
-| `XL7`  | `xl7`  |             | 560px       |
-| `XL8`  | `xl8`  |             | 640px       |
-| `XL9`  | `xl9`  |             | 800px       |
-| `XL10` | `xl10` |             | 960px       |
-| `XL11` | `xl11` |             | 1120px      |
-| `XL12` | `xl12` |             | 1280px      |
+| `XL4`  | `xl4`  | 80px        | 360px       |
+| `XL5`  | `xl5`  | 96px        | 400px       |
+| `XL6`  | `xl6`  | 128px       | 480px       |
+| `XL7`  | `xl7`  | 160px       | 560px       |
+| `XL8`  | `xl8`  | 192px       | 640px       |
+| `XL9`  | `xl9`  | 256px       | 800px       |
+| `XL10` | `xl10` | 320px       | 960px       |
+| `XL11` | `xl11` | 384px       | 1120px      |
+| `XL12` | `xl12` | 512px       | 1280px      |
 | `Full` | `full` | 100%        | 100%        |
 
 </div>
