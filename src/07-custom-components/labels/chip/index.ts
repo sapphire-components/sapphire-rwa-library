@@ -3,12 +3,12 @@ import Helpers from '@utils/helpers';
 
 export interface IChip extends BaseComponentInit {
 	actions: {
-		OnClear: () => void;
+		OnRemove: () => void;
 		OnClick: () => void;
 		OnToggle: (isSelected: boolean) => void;
 	};
 	enabled: boolean;
-	hasClear: boolean;
+	hasRemove: boolean;
 	icon: string;
 	isClickable: boolean;
 	isSelectable: boolean;
@@ -18,9 +18,9 @@ export interface IChip extends BaseComponentInit {
 
 export default class Chip extends BaseComponent {
 	#actions!: IChip['actions'];
-	#clearEl: HTMLButtonElement | null = null;
+	#removeEl: HTMLButtonElement | null = null;
 	#enabled!: boolean;
-	#hasClear!: boolean;
+	#hasRemove!: boolean;
 	#icon!: string;
 	#iconEl: HTMLElement | null = null;
 	#isClickable!: boolean;
@@ -29,24 +29,24 @@ export default class Chip extends BaseComponent {
 	#theme!: string;
 	chipContentEl!: HTMLElement;
 
-	private readonly onClearClick = (event: MouseEvent): void => {
+	private readonly onRemoveClick = (event: MouseEvent): void => {
 		event.preventDefault();
 		event.stopPropagation();
 		if (!this.#enabled) return;
-		this.#actions.OnClear();
+		this.#actions.OnRemove();
 	};
 
-	private readonly onClearKeyDown = (event: KeyboardEvent): void => {
+	private readonly onRemoveKeyDown = (event: KeyboardEvent): void => {
 		if (event.key !== 'Enter' && event.key !== ' ' && event.key !== 'Spacebar') return;
 		event.preventDefault();
 		event.stopPropagation();
 		if (!this.#enabled) return;
-		this.#actions.OnClear();
+		this.#actions.OnRemove();
 	};
 
 	private readonly onClickableClick = (event: MouseEvent): void => {
 		if (!this.#enabled || !this.#isClickable) return;
-		if ((event.target as HTMLElement).closest('.chip-clear')) return;
+		if ((event.target as HTMLElement).closest('.chip-remove')) return;
 		this.#actions.OnClick();
 	};
 
@@ -59,7 +59,7 @@ export default class Chip extends BaseComponent {
 
 	private readonly onToggleClick = (event: MouseEvent): void => {
 		if (!this.#enabled || !this.#isSelectable) return;
-		if ((event.target as HTMLElement).closest('.chip-clear')) return;
+		if ((event.target as HTMLElement).closest('.chip-remove')) return;
 		event.preventDefault();
 		this.emitToggle();
 	};
@@ -81,7 +81,7 @@ export default class Chip extends BaseComponent {
 
 		this.#actions = config.actions;
 		this.#enabled = config.enabled;
-		this.#hasClear = config.hasClear;
+		this.#hasRemove = config.hasRemove;
 		this.#icon = config.icon ?? '';
 		this.#isClickable = config.isClickable;
 		this.#isSelectable = config.isSelectable;
@@ -92,14 +92,14 @@ export default class Chip extends BaseComponent {
 
 		this.reflectStateAttributes();
 		this.buildIcon();
-		this.buildClearButton();
+		this.buildRemoveButton();
 		this.updateInteraction();
 		this.bindEvents();
 	}
 
 	private reflectStateAttributes(): void {
 		this.widgetEl.dataset.enabled = this.#enabled ? 'true' : 'false';
-		this.widgetEl.dataset.hasclear = this.#hasClear ? 'true' : 'false';
+		this.widgetEl.dataset.hasremove = this.#hasRemove ? 'true' : 'false';
 		this.widgetEl.dataset.isclickable = this.#isClickable ? 'true' : 'false';
 		this.widgetEl.dataset.isselectable = this.#isSelectable ? 'true' : 'false';
 		this.widgetEl.dataset.isselected = this.#isSelected ? 'true' : 'false';
@@ -119,7 +119,10 @@ export default class Chip extends BaseComponent {
 	}
 
 	private syncAriaPressed(): void {
-		if (!this.#isSelectable) return;
+		if (!this.#isSelectable) {
+			this.widgetEl.removeAttribute('aria-pressed');
+			return;
+		}
 		this.widgetEl.setAttribute('aria-pressed', this.currentIsSelected() ? 'true' : 'false');
 	}
 
@@ -156,30 +159,30 @@ export default class Chip extends BaseComponent {
 		this.#iconEl = null;
 	}
 
-	private buildClearButton(): void {
-		this.removeClearButton();
+	private buildRemoveButton(): void {
+		this.destroyRemoveButton();
 
-		if (!this.#hasClear) return;
+		if (!this.#hasRemove) return;
 
-		this.#clearEl = document.createElement('button');
-		this.#clearEl.type = 'button';
-		this.#clearEl.className = 'chip-clear';
-		this.#clearEl.setAttribute('aria-label', 'Remove');
-		this.#clearEl.disabled = !this.#enabled;
-		this.#clearEl.innerHTML = Helpers.placeIcon('x', 's');
-		this.#clearEl.querySelector('.svg-icon')?.setAttribute('aria-hidden', 'true');
+		this.#removeEl = document.createElement('button');
+		this.#removeEl.type = 'button';
+		this.#removeEl.className = 'chip-remove';
+		this.#removeEl.setAttribute('aria-label', 'Remove');
+		this.#removeEl.disabled = !this.#enabled;
+		this.#removeEl.innerHTML = Helpers.placeIcon('x', 's');
+		this.#removeEl.querySelector('.svg-icon')?.setAttribute('aria-hidden', 'true');
 
-		this.widgetEl.appendChild(this.#clearEl);
+		this.widgetEl.appendChild(this.#removeEl);
 	}
 
-	private removeClearButton(): void {
-		this.#clearEl?.remove();
-		this.#clearEl = null;
+	private destroyRemoveButton(): void {
+		this.#removeEl?.remove();
+		this.#removeEl = null;
 	}
 
 	private bindEvents(): void {
-		this.#clearEl?.addEventListener('click', this.onClearClick);
-		this.#clearEl?.addEventListener('keydown', this.onClearKeyDown);
+		this.#removeEl?.addEventListener('click', this.onRemoveClick);
+		this.#removeEl?.addEventListener('keydown', this.onRemoveKeyDown);
 
 		if (this.#isSelectable) {
 			this.widgetEl.addEventListener('click', this.onToggleClick);
@@ -193,8 +196,8 @@ export default class Chip extends BaseComponent {
 	}
 
 	private unbindEvents(): void {
-		this.#clearEl?.removeEventListener('click', this.onClearClick);
-		this.#clearEl?.removeEventListener('keydown', this.onClearKeyDown);
+		this.#removeEl?.removeEventListener('click', this.onRemoveClick);
+		this.#removeEl?.removeEventListener('keydown', this.onRemoveKeyDown);
 		this.widgetEl?.removeEventListener('click', this.onToggleClick);
 		this.widgetEl?.removeEventListener('keydown', this.onToggleKeyDown);
 		this.widgetEl?.removeEventListener('click', this.onClickableClick);
@@ -204,22 +207,22 @@ export default class Chip extends BaseComponent {
 	parametersChanged(payload: IChip): void {
 		if (!this.widgetEl) return;
 
-		let needsClearRebuild = false;
+		let needsRemoveRebuild = false;
 		let needsInteractionRebuild = false;
 
 		if (payload.enabled !== undefined && payload.enabled !== this.#enabled) {
 			this.#enabled = payload.enabled;
 			this.widgetEl.dataset.enabled = this.#enabled ? 'true' : 'false';
-			if (this.#clearEl) {
-				this.#clearEl.disabled = !this.#enabled;
+			if (this.#removeEl) {
+				this.#removeEl.disabled = !this.#enabled;
 			}
 			needsInteractionRebuild = true;
 		}
 
-		if (payload.hasClear !== undefined && payload.hasClear !== this.#hasClear) {
-			this.#hasClear = payload.hasClear;
-			this.widgetEl.dataset.hasclear = this.#hasClear ? 'true' : 'false';
-			needsClearRebuild = true;
+		if (payload.hasRemove !== undefined && payload.hasRemove !== this.#hasRemove) {
+			this.#hasRemove = payload.hasRemove;
+			this.widgetEl.dataset.hasremove = this.#hasRemove ? 'true' : 'false';
+			needsRemoveRebuild = true;
 		}
 
 		if (payload.icon !== undefined && (payload.icon ?? '') !== this.#icon) {
@@ -235,6 +238,7 @@ export default class Chip extends BaseComponent {
 
 		if (payload.isSelectable !== undefined && payload.isSelectable !== this.#isSelectable) {
 			this.#isSelectable = payload.isSelectable;
+			this.widgetEl.dataset.isselectable = this.#isSelectable ? 'true' : 'false';
 			needsInteractionRebuild = true;
 		}
 
@@ -253,10 +257,10 @@ export default class Chip extends BaseComponent {
 			}
 		}
 
-		if (needsClearRebuild || needsInteractionRebuild) {
+		if (needsRemoveRebuild || needsInteractionRebuild) {
 			this.unbindEvents();
-			if (needsClearRebuild) {
-				this.buildClearButton();
+			if (needsRemoveRebuild) {
+				this.buildRemoveButton();
 			}
 			if (needsInteractionRebuild) {
 				this.updateInteraction();
@@ -269,6 +273,6 @@ export default class Chip extends BaseComponent {
 		super.destroy();
 		this.unbindEvents();
 		this.removeIcon();
-		this.removeClearButton();
+		this.destroyRemoveButton();
 	}
 }

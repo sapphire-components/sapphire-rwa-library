@@ -1,5 +1,5 @@
 import { BaseComponent, type BaseComponentInit } from '@core/base';
-import { getIntentIcon, resolveSemanticIntent, type SemanticIntent } from '@utils/intent';
+import { getIntentIcon, resolveSemanticIntent, SapphireIntents, type SapphireIntent } from '@utils/intent';
 import Helpers from '@utils/helpers';
 
 export interface IStatus extends BaseComponentInit {
@@ -10,7 +10,7 @@ export interface IStatus extends BaseComponentInit {
 
 export default class Status extends BaseComponent {
 	#label = '';
-	#intent: SemanticIntent = 'info';
+	#intent: SapphireIntent = SapphireIntents.Info;
 	#size: string = 'm';
 
 	constructor(config: IStatus) {
@@ -47,7 +47,9 @@ export default class Status extends BaseComponent {
 			this.#label = payload.label ?? '';
 		}
 		if (payload.intent !== undefined) {
-			this.#intent = resolveSemanticIntent(payload.intent);
+			// `none` gives a neutral status; empty and unknown values keep the `info` default.
+			const isNone = (payload.intent ?? '').trim().toLowerCase() === SapphireIntents.None;
+			this.#intent = isNone ? SapphireIntents.None : resolveSemanticIntent(payload.intent);
 		}
 		if (payload.size !== undefined) {
 			this.#size = payload.size ?? 'm';
@@ -57,7 +59,8 @@ export default class Status extends BaseComponent {
 	private render(): void {
 		if (!this.widgetEl) return;
 
-		const icon = getIntentIcon(this.#intent);
+		// A neutral status keeps the info glyph, like AlertBar.
+		const icon = getIntentIcon(this.#intent === SapphireIntents.None ? SapphireIntents.Info : this.#intent);
 
 		this.widgetEl.classList.add('status');
 		this.widgetEl.dataset.intent = this.#intent;

@@ -1,4 +1,4 @@
-/*!  SapphireRWALibrary PROD v0.6.171 2026-12-10T14:08:37.458Z */
+/*!  SapphireRWALibrary PROD v0.6.172 2026-12-10T18:17:09.790Z */
 a:focus-visible,
 select:focus-visible,
 textarea:focus-visible,
@@ -7468,157 +7468,6 @@ div[data-block$=ButtonDropdown] {
 [data-tippy-root][data-size=l] .buttondropdown-actions {
   font-size: var(--component-font-size-large);
 }
-div[data-block$=Chip2] {
-  display: contents;
-}
-
-.chip {
-  transition: background-color var(--transition-duration) var(--transition-easing);
-  align-items: center;
-  background-color: var(--color-neutral-0);
-  border: 1px solid var(--color-border);
-  border-radius: 4px;
-  box-shadow: var(--box-shadow-sm);
-  box-sizing: border-box;
-  display: inline-flex;
-  font-size: var(--component-font-size-xsmall);
-  gap: 4px;
-  line-height: 16px;
-  min-height: var(--component-height-xsmall);
-  padding-block: 0;
-  padding-inline: var(--component-padding-inline-xsmall);
-}
-.chip-icon {
-  display: grid;
-  flex: 0 0 auto;
-  place-items: center;
-}
-.chip-content {
-  min-width: 0;
-}
-.chip-clear:focus-visible {
-  box-shadow: inset 0 0 0 2px var(--color-primary-dark);
-  outline: none;
-}
-@media (forced-colors: active) {
-  .chip-clear:focus-visible {
-    outline: 2px solid CanvasText;
-    outline-offset: -2px;
-  }
-}
-.chip-clear {
-  align-items: center;
-  background: transparent;
-  border: none;
-  border-radius: 4px;
-  color: var(--color-neutral-6);
-  cursor: pointer;
-  display: none;
-  flex: 0 0 auto;
-  justify-content: center;
-  padding: 0;
-}
-.chip-clear:hover:not(:disabled) {
-  color: var(--color-neutral-9);
-}
-.chip-clear:disabled {
-  color: var(--color-text-disabled);
-  cursor: not-allowed;
-}
-
-/* Size presets from the SapphireSize input (data-size set by the block).
-   'xs' is the default and the fallback for any unsupported value. */
-.chip :is(.chip-icon, .chip-clear) .svg-icon[data-size] svg {
-  height: 12px;
-  width: 12px;
-}
-
-.chip[data-size=s] {
-  font-size: var(--component-font-size-small);
-  gap: 6px;
-  line-height: 18px;
-  min-height: var(--component-height-small);
-  padding-inline: var(--component-padding-inline-small);
-}
-.chip[data-size=s] :is(.chip-icon, .chip-clear) .svg-icon[data-size] svg {
-  height: 16px;
-  width: 16px;
-}
-
-.chip[data-size=m] {
-  font-size: var(--component-font-size-medium);
-  gap: 8px;
-  line-height: 20px;
-  min-height: var(--component-height-medium);
-  padding-inline: var(--component-padding-inline-medium);
-}
-.chip[data-size=m] :is(.chip-icon, .chip-clear) .svg-icon[data-size] svg {
-  height: 16px;
-  width: 16px;
-}
-
-.chip[data-size=l] {
-  font-size: var(--component-font-size-large);
-  gap: 8px;
-  line-height: 20px;
-  min-height: var(--component-height-large);
-  padding-inline: var(--component-padding-inline-large);
-}
-.chip[data-size=l] :is(.chip-icon, .chip-clear) .svg-icon[data-size] svg {
-  height: 20px;
-  width: 20px;
-}
-
-.chip[data-isselectable=true]:not([data-enabled=false]):focus-visible {
-  box-shadow: inset 0 0 0 2px var(--color-primary-dark);
-  outline: none;
-}
-@media (forced-colors: active) {
-  .chip[data-isselectable=true]:not([data-enabled=false]):focus-visible {
-    outline: 2px solid CanvasText;
-    outline-offset: -2px;
-  }
-}
-.chip[data-isselectable=true]:not([data-enabled=false]) {
-  cursor: pointer;
-}
-.chip[data-isselectable=true]:not([data-enabled=false]):hover {
-  background-color: var(--color-neutral-1);
-}
-
-.chip[data-isselected=true]:not([data-enabled=false]) {
-  background-color: var(--color-neutral-3) !important;
-}
-
-.chip[data-isclickable=true]:not([data-enabled=false]):focus-visible {
-  box-shadow: inset 0 0 0 2px var(--color-primary-dark);
-  outline: none;
-}
-@media (forced-colors: active) {
-  .chip[data-isclickable=true]:not([data-enabled=false]):focus-visible {
-    outline: 2px solid CanvasText;
-    outline-offset: -2px;
-  }
-}
-.chip[data-isclickable=true]:not([data-enabled=false]) {
-  cursor: pointer;
-}
-.chip[data-isclickable=true]:not([data-enabled=false]):hover {
-  background-color: var(--color-neutral-1);
-}
-
-.chip[data-enabled=false] {
-  background-color: var(--color-background-disabled);
-  color: var(--color-text-disabled);
-  cursor: not-allowed;
-}
-.chip[data-enabled=false] .svg-icon {
-  color: var(--color-text-disabled);
-}
-
-.chip[data-hasclear=true] .chip-clear {
-  display: inline-flex;
-}
 div[data-block$=Iframe] {
   display: contents;
 }
@@ -8805,8 +8654,12 @@ div[data-block$=AlertBar] {
 
 .alertbar {
   --alertbar-close-inset: 4px;
+  --alertbar-close-size: 24px;
   --alertbar-gap: 16px;
-  --alertbar-icon-size: 24px;
+  --alertbar-icon-size: 20px;
+  --alertbar-padding-block: 12px;
+  --alertbar-padding-inline: var(--space-base);
+  --alertbar-pill-padding-inline: var(--space-m);
   --iconcolor: currentColor;
   align-items: first baseline;
   border: 1px solid transparent;
@@ -8814,7 +8667,8 @@ div[data-block$=AlertBar] {
   color: var(--color-neutral-0);
   column-gap: var(--alertbar-gap);
   display: flex;
-  padding: var(--space-base);
+  font-size: var(--component-font-size-medium);
+  padding: var(--alertbar-padding-block) var(--alertbar-padding-inline);
   position: relative;
   width: 100%;
 }
@@ -8838,6 +8692,10 @@ div[data-block$=AlertBar] {
   align-items: center;
   display: inline-flex;
   flex: 0 0 auto;
+}
+.alertbar-icon .svg-icon[data-size] svg {
+  height: var(--alertbar-icon-size);
+  width: var(--alertbar-icon-size);
 }
 .alertbar-content {
   flex: 1 1 auto;
@@ -8873,13 +8731,13 @@ div[data-block$=AlertBar] {
   flex: 0 0 auto;
   font-size: inherit;
   gap: 0;
-  height: 24px;
+  height: var(--alertbar-close-size);
   line-height: inherit;
   justify-content: center;
-  min-height: 24px;
-  min-width: 24px;
+  min-height: var(--alertbar-close-size);
+  min-width: var(--alertbar-close-size);
   padding: 0;
-  width: 24px;
+  width: var(--alertbar-close-size);
 }
 .alertbar .alertbar-close:hover:not(:disabled) {
   background-color: color-mix(in srgb, currentColor 12%, transparent);
@@ -8911,7 +8769,7 @@ div[data-block$=AlertBar] {
   order: 3;
 }
 .alertbar[data-hasclose=true] {
-  padding-inline-end: calc(var(--space-base) - var(--alertbar-close-inset));
+  padding-inline-end: calc(var(--alertbar-padding-inline) - var(--alertbar-close-inset));
 }
 .alertbar[data-shape=none] {
   border-radius: 0;
@@ -9010,236 +8868,49 @@ div[data-block$=AlertBar] {
   color: var(--color-error-dark);
 }
 
+.alertbar[data-shape=rounded] {
+  padding-inline: var(--alertbar-pill-padding-inline);
+}
+.alertbar[data-shape=rounded][data-hasclose=true] {
+  padding-inline-end: calc(var(--alertbar-pill-padding-inline) - var(--alertbar-close-inset));
+}
+
 .alertbar[data-size~=xs],
 .alertbar[data-size~=xs2] {
-  --alertbar-gap: var(--space-s);
+  --alertbar-close-inset: 2px;
+  --alertbar-close-size: 16px;
+  --alertbar-gap: var(--space-xs);
   --alertbar-icon-size: 12px;
+  --alertbar-padding-block: var(--space-xs);
+  --alertbar-padding-inline: var(--space-s);
+  --alertbar-pill-padding-inline: 12px;
+  font-size: var(--component-font-size-xsmall);
 }
 
 .alertbar[data-size~=s] {
+  --alertbar-close-size: 20px;
   --alertbar-gap: var(--space-s);
   --alertbar-icon-size: 16px;
+  --alertbar-padding-block: var(--space-s);
+  --alertbar-padding-inline: var(--space-s);
+  --alertbar-pill-padding-inline: var(--space-base);
+  font-size: var(--component-font-size-small);
 }
 
 .alertbar[data-size~=l] {
-  --alertbar-icon-size: 32px;
-}
-.alertbar[data-size~=l] .alertbar-close {
-  height: 28px;
-  min-height: 28px;
-  min-width: 28px;
-  width: 28px;
+  --alertbar-close-size: 28px;
+  --alertbar-icon-size: 24px;
+  --alertbar-padding-block: var(--space-base);
+  font-size: var(--component-font-size-large);
 }
 
 .alertbar[data-size^=xl] {
   --alertbar-icon-size: 40px;
 }
 
-.alertbar[data-size~=s] {
-  padding: var(--space-s);
-}
-.alertbar[data-size~=s][data-hasclose=true] {
-  padding-inline-end: calc(var(--space-s) - var(--alertbar-close-inset));
-}
-.alertbar[data-size~=s] .alertbar-close {
-  height: 20px;
-  min-height: 20px;
-  min-width: 20px;
-  width: 20px;
-}
-
-.alertbar[data-shape=rounded] {
-  padding-inline: var(--space-m);
-}
-.alertbar[data-shape=rounded][data-hasclose=true] {
-  padding-inline-end: calc(var(--space-m) - var(--alertbar-close-inset));
-}
-.alertbar[data-shape=rounded][data-size~=s] {
-  padding-inline: var(--space-base);
-}
-.alertbar[data-shape=rounded][data-size~=s][data-hasclose=true] {
-  padding-inline-end: calc(var(--space-base) - var(--alertbar-close-inset));
-}
-
 .alertbar .btn-transparent {
   box-shadow: inset 0 0 0 1px currentColor;
   color: inherit;
-}
-.badge[data-color=neutral] {
-  --badge-theme-bg: var(--color-surface);
-  --badge-theme-label: var(--color-neutral-9);
-  --badge-theme-dot: var(--color-neutral-9);
-}
-
-.badge[data-color=info] {
-  --badge-theme-bg: var(--color-info-light);
-  --badge-theme-label: var(--color-info-dark);
-  --badge-theme-dot: var(--color-info);
-}
-
-.badge[data-color=success] {
-  --badge-theme-bg: var(--color-success-light);
-  --badge-theme-label: var(--color-success-dark);
-  --badge-theme-dot: var(--color-success);
-}
-
-.badge[data-color=warning] {
-  --badge-theme-bg: var(--color-warning-light);
-  /* warning-dark on warning-light is only 3.2:1, so the label is darkened to reach 4.7:1 (WCAG AA)
-     and the dot uses warning-dark to reach 3.2:1 (non-text 3:1). */
-  --badge-theme-label: color-mix(in srgb, var(--color-warning-dark) 80%, black);
-  --badge-theme-dot: var(--color-warning-dark);
-}
-
-.badge[data-color=error] {
-  --badge-theme-bg: var(--color-error-light);
-  --badge-theme-label: var(--color-error-dark);
-  --badge-theme-dot: var(--color-error);
-}
-
-/* Intent (SapphireIntent) wins over Color. 'none' leaves Color in control.
-   Placed after the Color rules so equal specificity resolves in its favour. */
-.badge[data-intent=info] {
-  --badge-theme-bg: var(--color-info-light);
-  --badge-theme-label: var(--color-info-dark);
-  --badge-theme-dot: var(--color-info);
-}
-
-.badge[data-intent=success] {
-  --badge-theme-bg: var(--color-success-light);
-  --badge-theme-label: var(--color-success-dark);
-  --badge-theme-dot: var(--color-success);
-}
-
-.badge[data-intent=warning] {
-  --badge-theme-bg: var(--color-warning-light);
-  --badge-theme-label: color-mix(in srgb, var(--color-warning-dark) 80%, black);
-  --badge-theme-dot: var(--color-warning-dark);
-}
-
-.badge[data-intent=error] {
-  --badge-theme-bg: var(--color-error-light);
-  --badge-theme-label: var(--color-error-dark);
-  --badge-theme-dot: var(--color-error);
-}
-/* Size presets from the SapphireSize input (data-size set by the block).
-   's' (small tokens) is the default and the fallback for any unsupported value; it lives in _styles.scss. */
-.badge[data-size=xs] {
-  --badge-gap: 4px;
-  --badge-icon: 12px;
-  --badge-pad: var(--component-padding-inline-xsmall);
-  font-size: var(--component-font-size-xsmall);
-  height: var(--component-height-xsmall);
-}
-
-.badge[data-size=m] {
-  --badge-gap: 6px;
-  --badge-icon: 16px;
-  --badge-pad: var(--component-padding-inline-medium);
-  font-size: var(--component-font-size-medium);
-  height: var(--component-height-medium);
-}
-
-.badge[data-size=l] {
-  --badge-gap: 8px;
-  --badge-icon: 20px;
-  --badge-pad: var(--component-padding-inline-large);
-  font-size: var(--component-font-size-large);
-  height: var(--component-height-large);
-}
-
-/* 'xs2' has no component token of its own; it uses the xsmall tokens with a smaller dot. */
-.badge[data-size=xs2] {
-  --badge-dot: 4px;
-  --badge-gap: 4px;
-  --badge-icon: 12px;
-  --badge-pad: var(--component-padding-inline-xsmall);
-  font-size: var(--component-font-size-xsmall);
-  height: var(--component-height-xsmall);
-}
-div[data-block$=Badge] {
-  display: contents;
-}
-
-.badge {
-  /* Default size 's'; _sizes.scss overrides these per data-size. */
-  --badge-dot: 6px;
-  --badge-gap: 6px;
-  --badge-icon: 16px;
-  --badge-pad: var(--component-padding-inline-small);
-  --iconcolor: var(--badge-icon-color);
-  align-items: center;
-  background-color: var(--badge-bg-color, var(--badge-theme-bg));
-  border-radius: 999px;
-  box-sizing: border-box;
-  color: var(--badge-label-color, var(--badge-theme-label));
-  display: inline-flex;
-  /* Set here so the look does not depend on OutSystems UI's own .badge rule. */
-  font-size: var(--component-font-size-small);
-  font-weight: 600;
-  gap: var(--badge-gap);
-  height: var(--component-height-small);
-  justify-content: flex-start;
-  line-height: 1;
-  min-width: 0;
-  overflow: hidden;
-  padding-inline: var(--badge-pad);
-  white-space: nowrap;
-}
-.badge .svg-icon {
-  flex-shrink: 0;
-}
-.badge .svg-icon[data-size] svg {
-  height: var(--badge-icon);
-  width: var(--badge-icon);
-}
-.badge {
-  /* Content placeholder, or the Config LabelText span. Truncate when a Width preset is narrower than the text. */
-}
-.badge > .badge-content,
-.badge > span {
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.badge[data-hasdot=true] {
-  padding-inline-start: calc(var(--badge-pad) + var(--badge-dot) + var(--badge-gap));
-  position: relative;
-}
-.badge[data-hasdot=true]::before {
-  background-color: var(--badge-icon-color, var(--badge-theme-dot));
-  border-radius: 50%;
-  content: "";
-  display: flex;
-  height: var(--badge-dot);
-  inset-inline-start: var(--badge-pad);
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  width: var(--badge-dot);
-}
-
-.badge[data-haslabeltext=true] > .badge-content {
-  display: none;
-}
-
-.badge[data-shape=soft] {
-  border-radius: 4px;
-}
-
-.badge[data-shape=none] {
-  border-radius: 0;
-}
-
-/* Disabled wins over the Color theme and the Config colors. */
-.badge[data-enabled=false] {
-  --iconcolor: var(--color-text-disabled);
-  background-color: var(--color-background-disabled);
-  color: var(--color-text-disabled);
-}
-.badge[data-enabled=false][data-hasdot=true]::before {
-  background-color: var(--color-text-disabled);
 }
 @keyframes skeleton-pulse {
   0% {
@@ -9358,45 +9029,6 @@ div[data-block$=Skeleton] {
 }
 .skeleton.is-resolved .skeleton-content {
   display: block;
-}
-div[data-block$=Status] {
-  display: contents;
-}
-
-.status {
-  align-items: center;
-  display: inline-flex;
-  flex: 0 0 auto;
-  gap: 4px;
-  line-height: 20px;
-}
-.status-icon {
-  display: grid;
-  flex: 0 0 auto;
-  place-items: center;
-}
-.status-label {
-  min-width: 0;
-}
-.status[data-intent=info] {
-  --iconcolor: var(--color-info);
-  color: var(--color-info);
-}
-.status[data-intent=warning] {
-  --iconcolor: var(--color-warning);
-  color: var(--color-warning);
-}
-.status[data-intent=success] {
-  --iconcolor: var(--color-success);
-  color: var(--color-success);
-}
-.status[data-intent=error] {
-  --iconcolor: var(--color-error);
-  color: var(--color-error);
-}
-
-.status[data-size=s] .status-label {
-  font-size: var(--font-size-s);
 }
 @keyframes toast-slidein {
   from {
@@ -11351,6 +10983,465 @@ div[data-block$=SapphireInput] {
   border-top: solid 1px var(--color-border);
   border-top-left-radius: 4px;
   border-top-right-radius: 4px;
+}
+.badge[data-color=neutral] {
+  --badge-theme-bg: var(--color-surface);
+  --badge-theme-label: var(--color-neutral-9);
+  --badge-theme-dot: var(--color-neutral-9);
+}
+
+.badge[data-color=info] {
+  --badge-theme-bg: var(--color-info-light);
+  --badge-theme-label: var(--color-info-dark);
+  --badge-theme-dot: var(--color-info);
+}
+
+.badge[data-color=success] {
+  --badge-theme-bg: var(--color-success-light);
+  --badge-theme-label: var(--color-success-dark);
+  --badge-theme-dot: var(--color-success);
+}
+
+.badge[data-color=warning] {
+  --badge-theme-bg: var(--color-warning-light);
+  /* warning-dark on warning-light is only 3.2:1, so the label is darkened to reach 4.7:1 (WCAG AA)
+     and the dot uses warning-dark to reach 3.2:1 (non-text 3:1). */
+  --badge-theme-label: color-mix(in srgb, var(--color-warning-dark) 80%, black);
+  --badge-theme-dot: var(--color-warning-dark);
+}
+
+.badge[data-color=error] {
+  --badge-theme-bg: var(--color-error-light);
+  --badge-theme-label: var(--color-error-dark);
+  --badge-theme-dot: var(--color-error);
+}
+
+/* Intent (SapphireIntent) wins over Color. 'none' leaves Color in control.
+   Placed after the Color rules so equal specificity resolves in its favour. */
+.badge[data-intent=info] {
+  --badge-theme-bg: var(--color-info-light);
+  --badge-theme-label: var(--color-info-dark);
+  --badge-theme-dot: var(--color-info);
+}
+
+.badge[data-intent=success] {
+  --badge-theme-bg: var(--color-success-light);
+  --badge-theme-label: var(--color-success-dark);
+  --badge-theme-dot: var(--color-success);
+}
+
+.badge[data-intent=warning] {
+  --badge-theme-bg: var(--color-warning-light);
+  --badge-theme-label: color-mix(in srgb, var(--color-warning-dark) 80%, black);
+  --badge-theme-dot: var(--color-warning-dark);
+}
+
+.badge[data-intent=error] {
+  --badge-theme-bg: var(--color-error-light);
+  --badge-theme-label: var(--color-error-dark);
+  --badge-theme-dot: var(--color-error);
+}
+/* Size presets from the SapphireSize input (data-size set by the block).
+   's' (small tokens) is the default and the fallback for any unsupported value; it lives in _styles.scss. */
+.badge[data-size=xs] {
+  --badge-gap: 4px;
+  --badge-icon: 12px;
+  --badge-pad: var(--component-padding-inline-xsmall);
+  font-size: var(--component-font-size-xsmall);
+  height: var(--component-height-xsmall);
+}
+
+.badge[data-size=m] {
+  --badge-gap: 6px;
+  --badge-icon: 16px;
+  --badge-pad: var(--component-padding-inline-medium);
+  font-size: var(--component-font-size-medium);
+  height: var(--component-height-medium);
+}
+
+.badge[data-size=l] {
+  --badge-gap: 8px;
+  --badge-icon: 20px;
+  --badge-pad: var(--component-padding-inline-large);
+  font-size: var(--component-font-size-large);
+  height: var(--component-height-large);
+}
+
+/* 'xs2' has no component token of its own; it uses the xsmall tokens with a smaller dot. */
+.badge[data-size=xs2] {
+  --badge-dot: 4px;
+  --badge-gap: 4px;
+  --badge-icon: 12px;
+  --badge-pad: var(--component-padding-inline-xsmall);
+  font-size: var(--component-font-size-xsmall);
+  height: var(--component-height-xsmall);
+}
+div[data-block$=Badge] {
+  display: contents;
+}
+
+.badge {
+  /* Default size 's'; _sizes.scss overrides these per data-size. */
+  --badge-dot: 6px;
+  --badge-gap: 6px;
+  --badge-icon: 16px;
+  --badge-pad: var(--component-padding-inline-small);
+  --iconcolor: var(--badge-icon-color);
+  align-items: center;
+  background-color: var(--badge-bg-color, var(--badge-theme-bg));
+  border-radius: 999px;
+  box-sizing: border-box;
+  color: var(--badge-label-color, var(--badge-theme-label));
+  display: inline-flex;
+  /* Set here so the look does not depend on OutSystems UI's own .badge rule. */
+  font-size: var(--component-font-size-small);
+  font-weight: 600;
+  gap: var(--badge-gap);
+  height: var(--component-height-small);
+  justify-content: flex-start;
+  line-height: 1;
+  min-width: 0;
+  overflow: hidden;
+  padding-inline: var(--badge-pad);
+  white-space: nowrap;
+}
+.badge .svg-icon {
+  flex-shrink: 0;
+}
+.badge .svg-icon[data-size] svg {
+  height: var(--badge-icon);
+  width: var(--badge-icon);
+}
+.badge {
+  /* Content placeholder, or the Config LabelText span. Truncate when a Width preset is narrower than the text. */
+}
+.badge > .badge-content,
+.badge > span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.badge[data-hasdot=true] {
+  padding-inline-start: calc(var(--badge-pad) + var(--badge-dot) + var(--badge-gap));
+  position: relative;
+}
+.badge[data-hasdot=true]::before {
+  background-color: var(--badge-icon-color, var(--badge-theme-dot));
+  border-radius: 50%;
+  content: "";
+  display: flex;
+  height: var(--badge-dot);
+  inset-inline-start: var(--badge-pad);
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: var(--badge-dot);
+}
+
+.badge[data-haslabeltext=true] > .badge-content {
+  display: none;
+}
+
+.badge[data-shape=soft] {
+  border-radius: 4px;
+}
+
+.badge[data-shape=none] {
+  border-radius: 0;
+}
+
+/* Disabled wins over the Color theme and the Config colors. */
+.badge[data-enabled=false] {
+  --iconcolor: var(--color-text-disabled);
+  background-color: var(--color-background-disabled);
+  color: var(--color-text-disabled);
+}
+.badge[data-enabled=false][data-hasdot=true]::before {
+  background-color: var(--color-text-disabled);
+}
+/* Intent (SapphireIntent) colors the chip only while it is selected.
+   Same palette as Badge: light surface, intent border, dark label.
+   'none' keeps the neutral selected look from _styles.scss. */
+.chip[data-intent=info][data-isselected=true]:not([data-enabled=false]) {
+  background-color: var(--color-info-light) !important;
+  border-color: var(--color-info);
+  color: var(--color-info-dark);
+}
+.chip[data-intent=info][data-isselected=true]:not([data-enabled=false]) .chip-icon .svg-icon {
+  color: var(--color-info-dark);
+}
+
+.chip[data-intent=success][data-isselected=true]:not([data-enabled=false]) {
+  background-color: var(--color-success-light) !important;
+  border-color: var(--color-success);
+  color: var(--color-success-dark);
+}
+.chip[data-intent=success][data-isselected=true]:not([data-enabled=false]) .chip-icon .svg-icon {
+  color: var(--color-success-dark);
+}
+
+.chip[data-intent=warning][data-isselected=true]:not([data-enabled=false]) {
+  background-color: var(--color-warning-light) !important;
+  border-color: var(--color-warning);
+  color: var(--color-warning-dark);
+}
+.chip[data-intent=warning][data-isselected=true]:not([data-enabled=false]) .chip-icon .svg-icon {
+  color: var(--color-warning-dark);
+}
+
+.chip[data-intent=error][data-isselected=true]:not([data-enabled=false]) {
+  background-color: var(--color-error-light) !important;
+  border-color: var(--color-error);
+  color: var(--color-error-dark);
+}
+.chip[data-intent=error][data-isselected=true]:not([data-enabled=false]) .chip-icon .svg-icon {
+  color: var(--color-error-dark);
+}
+
+/* warning-dark on warning-light is only 3.2:1, so the label is darkened to reach 4.7:1 (WCAG AA), as in Badge. */
+.chip[data-intent=warning][data-isselected=true]:not([data-enabled=false]) {
+  border-color: var(--color-warning-dark);
+  color: color-mix(in srgb, var(--color-warning-dark) 80%, black);
+}
+.chip[data-intent=warning][data-isselected=true]:not([data-enabled=false]) .chip-icon .svg-icon {
+  color: color-mix(in srgb, var(--color-warning-dark) 80%, black);
+}
+/* Shape (Shape static entity). The block defaults to 'soft', the original 4px corners. */
+.chip[data-shape=rounded] {
+  border-radius: 999px;
+}
+
+.chip[data-shape=soft] {
+  border-radius: 4px;
+}
+
+.chip[data-shape=none] {
+  border-radius: 0;
+}
+.chip {
+  transition: background-color var(--transition-duration) var(--transition-easing);
+  align-items: center;
+  background-color: var(--color-neutral-0);
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+  box-shadow: var(--box-shadow-sm);
+  box-sizing: border-box;
+  display: inline-flex;
+  font-size: var(--component-font-size-xsmall);
+  gap: 4px;
+  line-height: 16px;
+  min-height: var(--component-height-xsmall);
+  padding-block: 0;
+  padding-inline: var(--component-padding-inline-xsmall);
+}
+.chip-icon {
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+}
+.chip-content {
+  min-width: 0;
+}
+.chip-remove:focus-visible {
+  box-shadow: inset 0 0 0 2px var(--color-primary-dark);
+  outline: none;
+}
+@media (forced-colors: active) {
+  .chip-remove:focus-visible {
+    outline: 2px solid CanvasText;
+    outline-offset: -2px;
+  }
+}
+.chip-remove {
+  align-items: center;
+  background: transparent;
+  border: none;
+  border-radius: 4px;
+  color: var(--color-neutral-6);
+  cursor: pointer;
+  display: none;
+  flex: 0 0 auto;
+  justify-content: center;
+  padding: 0;
+}
+.chip-remove:hover:not(:disabled) {
+  color: var(--color-neutral-9);
+}
+.chip-remove:disabled {
+  color: var(--color-text-disabled);
+  cursor: not-allowed;
+}
+
+/* Size presets from the SapphireSize input (data-size set by the block).
+   'xs' is the default and the fallback for any unsupported value. */
+.chip :is(.chip-icon, .chip-remove) .svg-icon[data-size] svg {
+  height: 12px;
+  width: 12px;
+}
+
+.chip[data-size=s] {
+  font-size: var(--component-font-size-small);
+  gap: 6px;
+  line-height: 18px;
+  min-height: var(--component-height-small);
+  padding-inline: var(--component-padding-inline-small);
+}
+.chip[data-size=s] :is(.chip-icon, .chip-remove) .svg-icon[data-size] svg {
+  height: 16px;
+  width: 16px;
+}
+
+.chip[data-size=m] {
+  font-size: var(--component-font-size-medium);
+  gap: 8px;
+  line-height: 20px;
+  min-height: var(--component-height-medium);
+  padding-inline: var(--component-padding-inline-medium);
+}
+.chip[data-size=m] :is(.chip-icon, .chip-remove) .svg-icon[data-size] svg {
+  height: 16px;
+  width: 16px;
+}
+
+.chip[data-size=l] {
+  font-size: var(--component-font-size-large);
+  gap: 8px;
+  line-height: 20px;
+  min-height: var(--component-height-large);
+  padding-inline: var(--component-padding-inline-large);
+}
+.chip[data-size=l] :is(.chip-icon, .chip-remove) .svg-icon[data-size] svg {
+  height: 20px;
+  width: 20px;
+}
+
+.chip[data-isselectable=true]:not([data-enabled=false]):focus-visible {
+  box-shadow: inset 0 0 0 2px var(--color-primary-dark);
+  outline: none;
+}
+@media (forced-colors: active) {
+  .chip[data-isselectable=true]:not([data-enabled=false]):focus-visible {
+    outline: 2px solid CanvasText;
+    outline-offset: -2px;
+  }
+}
+.chip[data-isselectable=true]:not([data-enabled=false]) {
+  cursor: pointer;
+}
+.chip[data-isselectable=true]:not([data-enabled=false]):hover {
+  background-color: var(--color-neutral-1);
+}
+
+.chip[data-isselected=true]:not([data-enabled=false]) {
+  background-color: var(--color-neutral-3) !important;
+}
+
+.chip[data-isclickable=true]:not([data-enabled=false]):focus-visible {
+  box-shadow: inset 0 0 0 2px var(--color-primary-dark);
+  outline: none;
+}
+@media (forced-colors: active) {
+  .chip[data-isclickable=true]:not([data-enabled=false]):focus-visible {
+    outline: 2px solid CanvasText;
+    outline-offset: -2px;
+  }
+}
+.chip[data-isclickable=true]:not([data-enabled=false]) {
+  cursor: pointer;
+}
+.chip[data-isclickable=true]:not([data-enabled=false]):hover {
+  background-color: var(--color-neutral-1);
+}
+
+.chip[data-enabled=false] {
+  background-color: var(--color-background-disabled);
+  color: var(--color-text-disabled);
+  cursor: not-allowed;
+}
+.chip[data-enabled=false] .svg-icon {
+  color: var(--color-text-disabled);
+}
+
+.chip[data-hasremove=true] .chip-remove {
+  display: inline-flex;
+}
+/* Size presets from the SapphireSize input (data-size set by the component).
+   'm' (medium tokens) is the default and the fallback for any unsupported value; it lives in _styles.scss. */
+.status[data-size=xs] {
+  --status-gap: 4px;
+  --status-icon: 12px;
+  font-size: var(--component-font-size-xsmall);
+  min-height: var(--component-height-xsmall);
+}
+
+.status[data-size=s] {
+  --status-gap: 4px;
+  --status-icon: 16px;
+  font-size: var(--component-font-size-small);
+  min-height: var(--component-height-small);
+}
+
+.status[data-size=l] {
+  --status-gap: 8px;
+  --status-icon: 20px;
+  font-size: var(--component-font-size-large);
+  min-height: var(--component-height-large);
+}
+
+.status[data-size=xl] {
+  --status-gap: 8px;
+  --status-icon: 24px;
+  font-size: var(--component-font-size-xlarge);
+  min-height: var(--component-height-xlarge);
+}
+div[data-block$=Status] {
+  display: contents;
+}
+
+.status {
+  /* Default size 'm'; _sizes.scss overrides these per data-size. */
+  --status-gap: 6px;
+  --status-icon: 16px;
+  align-items: center;
+  display: inline-flex;
+  flex: 0 0 auto;
+  font-size: var(--component-font-size-medium);
+  gap: var(--status-gap);
+  line-height: 1.25;
+  min-height: var(--component-height-medium);
+}
+.status-icon {
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+}
+.status-icon .svg-icon[data-size] svg {
+  height: var(--status-icon);
+  width: var(--status-icon);
+}
+.status-label {
+  min-width: 0;
+}
+.status[data-intent=none] {
+  --iconcolor: var(--color-neutral-9);
+  color: var(--color-neutral-9);
+}
+.status[data-intent=info] {
+  --iconcolor: var(--color-info);
+  color: var(--color-info);
+}
+.status[data-intent=warning] {
+  --iconcolor: var(--color-warning);
+  color: var(--color-warning);
+}
+.status[data-intent=success] {
+  --iconcolor: var(--color-success);
+  color: var(--color-success);
+}
+.status[data-intent=error] {
+  --iconcolor: var(--color-error);
+  color: var(--color-error);
 }
 /* Density presets (SapphireDensity), from the component tokens in design-tokens.json.
    'default' (medium) lives in _styles.scss. */

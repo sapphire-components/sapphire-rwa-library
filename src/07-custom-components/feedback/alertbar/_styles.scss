@@ -6,9 +6,14 @@ div[data-block$='AlertBar'] {
 }
 
 .alertbar {
+	// Size `m`; the size presets at the end of this file override these.
 	--alertbar-close-inset: 4px;
+	--alertbar-close-size: 24px;
 	--alertbar-gap: 16px;
-	--alertbar-icon-size: 24px;
+	--alertbar-icon-size: 20px;
+	--alertbar-padding-block: 12px;
+	--alertbar-padding-inline: var(--space-base);
+	--alertbar-pill-padding-inline: var(--space-m);
 	--iconcolor: currentColor;
 	// Every item sits on the first line of Content: a one-line bar looks centred, and the icon,
 	// Actions and close button stay on that line when Content wraps.
@@ -18,7 +23,8 @@ div[data-block$='AlertBar'] {
 	color: var(--color-neutral-0);
 	column-gap: var(--alertbar-gap);
 	display: flex;
-	padding: var(--space-base);
+	font-size: var(--component-font-size-medium);
+	padding: var(--alertbar-padding-block) var(--alertbar-padding-inline);
 	position: relative;
 	width: 100%;
 
@@ -50,6 +56,11 @@ div[data-block$='AlertBar'] {
 		align-items: center;
 		display: inline-flex;
 		flex: 0 0 auto;
+
+		.svg-icon[data-size] svg {
+			height: var(--alertbar-icon-size);
+			width: var(--alertbar-icon-size);
+		}
 	}
 
 	&-content {
@@ -83,13 +94,13 @@ div[data-block$='AlertBar'] {
 		font-size: inherit;
 		// `.btn` sets a gap, which would push the glyph off-centre from the `::before` baseline item.
 		gap: 0;
-		height: 24px;
+		height: var(--alertbar-close-size);
 		line-height: inherit;
 		justify-content: center;
-		min-height: 24px;
-		min-width: 24px;
+		min-height: var(--alertbar-close-size);
+		min-width: var(--alertbar-close-size);
 		padding: 0;
-		width: 24px;
+		width: var(--alertbar-close-size);
 
 		&:hover:not(:disabled) {
 			background-color: color-mix(in srgb, currentColor 12%, transparent);
@@ -134,7 +145,7 @@ div[data-block$='AlertBar'] {
 	// The close button's hover box leaves `--alertbar-close-inset` around the X glyph, so the end
 	// padding is the start padding minus that inset: the X sits as far from the edge as the icon.
 	&[data-hasclose='true'] {
-		padding-inline-end: calc(var(--space-base) - var(--alertbar-close-inset));
+		padding-inline-end: calc(var(--alertbar-padding-inline) - var(--alertbar-close-inset));
 	}
 
 	&[data-shape='none'] {
@@ -253,66 +264,48 @@ div[data-block$='AlertBar'] {
 	}
 }
 
-// Icon size per `Size`, used to align stacked Actions with Content.
-// Small sizes halve the gap too, keeping M's icon : gap : padding proportions.
+// A pill needs about half its height as inline padding, or the icon and close control sit in the curves.
+.alertbar[data-shape='rounded'] {
+	padding-inline: var(--alertbar-pill-padding-inline);
+
+	&[data-hasclose='true'] {
+		padding-inline-end: calc(var(--alertbar-pill-padding-inline) - var(--alertbar-close-inset));
+	}
+}
+
+// Size presets. Type follows the component font tokens; the icon, gap, padding and close button
+// scale with it. The close glyph (12px at xs/s, 16px at m, 20px at l) is set by the component.
 .alertbar[data-size~='xs'],
 .alertbar[data-size~='xs2'] {
-	--alertbar-gap: var(--space-s);
+	--alertbar-close-inset: 2px;
+	--alertbar-close-size: 16px;
+	--alertbar-gap: var(--space-xs);
 	--alertbar-icon-size: 12px;
+	--alertbar-padding-block: var(--space-xs);
+	--alertbar-padding-inline: var(--space-s);
+	--alertbar-pill-padding-inline: 12px;
+	font-size: var(--component-font-size-xsmall);
 }
 
 .alertbar[data-size~='s'] {
+	--alertbar-close-size: 20px;
 	--alertbar-gap: var(--space-s);
 	--alertbar-icon-size: 16px;
+	--alertbar-padding-block: var(--space-s);
+	--alertbar-padding-inline: var(--space-s);
+	--alertbar-pill-padding-inline: var(--space-base);
+	font-size: var(--component-font-size-small);
 }
 
 .alertbar[data-size~='l'] {
-	--alertbar-icon-size: 32px;
-
-	// 28px box around the default 20px `.btn` glyph keeps the 4px inset.
-	.alertbar-close {
-		height: 28px;
-		min-height: 28px;
-		min-width: 28px;
-		width: 28px;
-	}
+	--alertbar-close-size: 28px;
+	--alertbar-icon-size: 24px;
+	--alertbar-padding-block: var(--space-base);
+	font-size: var(--component-font-size-large);
 }
 
 .alertbar[data-size^='xl'] {
 	--alertbar-icon-size: 40px;
-}
-
-.alertbar[data-size~='s'] {
-	padding: var(--space-s);
-
-	&[data-hasclose='true'] {
-		padding-inline-end: calc(var(--space-s) - var(--alertbar-close-inset));
-	}
-
-	// 20px box around the 12px `btn-xsmall` glyph keeps the same 4px inset as M (24px around 16px).
-	.alertbar-close {
-		height: 20px;
-		min-height: 20px;
-		min-width: 20px;
-		width: 20px;
-	}
-}
-
-// A pill needs about half its height as inline padding, or the icon and close control sit in the curves.
-.alertbar[data-shape='rounded'] {
-	padding-inline: var(--space-m);
-
-	&[data-hasclose='true'] {
-		padding-inline-end: calc(var(--space-m) - var(--alertbar-close-inset));
-	}
-
-	&[data-size~='s'] {
-		padding-inline: var(--space-base);
-
-		&[data-hasclose='true'] {
-			padding-inline-end: calc(var(--space-base) - var(--alertbar-close-inset));
-		}
-	}
 }
 
 .alertbar {

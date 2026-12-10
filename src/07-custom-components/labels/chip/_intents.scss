@@ -1,0 +1,24 @@
+/* Intent (SapphireIntent) colors the chip only while it is selected.
+   Same palette as Badge: light surface, intent border, dark label.
+   'none' keeps the neutral selected look from _styles.scss. */
+@each $intent in info, success, warning, error {
+	.chip[data-intent='#{$intent}'][data-isselected='true']:not([data-enabled='false']) {
+		background-color: var(--color-#{$intent}-light) !important;
+		border-color: var(--color-#{$intent});
+		color: var(--color-#{$intent}-dark);
+
+		.chip-icon .svg-icon {
+			color: var(--color-#{$intent}-dark);
+		}
+	}
+}
+
+/* warning-dark on warning-light is only 3.2:1, so the label is darkened to reach 4.7:1 (WCAG AA), as in Badge. */
+.chip[data-intent='warning'][data-isselected='true']:not([data-enabled='false']) {
+	border-color: var(--color-warning-dark);
+	color: color-mix(in srgb, var(--color-warning-dark) 80%, black);
+
+	.chip-icon .svg-icon {
+		color: color-mix(in srgb, var(--color-warning-dark) 80%, black);
+	}
+}

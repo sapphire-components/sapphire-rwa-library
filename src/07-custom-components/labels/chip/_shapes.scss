@@ -1,0 +1,12 @@
+/* Shape (Shape static entity). The block defaults to 'soft', the original 4px corners. */
+.chip[data-shape='rounded'] {
+	border-radius: 999px;
+}
+
+.chip[data-shape='soft'] {
+	border-radius: 4px;
+}
+
+.chip[data-shape='none'] {
+	border-radius: 0;
+}

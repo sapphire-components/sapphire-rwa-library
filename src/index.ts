@@ -26,12 +26,14 @@ import AlertBar from '@/07-custom-components/feedback/alertbar';
 import Autocomplete from '@/07-custom-components/inputcontrols/autocomplete';
 import ButtonChoice from '@/07-custom-components/buttons/buttonchoice';
 import ButtonDropdown from '@/07-custom-components/buttons/buttondropdown';
-import Chip from '@/07-custom-components/buttons/chip';
+import Chip from '@/07-custom-components/labels/chip';
 import ColorPicker from '@/07-custom-components/utilities/colorpicker';
 import Country from '@/07-custom-components/utilities/country';
 import DateTimePicker from '@/07-custom-components/datetime/datetimepicker';
 import DropdownMenu from '@/07-custom-components/navigation/dropdownmenu';
 import HourPicker from '@/07-custom-components/datetime/hourpicker';
+import Iframe from '@/07-custom-components/datadisplay/iframe';
+import IntervalListener from '@/07-custom-components/utilities/intervallistener';
 import MasterDetail from '@custom-components/masterdetail';
 import Overlay from '@/07-custom-components/overlay/overlay';
 import PhoneInput from '@/07-custom-components/inputcontrols/phoneinput';
@@ -43,12 +45,10 @@ import SapphireInput from '@/07-custom-components/inputcontrols/sapphireinput';
 import ScrollableContent from '@/07-custom-components/layout/scrollablecontent';
 import SidePanel from '@/07-custom-components/overlay/sidepanel';
 import Skeleton from '@/07-custom-components/feedback/skeleton';
-import Status from '@/07-custom-components/feedback/status';
+import Status from '@/07-custom-components/labels/status';
 import StatusIndicator from '@/07-custom-components/labels/statusindicator';
 import Toast from '@/07-custom-components/feedback/toast';
 import WeekDayPicker from '@/07-custom-components/datetime/weekdaypicker';
-import Iframe from '@/07-custom-components/datadisplay/iframe';
-import IntervalListener from '@/07-custom-components/utilities/intervallistener';
 import { Tabs, TabHeader, TabContent } from '@/07-custom-components/navigation/tabs';
 
 import Filters from '@custom-patterns/filters';
@@ -118,10 +118,10 @@ const SapphireRWALibrary = {
 	SidePanel,
 	Skeleton,
 	Status,
+	StatusIndicator,
 	TabContent,
 	TabHeader,
 	TableWrapper,
-	StatusIndicator,
 	Tabs,
 	TitleLeadCaption,
 	Toast: new Toast(),

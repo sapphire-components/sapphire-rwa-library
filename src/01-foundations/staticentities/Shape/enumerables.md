@@ -2,7 +2,7 @@
 
 ###### Shape
 
-Corner radius tokens shared by AlertBar, Badge, and other components.
+Corner radius tokens shared by AlertBar, Badge, Chip, and other components.
 
 | Name          | Id        |
 | ------------- | --------- |

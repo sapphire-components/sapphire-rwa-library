@@ -1,0 +1,10 @@
+/* Size presets from the SapphireSize input (data-size set by the component).
+   'm' (medium tokens) is the default and the fallback for any unsupported value; it lives in _styles.scss. */
+@each $size, $token, $gap, $icon in ('xs', 'xsmall', 4px, 12px), ('s', 'small', 4px, 16px), ('l', 'large', 8px, 20px), ('xl', 'xlarge', 8px, 24px) {
+	.status[data-size='#{$size}'] {
+		--status-gap: #{$gap};
+		--status-icon: #{$icon};
+		font-size: var(--component-font-size-#{$token});
+		min-height: var(--component-height-#{$token});
+	}
+}

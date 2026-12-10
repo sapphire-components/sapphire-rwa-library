@@ -227,7 +227,7 @@ export default class AlertBar extends BaseComponent {
 		}
 
 		this.#closeEl.className = 'btn btn-icon btn-tertiary alertbar-close';
-		if (this.#size === 's') {
+		if (['xs2', 'xs', 's'].includes(this.#size)) {
 			this.#closeEl.classList.add('btn-xsmall');
 		} else if (this.#size === 'm') {
 			this.#closeEl.classList.add('btn-small');

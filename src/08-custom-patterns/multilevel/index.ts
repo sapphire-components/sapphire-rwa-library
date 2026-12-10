@@ -66,7 +66,7 @@ export default class MultiLevel extends BaseComponent {
 	};
 
 	private readonly onListClick = (event: MouseEvent): void => {
-		const clear = (event.target as HTMLElement).closest<HTMLButtonElement>('.chip-clear');
+		const clear = (event.target as HTMLElement).closest<HTMLButtonElement>('.chip-remove');
 		if (clear && this.listEl.contains(clear)) {
 			event.preventDefault();
 			event.stopPropagation();
@@ -517,7 +517,7 @@ export default class MultiLevel extends BaseComponent {
 		const chip = document.createElement('div');
 		chip.className = 'chip';
 		chip.dataset.enabled = this.enabled && item.Enabled ? 'true' : 'false';
-		chip.dataset.hasclear = this.modeEdit ? 'true' : 'false';
+		chip.dataset.hasremove = this.modeEdit ? 'true' : 'false';
 		if (item.Selected) chip.dataset.isselected = 'true';
 
 		if (item.Icon) {
@@ -560,7 +560,7 @@ export default class MultiLevel extends BaseComponent {
 	private createClearButton(item: IMultiLevelItem, index: number): HTMLButtonElement {
 		const clear = document.createElement('button');
 		clear.type = 'button';
-		clear.className = 'chip-clear';
+		clear.className = 'chip-remove';
 		clear.dataset.id = String(item.Id);
 		clear.dataset.index = String(index);
 		clear.setAttribute('aria-label', 'Remove');

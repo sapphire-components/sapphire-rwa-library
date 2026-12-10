@@ -361,7 +361,7 @@ export default class SapphireDropdown extends BaseComponent {
 	};
 
 	private readonly onChipClearClick = (event: MouseEvent): void => {
-		const clearBtn = (event.target as HTMLElement).closest<HTMLButtonElement>('.chip-clear');
+		const clearBtn = (event.target as HTMLElement).closest<HTMLButtonElement>('.chip-remove');
 		if (!clearBtn) return;
 		event.preventDefault();
 		event.stopPropagation();
@@ -374,7 +374,7 @@ export default class SapphireDropdown extends BaseComponent {
 
 	private readonly onChipClearKeyDown = (event: KeyboardEvent): void => {
 		if (event.key !== 'Enter' && event.key !== ' ' && event.key !== 'Spacebar') return;
-		const clearBtn = (event.target as HTMLElement).closest<HTMLButtonElement>('.chip-clear');
+		const clearBtn = (event.target as HTMLElement).closest<HTMLButtonElement>('.chip-remove');
 		if (!clearBtn) return;
 		event.preventDefault();
 		event.stopPropagation();
@@ -388,7 +388,7 @@ export default class SapphireDropdown extends BaseComponent {
 	private readonly onChipClick = (event: MouseEvent): void => {
 		if (!this.config.ChipClick || !this.enabled) return;
 		const target = event.target as HTMLElement;
-		if (target.closest('.chip-clear')) return;
+		if (target.closest('.chip-remove')) return;
 		const chipEl = target.closest<HTMLElement>('.chip');
 		if (!chipEl || !this.chipsContainerEl?.contains(chipEl)) return;
 		const value = chipEl.dataset.value ?? '';
@@ -400,7 +400,7 @@ export default class SapphireDropdown extends BaseComponent {
 		if (!this.config.ChipClick || !this.enabled) return;
 		if (event.key !== 'Enter' && event.key !== ' ' && event.key !== 'Spacebar') return;
 		const target = event.target as HTMLElement;
-		if (target.closest('.chip-clear')) return;
+		if (target.closest('.chip-remove')) return;
 		const chipEl = target.closest<HTMLElement>('.chip');
 		if (!chipEl || !this.chipsContainerEl?.contains(chipEl)) return;
 		event.preventDefault();
@@ -1234,7 +1234,7 @@ export default class SapphireDropdown extends BaseComponent {
 		const chipEl = document.createElement('div');
 		chipEl.className = 'chip';
 		chipEl.dataset.value = option.Value;
-		chipEl.dataset.hasclear = 'true';
+		chipEl.dataset.hasremove = 'true';
 		chipEl.dataset.enabled = this.enabled ? 'true' : 'false';
 		chipEl.dataset.isclickable = this.config.ChipClick ? 'true' : 'false';
 
@@ -1259,7 +1259,7 @@ export default class SapphireDropdown extends BaseComponent {
 
 		const clearBtn = document.createElement('button');
 		clearBtn.type = 'button';
-		clearBtn.className = 'chip-clear';
+		clearBtn.className = 'chip-remove';
 		clearBtn.setAttribute('aria-label', 'Remove');
 		clearBtn.disabled = !this.enabled;
 		clearBtn.innerHTML = Helpers.placeIcon('x', 's');

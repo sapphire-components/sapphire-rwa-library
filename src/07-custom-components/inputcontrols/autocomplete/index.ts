@@ -275,7 +275,7 @@ export default class Autocomplete extends BaseComponent {
 	};
 
 	private readonly onChipsClick = (event: MouseEvent): void => {
-		const clearBtn = (event.target as HTMLElement).closest<HTMLButtonElement>('.chip-clear');
+		const clearBtn = (event.target as HTMLElement).closest<HTMLButtonElement>('.chip-remove');
 		if (!clearBtn || !this.enabled) return;
 		event.preventDefault();
 		event.stopPropagation();
@@ -675,7 +675,7 @@ export default class Autocomplete extends BaseComponent {
 		const chipEl = document.createElement('div');
 		chipEl.className = 'chip';
 		chipEl.dataset.value = option.Value;
-		chipEl.dataset.hasclear = 'true';
+		chipEl.dataset.hasremove = 'true';
 		chipEl.dataset.enabled = this.enabled ? 'true' : 'false';
 
 		const contentEl = document.createElement('div');
@@ -685,7 +685,7 @@ export default class Autocomplete extends BaseComponent {
 
 		const clearBtn = document.createElement('button');
 		clearBtn.type = 'button';
-		clearBtn.className = 'chip-clear';
+		clearBtn.className = 'chip-remove';
 		clearBtn.setAttribute('aria-label', 'Remove');
 		clearBtn.disabled = !this.enabled;
 		clearBtn.innerHTML = Helpers.placeIcon('x', 's');
