@@ -2,7 +2,7 @@ import { BaseComponent, type BaseComponentInit } from '@core/base';
 import Helpers from '@utils/helpers';
 import { resolveSapphireIntent, type SapphireIntent } from '@utils/intent';
 
-export interface ITag extends BaseComponentInit {
+export interface IStatusIndicator extends BaseComponentInit {
 	actions?: {
 		OnRemove: () => void;
 	};
@@ -28,8 +28,8 @@ const FOCUSABLE_SELECTOR = 'a[href], button:not([disabled]), input:not([disabled
 /** Clicking one of these inside the options panel closes it. Form controls do not. */
 const CLOSING_ITEM_SELECTOR = 'a[href], button, .overlay-item';
 
-export default class Tag extends BaseComponent {
-	#actions: ITag['actions'];
+export default class StatusIndicator extends BaseComponent {
+	#actions: IStatusIndicator['actions'];
 	#chevronEl: HTMLElement | null = null;
 	#clamp = 0;
 	#density: Density = 'default';
@@ -46,17 +46,17 @@ export default class Tag extends BaseComponent {
 	#tippyInstance: TippyInstance | null = null;
 	#width: Width = 'auto';
 
-	constructor(config: ITag) {
+	constructor(config: IStatusIndicator) {
 		super(config);
 
 		if (!this.widgetEl) {
-			console.warn('Tag: root element not found for runtimeId', config.runtimeId);
+			console.warn('StatusIndicator: root element not found for runtimeId', config.runtimeId);
 			return;
 		}
 
-		this.widgetEl.classList.add('tag');
-		this.#labelEl = this.widgetEl.querySelector<HTMLElement>(':scope > .tag-label');
-		this.#optionsEl = this.widgetEl.querySelector<HTMLElement>(':scope > .tag-options');
+		this.widgetEl.classList.add('statusindicator');
+		this.#labelEl = this.widgetEl.querySelector<HTMLElement>(':scope > .statusindicator-label');
+		this.#optionsEl = this.widgetEl.querySelector<HTMLElement>(':scope > .statusindicator-options');
 		this.#optionsId = `${this.runtimeId}-options`;
 
 		this.#applyConfig(config);
@@ -65,7 +65,7 @@ export default class Tag extends BaseComponent {
 		this.#syncRemove();
 	}
 
-	parametersChanged(payload: ITag): void {
+	parametersChanged(payload: IStatusIndicator): void {
 		if (!this.widgetEl) return;
 
 		const hadOptions = this.#hasOptions;
@@ -87,7 +87,7 @@ export default class Tag extends BaseComponent {
 		super.destroy();
 	}
 
-	#applyConfig(payload: Partial<ITag>): void {
+	#applyConfig(payload: Partial<IStatusIndicator>): void {
 		if (payload.intent !== undefined) this.#intent = resolveSapphireIntent(payload.intent);
 		if (payload.density !== undefined) this.#density = this.#readDensity(payload.density);
 		if (payload.width !== undefined) this.#width = this.#readWidth(payload.width);
@@ -112,10 +112,10 @@ export default class Tag extends BaseComponent {
 
 		if (this.#clamp > 0) {
 			root.dataset.clamped = 'true';
-			root.style.setProperty('--tag-clamp', String(this.#clamp));
+			root.style.setProperty('--statusindicator-clamp', String(this.#clamp));
 		} else {
 			delete root.dataset.clamped;
-			root.style.removeProperty('--tag-clamp');
+			root.style.removeProperty('--statusindicator-clamp');
 		}
 	}
 
@@ -129,7 +129,7 @@ export default class Tag extends BaseComponent {
 
 		this.#removeEl = document.createElement('button');
 		this.#removeEl.type = 'button';
-		this.#removeEl.className = 'tag-remove';
+		this.#removeEl.className = 'statusindicator-remove';
 		this.#removeEl.setAttribute('aria-label', 'Remove');
 		this.#removeEl.innerHTML = Helpers.placeIcon('x', 's');
 		this.#removeEl.querySelector('.svg-icon')?.setAttribute('aria-hidden', 'true');
@@ -153,14 +153,14 @@ export default class Tag extends BaseComponent {
 	}
 
 	readonly #onRemoveClick = (event: MouseEvent): void => {
-		// Keep the click from reaching the tag, where it would toggle the options popover.
+		// Keep the click from reaching the status indicator, where it would toggle the options popover.
 		event.preventDefault();
 		event.stopPropagation();
 		this.#close(false);
 		this.#actions?.OnRemove();
 	};
 
-	// Enter and Space already click the button; keep them from reaching the tag's own key handling.
+	// Enter and Space already click the button; keep them from reaching the status indicator's own key handling.
 	readonly #onRemoveKeyDown = (event: KeyboardEvent): void => {
 		event.stopPropagation();
 	};
@@ -174,7 +174,7 @@ export default class Tag extends BaseComponent {
 		if (!this.#hasOptions) return;
 
 		if (!this.#optionsEl) {
-			console.warn('Tag: HasOptions is True but the .tag-options element was not found for runtimeId', this.runtimeId);
+			console.warn('StatusIndicator: HasOptions is True but the .statusindicator-options element was not found for runtimeId', this.runtimeId);
 			return;
 		}
 
@@ -187,7 +187,7 @@ export default class Tag extends BaseComponent {
 		this.#optionsEl.id = this.#optionsId;
 
 		this.#chevronEl = document.createElement('span');
-		this.#chevronEl.className = 'tag-chevron';
+		this.#chevronEl.className = 'statusindicator-chevron';
 		this.#chevronEl.setAttribute('aria-hidden', 'true');
 		this.#chevronEl.innerHTML = Helpers.placeIcon('caret-down', 's');
 		(this.#labelEl ?? root).after(this.#chevronEl);
@@ -229,7 +229,7 @@ export default class Tag extends BaseComponent {
 
 	#initTippy(): void {
 		if (typeof window.tippy !== 'function') {
-			console.warn('Tag: window.tippy is not available');
+			console.warn('StatusIndicator: window.tippy is not available');
 			return;
 		}
 

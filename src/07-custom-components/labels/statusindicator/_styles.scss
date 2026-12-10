@@ -1,50 +1,44 @@
 @use '../../../01-foundations/_mixins.scss' as *;
 
-div[data-block$='Tag']:has(> .tag) {
-	display: contents;
-}
-
-.tag {
+.statusindicator {
 	/* Density 'default' (medium tokens); _density.scss overrides these per data-density. */
-	--tag-font-size: var(--component-font-size-medium);
-	--tag-gap: 6px;
-	--tag-height: var(--component-height-medium);
-	--tag-icon: 14px;
-	--tag-line: 1.3;
-	--tag-pad: var(--component-padding-inline-medium);
+	--statusindicator-font-size: var(--component-font-size-medium);
+	--statusindicator-gap: 6px;
+	--statusindicator-height: var(--component-height-medium);
+	--statusindicator-icon: 14px;
+	--statusindicator-line: 1.3;
+	--statusindicator-pad: var(--component-padding-inline-medium);
 	--iconcolor: currentColor;
 	/* Icon and chevron sit on the first line when the label wraps. */
 	align-items: flex-start;
-	background-color: var(--tag-theme-bg);
+	background-color: var(--statusindicator-theme-bg);
 	border-radius: 4px;
 	box-sizing: border-box;
-	color: var(--tag-theme-label);
+	color: var(--statusindicator-theme-label);
 	display: inline-flex;
-	font-size: var(--tag-font-size);
+	font-size: var(--statusindicator-font-size);
 	font-weight: 600;
-	gap: var(--tag-gap);
-	/* OutSystems UI's .tag sets a fixed 32px height and centred content; undo both. */
+	gap: var(--statusindicator-gap);
 	height: auto;
 	justify-content: flex-start;
-	line-height: var(--tag-line);
+	line-height: var(--statusindicator-line);
 	max-width: 100%;
-	min-height: var(--tag-height);
+	min-height: var(--statusindicator-height);
 	min-width: 0;
 	/* Vertical padding centres a single line in the Density height. */
-	padding: max(2px, calc((var(--tag-height) - var(--tag-font-size) * var(--tag-line)) / 2)) var(--tag-pad);
-	/* Set here so the look does not depend on OutSystems UI's own .tag rule. */
+	padding: max(2px, calc((var(--statusindicator-height) - var(--statusindicator-font-size) * var(--statusindicator-line)) / 2)) var(--statusindicator-pad);
 	text-align: start;
 	text-transform: none;
 	vertical-align: middle;
 
-	> .tag-label {
+	> .statusindicator-label {
 		flex: 0 1 auto;
 		min-width: 0;
 		overflow-wrap: break-word;
 	}
 
 	/* The panel lives in the widget until Tippy moves it to <body>. */
-	> .tag-options {
+	> .statusindicator-options {
 		display: none;
 	}
 
@@ -52,28 +46,28 @@ div[data-block$='Tag']:has(> .tag) {
 	.svg-icon[data-size],
 	.svg-icon[data-size] svg {
 		flex-shrink: 0;
-		height: var(--tag-icon);
-		width: var(--tag-icon);
+		height: var(--statusindicator-icon);
+		width: var(--statusindicator-icon);
 	}
 
 	/* One line tall, so the icon is centred on the first line of the label. */
 	> div:has(> .svg-icon),
-	.tag-chevron {
+	.statusindicator-chevron {
 		align-items: center;
 		display: inline-flex;
 		flex-shrink: 0;
-		height: calc(var(--tag-font-size) * var(--tag-line));
+		height: calc(var(--statusindicator-font-size) * var(--statusindicator-line));
 	}
 
-	.tag-chevron {
-		/* Pushed to the end when Width makes the tag wider than its content. */
+	.statusindicator-chevron {
+		/* Pushed to the end when Width makes the status indicator wider than its content. */
 		margin-inline-end: -2px;
 		margin-inline-start: auto;
 		transition: transform 0.15s ease;
 	}
 
 	/* HasRemove: an X button, always the last item. */
-	.tag-remove {
+	.statusindicator-remove {
 		@include focus-visible();
 		align-items: center;
 		background: transparent;
@@ -83,67 +77,67 @@ div[data-block$='Tag']:has(> .tag) {
 		cursor: pointer;
 		display: inline-flex;
 		flex-shrink: 0;
-		height: calc(var(--tag-font-size) * var(--tag-line));
+		height: calc(var(--statusindicator-font-size) * var(--statusindicator-line));
 		justify-content: center;
-		/* Pushed to the end when Width makes the tag wider than its content. */
+		/* Pushed to the end when Width makes the status indicator wider than its content. */
 		margin-inline-end: -4px;
 		margin-inline-start: auto;
 		opacity: 0.7;
 		padding: 0 2px;
 
 		&:hover {
-			background-color: color-mix(in srgb, var(--tag-theme-bg), black 10%);
+			background-color: color-mix(in srgb, var(--statusindicator-theme-bg), black 10%);
 			opacity: 1;
 		}
 	}
 
 	/* The chevron already takes the free space. */
-	.tag-chevron + .tag-remove {
+	.statusindicator-chevron + .statusindicator-remove {
 		margin-inline-start: 0;
 	}
 }
 
 /* Shape (OutSystems UI Shape). 'soft' (4px) is the default above. */
-.tag[data-shape='rounded'] {
+.statusindicator[data-shape='rounded'] {
 	border-radius: 999px;
 }
 
-.tag[data-shape='none'] {
+.statusindicator[data-shape='none'] {
 	border-radius: 0;
 }
 
 /* Clamp: cut the label after N lines with an ellipsis. */
-.tag[data-clamped='true'] > .tag-label {
+.statusindicator[data-clamped='true'] > .statusindicator-label {
 	-webkit-box-orient: vertical;
 	display: -webkit-box;
-	-webkit-line-clamp: var(--tag-clamp);
-	line-clamp: var(--tag-clamp);
+	-webkit-line-clamp: var(--statusindicator-clamp);
+	line-clamp: var(--statusindicator-clamp);
 	overflow: hidden;
 	text-overflow: ellipsis;
 }
 
-/* With options the whole tag is the trigger. */
-.tag[data-hasoptions='true'] {
+/* With options the whole status indicator is the trigger. */
+.statusindicator[data-hasoptions='true'] {
 	cursor: pointer;
 	user-select: none;
 	@include focus-visible();
 
 	&:hover {
-		background-color: color-mix(in srgb, var(--tag-theme-bg), black 6%);
+		background-color: color-mix(in srgb, var(--statusindicator-theme-bg), black 6%);
 	}
 
 	&:active,
 	&[aria-expanded='true'] {
-		background-color: color-mix(in srgb, var(--tag-theme-bg), black 12%);
+		background-color: color-mix(in srgb, var(--statusindicator-theme-bg), black 12%);
 	}
 
-	&[aria-expanded='true'] .tag-chevron {
+	&[aria-expanded='true'] .statusindicator-chevron {
 		transform: rotate(180deg);
 	}
 }
 
 /* Width presets (SapphireSize). 'auto' (default) sizes to the content. */
-$tag-widths: (
+$statusindicator-widths: (
 	'xs2': 48px,
 	'xs': 80px,
 	's': 120px,
@@ -164,14 +158,14 @@ $tag-widths: (
 	'full': 100%,
 );
 
-@each $name, $size in $tag-widths {
-	.tag[data-width='#{$name}'] {
+@each $name, $size in $statusindicator-widths {
+	.statusindicator[data-width='#{$name}'] {
 		width: $size;
 	}
 }
 
 /* Options panel: light surface, like ButtonDropdown. */
-.tippy-box:has(> .tippy-content > .tag-options) {
+.tippy-box:has(> .tippy-content > .statusindicator-options) {
 	background: var(--color-neutral-0);
 	border: 1px solid var(--color-neutral-4);
 	border-radius: 8px;
@@ -181,7 +175,7 @@ $tag-widths: (
 	}
 }
 
-.tag-options {
+.statusindicator-options {
 	border-radius: 8px;
 	display: flex;
 	flex-direction: column;

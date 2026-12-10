@@ -1,0 +1,25 @@
+/* Density presets (SapphireDensity), from the component tokens in design-tokens.json.
+   'default' (medium) lives in _styles.scss. */
+.statusindicator[data-density='dense'] {
+	--statusindicator-font-size: var(--component-font-size-xsmall);
+	--statusindicator-gap: 4px;
+	--statusindicator-height: var(--component-height-xsmall);
+	--statusindicator-icon: 12px;
+	--statusindicator-pad: var(--component-padding-inline-xsmall);
+}
+
+.statusindicator[data-density='compact'] {
+	--statusindicator-font-size: var(--component-font-size-small);
+	--statusindicator-gap: 4px;
+	--statusindicator-height: var(--component-height-small);
+	--statusindicator-icon: 14px;
+	--statusindicator-pad: var(--component-padding-inline-small);
+}
+
+.statusindicator[data-density='comfortable'] {
+	--statusindicator-font-size: var(--component-font-size-large);
+	--statusindicator-gap: 6px;
+	--statusindicator-height: var(--component-height-large);
+	--statusindicator-icon: 16px;
+	--statusindicator-pad: var(--component-padding-inline-large);
+}

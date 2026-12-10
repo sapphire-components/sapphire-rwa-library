@@ -1,0 +1,55 @@
+/* Base theme: a neutral grey status indicator. */
+.statusindicator,
+.statusindicator[data-intent='none'] {
+	--statusindicator-theme-bg: var(--color-neutral-3);
+	--statusindicator-theme-label: var(--color-neutral-9);
+}
+
+/* Color themes (SapphireColor), same set as Badge. Used while Intent is 'none'. */
+.statusindicator[data-color='neutral'] {
+	--statusindicator-theme-bg: var(--color-surface);
+	--statusindicator-theme-label: var(--color-neutral-9);
+}
+
+.statusindicator[data-color='info'] {
+	--statusindicator-theme-bg: var(--color-info-light);
+	--statusindicator-theme-label: var(--color-info-dark);
+}
+
+.statusindicator[data-color='success'] {
+	--statusindicator-theme-bg: var(--color-success-light);
+	--statusindicator-theme-label: var(--color-success-dark);
+}
+
+.statusindicator[data-color='warning'] {
+	--statusindicator-theme-bg: var(--color-warning-light);
+	--statusindicator-theme-label: color-mix(in srgb, var(--color-warning-dark) 80%, black);
+}
+
+.statusindicator[data-color='error'] {
+	--statusindicator-theme-bg: var(--color-error-light);
+	--statusindicator-theme-label: var(--color-error-dark);
+}
+
+/* Intent themes (SapphireIntent) win over Color. Placed after the Color rules so equal specificity resolves in their favour. */
+
+.statusindicator[data-intent='info'] {
+	--statusindicator-theme-bg: var(--color-info-light);
+	--statusindicator-theme-label: var(--color-info-dark);
+}
+
+.statusindicator[data-intent='success'] {
+	--statusindicator-theme-bg: var(--color-success-light);
+	--statusindicator-theme-label: var(--color-success-dark);
+}
+
+.statusindicator[data-intent='warning'] {
+	--statusindicator-theme-bg: var(--color-warning-light);
+	/* warning-dark on warning-light is only 3.2:1, so the label is darkened to reach WCAG AA (same as Badge). */
+	--statusindicator-theme-label: color-mix(in srgb, var(--color-warning-dark) 80%, black);
+}
+
+.statusindicator[data-intent='error'] {
+	--statusindicator-theme-bg: var(--color-error-light);
+	--statusindicator-theme-label: var(--color-error-dark);
+}

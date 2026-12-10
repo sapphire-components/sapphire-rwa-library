@@ -1,4 +1,4 @@
-/*!  SapphireRWALibrary PROD v0.6.170 2026-12-09T14:54:52.276Z */
+/*!  SapphireRWALibrary PROD v0.6.171 2026-12-10T14:08:37.458Z */
 a:focus-visible,
 select:focus-visible,
 textarea:focus-visible,
@@ -11354,170 +11354,164 @@ div[data-block$=SapphireInput] {
 }
 /* Density presets (SapphireDensity), from the component tokens in design-tokens.json.
    'default' (medium) lives in _styles.scss. */
-.tag[data-density=dense] {
-  --tag-font-size: var(--component-font-size-xsmall);
-  --tag-gap: 4px;
-  --tag-height: var(--component-height-xsmall);
-  --tag-icon: 12px;
-  --tag-pad: var(--component-padding-inline-xsmall);
+.statusindicator[data-density=dense] {
+  --statusindicator-font-size: var(--component-font-size-xsmall);
+  --statusindicator-gap: 4px;
+  --statusindicator-height: var(--component-height-xsmall);
+  --statusindicator-icon: 12px;
+  --statusindicator-pad: var(--component-padding-inline-xsmall);
 }
 
-.tag[data-density=compact] {
-  --tag-font-size: var(--component-font-size-small);
-  --tag-gap: 4px;
-  --tag-height: var(--component-height-small);
-  --tag-icon: 14px;
-  --tag-pad: var(--component-padding-inline-small);
+.statusindicator[data-density=compact] {
+  --statusindicator-font-size: var(--component-font-size-small);
+  --statusindicator-gap: 4px;
+  --statusindicator-height: var(--component-height-small);
+  --statusindicator-icon: 14px;
+  --statusindicator-pad: var(--component-padding-inline-small);
 }
 
-.tag[data-density=comfortable] {
-  --tag-font-size: var(--component-font-size-large);
-  --tag-gap: 6px;
-  --tag-height: var(--component-height-large);
-  --tag-icon: 16px;
-  --tag-pad: var(--component-padding-inline-large);
+.statusindicator[data-density=comfortable] {
+  --statusindicator-font-size: var(--component-font-size-large);
+  --statusindicator-gap: 6px;
+  --statusindicator-height: var(--component-height-large);
+  --statusindicator-icon: 16px;
+  --statusindicator-pad: var(--component-padding-inline-large);
 }
-/* Base theme: a neutral grey tag. */
-.tag,
-.tag[data-intent=none] {
-  --tag-theme-bg: var(--color-neutral-3);
-  --tag-theme-label: var(--color-neutral-9);
+/* Base theme: a neutral grey status indicator. */
+.statusindicator,
+.statusindicator[data-intent=none] {
+  --statusindicator-theme-bg: var(--color-neutral-3);
+  --statusindicator-theme-label: var(--color-neutral-9);
 }
 
 /* Color themes (SapphireColor), same set as Badge. Used while Intent is 'none'. */
-.tag[data-color=neutral] {
-  --tag-theme-bg: var(--color-surface);
-  --tag-theme-label: var(--color-neutral-9);
+.statusindicator[data-color=neutral] {
+  --statusindicator-theme-bg: var(--color-surface);
+  --statusindicator-theme-label: var(--color-neutral-9);
 }
 
-.tag[data-color=info] {
-  --tag-theme-bg: var(--color-info-light);
-  --tag-theme-label: var(--color-info-dark);
+.statusindicator[data-color=info] {
+  --statusindicator-theme-bg: var(--color-info-light);
+  --statusindicator-theme-label: var(--color-info-dark);
 }
 
-.tag[data-color=success] {
-  --tag-theme-bg: var(--color-success-light);
-  --tag-theme-label: var(--color-success-dark);
+.statusindicator[data-color=success] {
+  --statusindicator-theme-bg: var(--color-success-light);
+  --statusindicator-theme-label: var(--color-success-dark);
 }
 
-.tag[data-color=warning] {
-  --tag-theme-bg: var(--color-warning-light);
-  --tag-theme-label: color-mix(in srgb, var(--color-warning-dark) 80%, black);
+.statusindicator[data-color=warning] {
+  --statusindicator-theme-bg: var(--color-warning-light);
+  --statusindicator-theme-label: color-mix(in srgb, var(--color-warning-dark) 80%, black);
 }
 
-.tag[data-color=error] {
-  --tag-theme-bg: var(--color-error-light);
-  --tag-theme-label: var(--color-error-dark);
+.statusindicator[data-color=error] {
+  --statusindicator-theme-bg: var(--color-error-light);
+  --statusindicator-theme-label: var(--color-error-dark);
 }
 
 /* Intent themes (SapphireIntent) win over Color. Placed after the Color rules so equal specificity resolves in their favour. */
-.tag[data-intent=info] {
-  --tag-theme-bg: var(--color-info-light);
-  --tag-theme-label: var(--color-info-dark);
+.statusindicator[data-intent=info] {
+  --statusindicator-theme-bg: var(--color-info-light);
+  --statusindicator-theme-label: var(--color-info-dark);
 }
 
-.tag[data-intent=success] {
-  --tag-theme-bg: var(--color-success-light);
-  --tag-theme-label: var(--color-success-dark);
+.statusindicator[data-intent=success] {
+  --statusindicator-theme-bg: var(--color-success-light);
+  --statusindicator-theme-label: var(--color-success-dark);
 }
 
-.tag[data-intent=warning] {
-  --tag-theme-bg: var(--color-warning-light);
+.statusindicator[data-intent=warning] {
+  --statusindicator-theme-bg: var(--color-warning-light);
   /* warning-dark on warning-light is only 3.2:1, so the label is darkened to reach WCAG AA (same as Badge). */
-  --tag-theme-label: color-mix(in srgb, var(--color-warning-dark) 80%, black);
+  --statusindicator-theme-label: color-mix(in srgb, var(--color-warning-dark) 80%, black);
 }
 
-.tag[data-intent=error] {
-  --tag-theme-bg: var(--color-error-light);
-  --tag-theme-label: var(--color-error-dark);
+.statusindicator[data-intent=error] {
+  --statusindicator-theme-bg: var(--color-error-light);
+  --statusindicator-theme-label: var(--color-error-dark);
 }
-div[data-block$=Tag]:has(> .tag) {
-  display: contents;
-}
-
-.tag {
+.statusindicator {
   /* Density 'default' (medium tokens); _density.scss overrides these per data-density. */
-  --tag-font-size: var(--component-font-size-medium);
-  --tag-gap: 6px;
-  --tag-height: var(--component-height-medium);
-  --tag-icon: 14px;
-  --tag-line: 1.3;
-  --tag-pad: var(--component-padding-inline-medium);
+  --statusindicator-font-size: var(--component-font-size-medium);
+  --statusindicator-gap: 6px;
+  --statusindicator-height: var(--component-height-medium);
+  --statusindicator-icon: 14px;
+  --statusindicator-line: 1.3;
+  --statusindicator-pad: var(--component-padding-inline-medium);
   --iconcolor: currentColor;
   /* Icon and chevron sit on the first line when the label wraps. */
   align-items: flex-start;
-  background-color: var(--tag-theme-bg);
+  background-color: var(--statusindicator-theme-bg);
   border-radius: 4px;
   box-sizing: border-box;
-  color: var(--tag-theme-label);
+  color: var(--statusindicator-theme-label);
   display: inline-flex;
-  font-size: var(--tag-font-size);
+  font-size: var(--statusindicator-font-size);
   font-weight: 600;
-  gap: var(--tag-gap);
-  /* OutSystems UI's .tag sets a fixed 32px height and centred content; undo both. */
+  gap: var(--statusindicator-gap);
   height: auto;
   justify-content: flex-start;
-  line-height: var(--tag-line);
+  line-height: var(--statusindicator-line);
   max-width: 100%;
-  min-height: var(--tag-height);
+  min-height: var(--statusindicator-height);
   min-width: 0;
   /* Vertical padding centres a single line in the Density height. */
-  padding: max(2px, (var(--tag-height) - var(--tag-font-size) * var(--tag-line)) / 2) var(--tag-pad);
-  /* Set here so the look does not depend on OutSystems UI's own .tag rule. */
+  padding: max(2px, (var(--statusindicator-height) - var(--statusindicator-font-size) * var(--statusindicator-line)) / 2) var(--statusindicator-pad);
   text-align: start;
   text-transform: none;
   vertical-align: middle;
 }
-.tag > .tag-label {
+.statusindicator > .statusindicator-label {
   flex: 0 1 auto;
   min-width: 0;
   overflow-wrap: break-word;
 }
-.tag {
+.statusindicator {
   /* The panel lives in the widget until Tippy moves it to <body>. */
 }
-.tag > .tag-options {
+.statusindicator > .statusindicator-options {
   display: none;
 }
-.tag {
+.statusindicator {
   /* Leading IconName icon (SVGIcon block) and the chevron follow the Density icon size. */
 }
-.tag .svg-icon[data-size],
-.tag .svg-icon[data-size] svg {
+.statusindicator .svg-icon[data-size],
+.statusindicator .svg-icon[data-size] svg {
   flex-shrink: 0;
-  height: var(--tag-icon);
-  width: var(--tag-icon);
+  height: var(--statusindicator-icon);
+  width: var(--statusindicator-icon);
 }
-.tag {
+.statusindicator {
   /* One line tall, so the icon is centred on the first line of the label. */
 }
-.tag > div:has(> .svg-icon),
-.tag .tag-chevron {
+.statusindicator > div:has(> .svg-icon),
+.statusindicator .statusindicator-chevron {
   align-items: center;
   display: inline-flex;
   flex-shrink: 0;
-  height: calc(var(--tag-font-size) * var(--tag-line));
+  height: calc(var(--statusindicator-font-size) * var(--statusindicator-line));
 }
-.tag .tag-chevron {
-  /* Pushed to the end when Width makes the tag wider than its content. */
+.statusindicator .statusindicator-chevron {
+  /* Pushed to the end when Width makes the status indicator wider than its content. */
   margin-inline-end: -2px;
   margin-inline-start: auto;
   transition: transform 0.15s ease;
 }
-.tag {
+.statusindicator {
   /* HasRemove: an X button, always the last item. */
 }
-.tag .tag-remove:focus-visible {
+.statusindicator .statusindicator-remove:focus-visible {
   box-shadow: inset 0 0 0 2px var(--color-primary-dark);
   outline: none;
 }
 @media (forced-colors: active) {
-  .tag .tag-remove:focus-visible {
+  .statusindicator .statusindicator-remove:focus-visible {
     outline: 2px solid CanvasText;
     outline-offset: -2px;
   }
 }
-.tag .tag-remove {
+.statusindicator .statusindicator-remove {
   align-items: center;
   background: transparent;
   border: none;
@@ -11526,154 +11520,154 @@ div[data-block$=Tag]:has(> .tag) {
   cursor: pointer;
   display: inline-flex;
   flex-shrink: 0;
-  height: calc(var(--tag-font-size) * var(--tag-line));
+  height: calc(var(--statusindicator-font-size) * var(--statusindicator-line));
   justify-content: center;
-  /* Pushed to the end when Width makes the tag wider than its content. */
+  /* Pushed to the end when Width makes the status indicator wider than its content. */
   margin-inline-end: -4px;
   margin-inline-start: auto;
   opacity: 0.7;
   padding: 0 2px;
 }
-.tag .tag-remove:hover {
-  background-color: color-mix(in srgb, var(--tag-theme-bg), black 10%);
+.statusindicator .statusindicator-remove:hover {
+  background-color: color-mix(in srgb, var(--statusindicator-theme-bg), black 10%);
   opacity: 1;
 }
-.tag {
+.statusindicator {
   /* The chevron already takes the free space. */
 }
-.tag .tag-chevron + .tag-remove {
+.statusindicator .statusindicator-chevron + .statusindicator-remove {
   margin-inline-start: 0;
 }
 
 /* Shape (OutSystems UI Shape). 'soft' (4px) is the default above. */
-.tag[data-shape=rounded] {
+.statusindicator[data-shape=rounded] {
   border-radius: 999px;
 }
 
-.tag[data-shape=none] {
+.statusindicator[data-shape=none] {
   border-radius: 0;
 }
 
 /* Clamp: cut the label after N lines with an ellipsis. */
-.tag[data-clamped=true] > .tag-label {
+.statusindicator[data-clamped=true] > .statusindicator-label {
   -webkit-box-orient: vertical;
   display: -webkit-box;
-  -webkit-line-clamp: var(--tag-clamp);
-  line-clamp: var(--tag-clamp);
+  -webkit-line-clamp: var(--statusindicator-clamp);
+  line-clamp: var(--statusindicator-clamp);
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
-/* With options the whole tag is the trigger. */
-.tag[data-hasoptions=true] {
+/* With options the whole status indicator is the trigger. */
+.statusindicator[data-hasoptions=true] {
   cursor: pointer;
   user-select: none;
 }
-.tag[data-hasoptions=true]:focus-visible {
+.statusindicator[data-hasoptions=true]:focus-visible {
   box-shadow: inset 0 0 0 2px var(--color-primary-dark);
   outline: none;
 }
 @media (forced-colors: active) {
-  .tag[data-hasoptions=true]:focus-visible {
+  .statusindicator[data-hasoptions=true]:focus-visible {
     outline: 2px solid CanvasText;
     outline-offset: -2px;
   }
 }
-.tag[data-hasoptions=true]:hover {
-  background-color: color-mix(in srgb, var(--tag-theme-bg), black 6%);
+.statusindicator[data-hasoptions=true]:hover {
+  background-color: color-mix(in srgb, var(--statusindicator-theme-bg), black 6%);
 }
-.tag[data-hasoptions=true]:active, .tag[data-hasoptions=true][aria-expanded=true] {
-  background-color: color-mix(in srgb, var(--tag-theme-bg), black 12%);
+.statusindicator[data-hasoptions=true]:active, .statusindicator[data-hasoptions=true][aria-expanded=true] {
+  background-color: color-mix(in srgb, var(--statusindicator-theme-bg), black 12%);
 }
-.tag[data-hasoptions=true][aria-expanded=true] .tag-chevron {
+.statusindicator[data-hasoptions=true][aria-expanded=true] .statusindicator-chevron {
   transform: rotate(180deg);
 }
 
 /* Width presets (SapphireSize). 'auto' (default) sizes to the content. */
-.tag[data-width=xs2] {
+.statusindicator[data-width=xs2] {
   width: 48px;
 }
 
-.tag[data-width=xs] {
+.statusindicator[data-width=xs] {
   width: 80px;
 }
 
-.tag[data-width=s] {
+.statusindicator[data-width=s] {
   width: 120px;
 }
 
-.tag[data-width=m] {
+.statusindicator[data-width=m] {
   width: 160px;
 }
 
-.tag[data-width=l] {
+.statusindicator[data-width=l] {
   width: 200px;
 }
 
-.tag[data-width=xl] {
+.statusindicator[data-width=xl] {
   width: 240px;
 }
 
-.tag[data-width=xl2] {
+.statusindicator[data-width=xl2] {
   width: 280px;
 }
 
-.tag[data-width=xl3] {
+.statusindicator[data-width=xl3] {
   width: 320px;
 }
 
-.tag[data-width=xl4] {
+.statusindicator[data-width=xl4] {
   width: 360px;
 }
 
-.tag[data-width=xl5] {
+.statusindicator[data-width=xl5] {
   width: 400px;
 }
 
-.tag[data-width=xl6] {
+.statusindicator[data-width=xl6] {
   width: 480px;
 }
 
-.tag[data-width=xl7] {
+.statusindicator[data-width=xl7] {
   width: 560px;
 }
 
-.tag[data-width=xl8] {
+.statusindicator[data-width=xl8] {
   width: 640px;
 }
 
-.tag[data-width=xl9] {
+.statusindicator[data-width=xl9] {
   width: 800px;
 }
 
-.tag[data-width=xl10] {
+.statusindicator[data-width=xl10] {
   width: 960px;
 }
 
-.tag[data-width=xl11] {
+.statusindicator[data-width=xl11] {
   width: 1120px;
 }
 
-.tag[data-width=xl12] {
+.statusindicator[data-width=xl12] {
   width: 1280px;
 }
 
-.tag[data-width=full] {
+.statusindicator[data-width=full] {
   width: 100%;
 }
 
 /* Options panel: light surface, like ButtonDropdown. */
-.tippy-box:has(> .tippy-content > .tag-options) {
+.tippy-box:has(> .tippy-content > .statusindicator-options) {
   background: var(--color-neutral-0);
   border: 1px solid var(--color-neutral-4);
   border-radius: 8px;
   color: var(--color-neutral-9);
 }
-.tippy-box:has(> .tippy-content > .tag-options) .tippy-content {
+.tippy-box:has(> .tippy-content > .statusindicator-options) .tippy-content {
   padding: 0;
 }
 
-.tag-options {
+.statusindicator-options {
   border-radius: 8px;
   display: flex;
   flex-direction: column;
