@@ -30,29 +30,45 @@ interface SapphireInputInit extends BaseComponentInit {
 
 export default class SapphireInput extends BaseComponent {
 	private actions!: SapphireInputInit['actions'];
-	private clearEl!: HTMLElement;
 	private commitValueDebounced!: (() => void) & { cancel: () => void };
 	private debounceChange!: number;
 	private decimalScale!: number;
+	private enabled = true;
+	private enabledObserver?: MutationObserver;
 	private inputEl!: HTMLInputElement;
 	private isOutOfBounds = false;
 	private isValid = true;
+	private lastStepWarning = '';
 	private max: number | null = null;
 	private maxLength = 0;
 	private min: number | null = null;
-	private minusEl!: HTMLDivElement;
-	private plusEl!: HTMLDivElement;
+	private placeholder = '';
 	private step!: number;
 	private type!: SapphireInputInit['type'];
 	private validationMessage = '';
 	private validationMessageCtrl!: ValidationMessage;
 	private value!: string;
 
-	private readonly handleInput = (): void => {
+	// Without a fractional part, "." and "," would only be stripped and the
+	// digits on both sides joined ("1.5" -> "15"), so refuse the keystroke.
+	private readonly handleBeforeInput = (event: InputEvent): void => {
+		if (event.inputType !== 'insertText' || !event.data || this.allowsFraction()) {
+			return;
+		}
+		if (this.type !== 'text' && /[.,]/.test(event.data)) {
+			event.preventDefault();
+		}
+	};
+
+	private readonly handleInput = (event: Event): void => {
 		const caret = this.inputEl.selectionStart ?? this.inputEl.value.length;
 		const previousDisplay = this.inputEl.value;
 
-		const masked = this.maskValue(previousDisplay);
+		// Pasted / dropped text may carry thousands separators; typed text does not.
+		const inputType = event instanceof InputEvent ? event.inputType : '';
+		const mode = inputType === 'insertFromPaste' || inputType === 'insertFromDrop' ? 'paste' : 'type';
+
+		const masked = this.maskValue(previousDisplay, mode);
 		const display = this.toDisplay(masked);
 
 		if (display !== previousDisplay) {
@@ -81,16 +97,43 @@ export default class SapphireInput extends BaseComponent {
 		this.commitValue();
 	};
 
-	private readonly handleClearClick = (event: Event): void => {
-		event.preventDefault();
-		this.actions?.OnClear();
+	// The clear and stepper controls sit inside If widgets bound to HasClear /
+	// HasSteps, so OutSystems creates and removes them when those parameters
+	// change. Listening on the root keeps them working whenever they appear.
+	private readonly handleRootClick = (event: MouseEvent): void => {
+		this.dispatchControl(event);
 	};
 
-	private readonly handleClearKeyDown = (event: KeyboardEvent): void => {
+	private readonly handleRootKeyDown = (event: KeyboardEvent): void => {
 		if (event.key !== 'Enter') {
 			return;
 		}
-		this.handleClearClick(event);
+		this.dispatchControl(event);
+	};
+
+	private dispatchControl(event: Event): void {
+		if (!this.enabled) {
+			return;
+		}
+
+		const target = event.target instanceof Element ? event.target : null;
+		const control = target?.closest('.sapphireinput-clear, .sapphireinput-minus, .sapphireinput-plus');
+		if (!control || !this.widgetEl.contains(control)) {
+			return;
+		}
+
+		if (control.classList.contains('sapphireinput-clear')) {
+			this.handleClearClick(event);
+		} else if (control.classList.contains('sapphireinput-plus')) {
+			this.handlePlusClick(event);
+		} else {
+			this.handleMinusClick(event);
+		}
+	}
+
+	private readonly handleClearClick = (event: Event): void => {
+		event.preventDefault();
+		this.actions?.OnClear();
 	};
 
 	private readonly handleKeyDown = (event: KeyboardEvent): void => {
@@ -100,6 +143,10 @@ export default class SapphireInput extends BaseComponent {
 			this.commitValueDebounced.cancel();
 			this.commitValue();
 			this.actions?.OnEnterKey(this.value);
+			return;
+		}
+		// Text inputs keep the native ArrowUp / ArrowDown caret behaviour.
+		if (this.type === 'text') {
 			return;
 		}
 		if (event.key === 'ArrowUp' && this.plusEl) {
@@ -114,48 +161,119 @@ export default class SapphireInput extends BaseComponent {
 	private readonly handlePlusClick = (event: Event): void => {
 		event.preventDefault();
 		event.stopPropagation();
-
-		const next = Number(this.value) + this.step;
-		if (this.max !== null && next > this.max) {
-			return;
-		}
-
-		this.commitValueDebounced.cancel();
-		this.value = String(next);
-		this.updateDisplayValue();
-		this.updateHasContent();
-		this.updateStepsButtons();
-		this.actions?.OnChange(this.value);
+		this.stepBy(1);
 	};
 
 	private readonly handleMinusClick = (event: Event): void => {
 		event.preventDefault();
 		event.stopPropagation();
+		this.stepBy(-1);
+	};
 
-		const next = Number(this.value) - this.step;
-		if (this.min !== null && next < this.min) {
+	// Adds or subtracts one Step. Steps only apply to numeric types and to a
+	// value that parses as a number; an empty field counts as 0.
+	private stepBy(direction: 1 | -1): void {
+		if (!this.enabled || this.type === 'text') {
 			return;
 		}
 
+		// Commit what is typed first, so a step during the debounce window
+		// builds on the visible value instead of the last committed one.
 		this.commitValueDebounced.cancel();
+		this.commitValue();
+
+		const raw = String(this.value).trim().replace(',', '.');
+		const current = raw === '' ? 0 : Number(raw);
+		const step = this.effectiveStep();
+		if (!Number.isFinite(current) || step === 0) {
+			return;
+		}
+
+		// Round to the precision of the operands to drop float noise
+		// (0.1 + 0.2 must give 0.3, not 0.30000000000000004).
+		const precision = Math.max(SapphireInput.countDecimals(current), SapphireInput.countDecimals(step));
+		let next = Number((current + direction * step).toFixed(precision));
+
+		// A step that would pass a bound lands on the bound; a value already
+		// at (or beyond) that bound does not move further out.
+		if (direction > 0 && this.max !== null && next > this.max) {
+			if (current >= this.max) {
+				return;
+			}
+			next = this.max;
+		}
+		if (direction < 0 && this.min !== null && next < this.min) {
+			if (current <= this.min) {
+				return;
+			}
+			next = this.min;
+		}
+
 		this.value = String(next);
 		this.updateDisplayValue();
 		this.updateHasContent();
 		this.updateStepsButtons();
+		this.checkOutOfBounds();
 		this.actions?.OnChange(this.value);
-	};
+	}
 
-	private readonly handleStepKeyDown = (event: KeyboardEvent): void => {
-		if (event.key !== 'Enter') {
+	// True when the type keeps a fractional part (decimal with a scale above 0).
+	private allowsFraction(): boolean {
+		return this.type === 'decimal' && this.decimalScale > 0;
+	}
+
+	// The configured Step snapped to what the type can hold: whole numbers for
+	// integer (and decimal with scale 0), multiples of 10^-DecimalScale for
+	// decimal. Never smaller than one unit, so a step always moves the value.
+	// Returns 0 when Step is missing or not a number.
+	private effectiveStep(): number {
+		const step = Number(this.step);
+		if (!Number.isFinite(step) || step === 0) {
+			return 0;
+		}
+
+		const scale = this.allowsFraction() ? this.decimalScale : 0;
+		const unit = 10 ** -scale;
+		const magnitude = Math.max(unit, Math.round(Math.abs(step) / unit) * unit);
+		return Math.sign(step) * Number(magnitude.toFixed(scale));
+	}
+
+	// Tells the developer once per configuration when Step does not fit the type.
+	private warnIfStepAdjusted(): void {
+		if (this.type === 'text') {
 			return;
 		}
-
-		if (event.currentTarget === this.plusEl) {
-			this.handlePlusClick(event);
-		} else if (event.currentTarget === this.minusEl) {
-			this.handleMinusClick(event);
+		const effective = this.effectiveStep();
+		const configured = Number(this.step);
+		if (effective === 0 || effective === configured) {
+			return;
 		}
-	};
+		const key = `${configured}|${this.type}|${this.decimalScale}`;
+		if (key === this.lastStepWarning) {
+			return;
+		}
+		this.lastStepWarning = key;
+		const precision = this.type === 'integer' ? 'Type integer' : `DecimalScale ${this.decimalScale}`;
+		console.warn(`SapphireInput: Step ${configured} does not fit ${precision}; stepping by ${effective} instead.`, this.identifier || this.runtimeId);
+	}
+
+	private static countDecimals(value: number): number {
+		const text = String(value);
+		if (text.includes('e-')) {
+			const [mantissa, exponent] = text.split('e-');
+			return (mantissa.split('.')[1]?.length ?? 0) + Number(exponent);
+		}
+		return text.split('.')[1]?.length ?? 0;
+	}
+
+	// Looked up on demand: these elements come and go with HasSteps.
+	private get minusEl(): HTMLElement | null {
+		return this.widgetEl.querySelector<HTMLElement>('.sapphireinput-minus');
+	}
+
+	private get plusEl(): HTMLElement | null {
+		return this.widgetEl.querySelector<HTMLElement>('.sapphireinput-plus');
+	}
 
 	constructor(init: SapphireInputInit) {
 		super(init);
@@ -166,14 +284,11 @@ export default class SapphireInput extends BaseComponent {
 		}
 
 		this.actions = init.actions;
-		this.clearEl = this.widgetEl.querySelector<HTMLElement>('.sapphireinput-clear')!;
 		this.debounceChange = init.debounceChange;
 		this.commitValueDebounced = Helpers.debounce(() => this.commitValue(), this.debounceChange);
 		this.decimalScale = init.numericOptions.DecimalScale;
 		this.max = SapphireInput.parseBound(init.numericOptions?.Max);
 		this.min = SapphireInput.parseBound(init.numericOptions?.Min);
-		this.minusEl = this.widgetEl.querySelector<HTMLDivElement>('.sapphireinput-minus')!;
-		this.plusEl = this.widgetEl.querySelector<HTMLDivElement>('.sapphireinput-plus')!;
 		this.step = init.numericOptions.Step;
 		this.type = init.type;
 		this.maxLength = init.maxLength ?? 0;
@@ -195,25 +310,65 @@ export default class SapphireInput extends BaseComponent {
 		this.inputEl.autocomplete = 'off';
 		this.inputEl.autocorrect = false;
 		this.inputEl.name = `input-${init.runtimeId}`;
-		this.inputEl.placeholder = init.placeholder;
+		this.placeholder = init.placeholder ?? '';
+		this.inputEl.placeholder = this.placeholder;
 		this.inputEl.spellcheck = false;
 		this.applyMaxLength();
 
-		this.clearEl?.addEventListener('click', this.handleClearClick);
-		this.clearEl?.addEventListener('keydown', this.handleClearKeyDown);
+		this.widgetEl.addEventListener('click', this.handleRootClick);
+		this.widgetEl.addEventListener('keydown', this.handleRootKeyDown);
 		this.inputEl.addEventListener('blur', this.handleBlur);
+		this.inputEl.addEventListener('beforeinput', this.handleBeforeInput);
 		this.inputEl.addEventListener('input', this.handleInput);
 		this.inputEl.addEventListener('keydown', this.handleKeyDown);
-		this.minusEl?.addEventListener('click', this.handleMinusClick);
-		this.minusEl?.addEventListener('keydown', this.handleStepKeyDown);
-		this.plusEl?.addEventListener('click', this.handlePlusClick);
-		this.plusEl?.addEventListener('keydown', this.handleStepKeyDown);
+
+		// The block binds Enabled to data-enabled on the root and does not pass
+		// it to parametersChanged, so the attribute is the source of truth.
+		// The observer also catches the clear / stepper controls re-rendering.
+		const enabledAttr = this.widgetEl.dataset.enabled;
+		this.enabled = enabledAttr !== undefined ? enabledAttr !== 'false' : (init.enabled ?? true);
+		this.applyEnabled();
+		this.enabledObserver = new MutationObserver((mutations) => {
+			if (mutations.some((m) => m.type === 'childList' || m.target === this.widgetEl)) {
+				this.syncEnabled();
+			}
+		});
+		this.enabledObserver.observe(this.widgetEl, { attributeFilter: ['data-enabled'], childList: true, subtree: true });
 
 		this.updateDisplayValue();
 		this.updateHasContent();
 		this.updateStepsButtons();
 		this.validationMessageCtrl.update(this.isValid, this.validationMessage);
 		this.checkOutOfBounds();
+		this.warnIfStepAdjusted();
+	}
+
+	// The CSS only blocks pointer events, so a disabled field also needs the
+	// native disabled state (no focus, typing or arrow keys) and its controls
+	// taken out of the tab order. Called again whenever the controls re-render.
+	private syncEnabled(): void {
+		const next = this.widgetEl.dataset.enabled !== 'false';
+		if (next !== this.enabled && !next) {
+			// Don't leave a pending change to fire after the field is disabled.
+			this.commitValueDebounced.cancel();
+			this.commitValue();
+		}
+		this.enabled = next;
+		this.applyEnabled();
+	}
+
+	private applyEnabled(): void {
+		this.inputEl.disabled = !this.enabled;
+
+		const controls = this.widgetEl.querySelectorAll<HTMLElement>('.sapphireinput-clear, .sapphireinput-minus, .sapphireinput-plus');
+		controls.forEach((control) => {
+			control.tabIndex = this.enabled ? 0 : -1;
+			if (this.enabled) {
+				control.removeAttribute('aria-disabled');
+			} else {
+				control.setAttribute('aria-disabled', 'true');
+			}
+		});
 	}
 
 	// Sets the native maxlength when a positive limit is provided; a value of 0
@@ -259,7 +414,27 @@ export default class SapphireInput extends BaseComponent {
 	}
 
 	parametersChanged(payload: SapphireInputInit): void {
-		// Bounds first — out-of-bounds check below depends on min/max being current.
+		// Type and precision first: masking, display format and the out-of-bounds
+		// check below all depend on them.
+		let needsDisplayRefresh = false;
+		if (payload.type !== undefined && payload.type !== this.type) {
+			this.type = payload.type;
+			this.widgetEl.dataset.type = this.type;
+			needsDisplayRefresh = true;
+		}
+
+		const nextDecimalScale = payload.numericOptions?.DecimalScale;
+		if (nextDecimalScale !== undefined && nextDecimalScale !== this.decimalScale) {
+			this.decimalScale = nextDecimalScale;
+		}
+
+		const nextStep = payload.numericOptions?.Step;
+		if (nextStep !== undefined && nextStep !== this.step) {
+			this.step = nextStep;
+		}
+		this.warnIfStepAdjusted();
+
+		// Bounds — out-of-bounds check below depends on min/max being current.
 		const nextMin = SapphireInput.parseBound(payload.numericOptions?.Min);
 		if (nextMin !== this.min) {
 			this.min = nextMin;
@@ -268,6 +443,18 @@ export default class SapphireInput extends BaseComponent {
 		const nextMax = SapphireInput.parseBound(payload.numericOptions?.Max);
 		if (nextMax !== this.max) {
 			this.max = nextMax;
+		}
+
+		if (payload.placeholder !== undefined && payload.placeholder !== this.placeholder) {
+			this.placeholder = payload.placeholder ?? '';
+			this.inputEl.placeholder = this.placeholder;
+		}
+
+		if (payload.debounceChange !== undefined && payload.debounceChange !== this.debounceChange) {
+			// Drop the old timer; the next input, blur or Enter commits with the new delay.
+			this.commitValueDebounced.cancel();
+			this.debounceChange = payload.debounceChange;
+			this.commitValueDebounced = Helpers.debounce(() => this.commitValue(), this.debounceChange);
 		}
 
 		// Apply maxLength before the value so the incoming value is truncated
@@ -282,10 +469,17 @@ export default class SapphireInput extends BaseComponent {
 		const incoming = this.truncateToMaxLength(payload.value ?? '');
 		if (!Helpers.areTheyEqual(incoming, this.value)) {
 			this.value = incoming;
+			needsDisplayRefresh = true;
+		}
+
+		if (needsDisplayRefresh) {
 			this.updateDisplayValue();
 			this.updateHasContent();
-			this.updateStepsButtons();
 		}
+
+		// Steppers may have just been rendered (HasSteps turned on) or the
+		// bounds may have moved, so always resync their enabled state.
+		this.updateStepsButtons();
 
 		let needsValidationRefresh = false;
 		if (payload.isValid !== undefined && payload.isValid !== this.isValid) {
@@ -309,15 +503,13 @@ export default class SapphireInput extends BaseComponent {
 	destroy(): void {
 		super.destroy();
 		this.commitValueDebounced.cancel();
+		this.enabledObserver?.disconnect();
+		this.inputEl.removeEventListener('beforeinput', this.handleBeforeInput);
 		this.inputEl.removeEventListener('input', this.handleInput);
 		this.inputEl.removeEventListener('blur', this.handleBlur);
 		this.inputEl.removeEventListener('keydown', this.handleKeyDown);
-		this.clearEl?.removeEventListener('click', this.handleClearClick);
-		this.clearEl?.removeEventListener('keydown', this.handleClearKeyDown);
-		this.plusEl?.removeEventListener('click', this.handlePlusClick);
-		this.plusEl?.removeEventListener('keydown', this.handleStepKeyDown);
-		this.minusEl?.removeEventListener('click', this.handleMinusClick);
-		this.minusEl?.removeEventListener('keydown', this.handleStepKeyDown);
+		this.widgetEl.removeEventListener('click', this.handleRootClick);
+		this.widgetEl.removeEventListener('keydown', this.handleRootKeyDown);
 		this.validationMessageCtrl.destroy();
 	}
 
@@ -383,30 +575,29 @@ export default class SapphireInput extends BaseComponent {
 
 	// Strips disallowed characters and normalizes the value to internal format ("." separator).
 	// Does not enforce min/max — that happens on debounce/blur via commitValue().
-	private maskValue(raw: string): string {
+	// mode 'paste' reads thousands separators (see normalizePastedSeparators);
+	// mode 'type' treats the first "." or "," as the decimal mark.
+	private maskValue(raw: string, mode: 'type' | 'paste' = 'type'): string {
 		if (this.type === 'text') {
 			return raw;
 		}
 
-		// Normalize display separator to internal one
-		let v = String(raw).replace(/,/g, '.');
+		let v = String(raw);
 
 		// Capture sign (only a single leading minus is meaningful)
 		const negative = v.trimStart().startsWith('-');
-		v = v.replace(/-/g, '');
+		v = v.replace(/[^0-9.,]/g, '');
 
-		// Allow only digits (and a dot for decimal type)
-		const allowed = this.type === 'decimal' && this.decimalScale > 0 ? /[^0-9.]/g : /[^0-9]/g;
-		v = v.replace(allowed, '');
+		// Leaves digits and at most one "." as the decimal mark.
+		v = mode === 'paste' ? SapphireInput.normalizePastedSeparators(v) : SapphireInput.normalizeTypedSeparators(v);
 
-		if (this.type === 'decimal' && this.decimalScale > 0) {
-			// Keep only the first dot
-			const firstDot = v.indexOf('.');
-			if (firstDot !== -1) {
-				v = v.slice(0, firstDot + 1) + v.slice(firstDot + 1).replace(/\./g, '');
-				// Truncate to decimalScale
-				const [intPart, decPart = ''] = v.split('.');
-				v = intPart + '.' + decPart.slice(0, this.decimalScale);
+		const dot = v.indexOf('.');
+		if (dot !== -1) {
+			if (this.allowsFraction()) {
+				v = v.slice(0, dot + 1) + v.slice(dot + 1, dot + 1 + this.decimalScale);
+			} else {
+				// No fractional part allowed: drop it rather than join the digits.
+				v = v.slice(0, dot);
 			}
 		}
 
@@ -414,6 +605,45 @@ export default class SapphireInput extends BaseComponent {
 			return '';
 		}
 		return (negative ? '-' : '') + v;
+	}
+
+	// Typing: the first "." or "," is the decimal mark, later ones are dropped.
+	private static normalizeTypedSeparators(v: string): string {
+		const unified = v.replace(/,/g, '.');
+		const first = unified.indexOf('.');
+		if (first === -1) {
+			return unified;
+		}
+		return unified.slice(0, first + 1) + unified.slice(first + 1).replace(/\./g, '');
+	}
+
+	// Paste / drop: text from elsewhere may use either convention.
+	// - both "." and "," present: the last separator is the decimal mark and the
+	//   others group thousands ("1.234,56" and "1,234.56" both give 1234.56);
+	// - one kind, more than once: all group thousands ("1.234.567" gives 1234567);
+	// - a single separator: it is the decimal mark ("1,5" and "1.5" give 1.5).
+	private static normalizePastedSeparators(v: string): string {
+		const positions = [...v.matchAll(/[.,]/g)].map((m) => m.index ?? 0);
+		if (positions.length === 0) {
+			return v;
+		}
+
+		const mixed = v.includes('.') && v.includes(',');
+		let decimalAt = -1;
+		if (mixed || positions.length === 1) {
+			decimalAt = positions[positions.length - 1];
+		}
+
+		let out = '';
+		for (let i = 0; i < v.length; i++) {
+			const ch = v[i];
+			if (ch !== '.' && ch !== ',') {
+				out += ch;
+			} else if (i === decimalAt) {
+				out += '.';
+			}
+		}
+		return out;
 	}
 
 	// Applies min/max constraints. Assumes input is already in internal format.
