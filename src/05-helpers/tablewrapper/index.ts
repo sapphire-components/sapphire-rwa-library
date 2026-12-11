@@ -1047,15 +1047,46 @@ export default class TableWrapper extends BaseComponent {
 		return trimmed === '' ? null : trimmed;
 	}
 
+	// The order numbers the rows on this page hold, ascending. Reordering only
+	// shuffles these among the rows: on page 2 of a 25-row list they stay
+	// 26..50, and the row at index i gets slots[i]. null when any row has no
+	// numeric explicit order or two rows share one; positions are then 1..n.
+	private getOrderSlots(rows = this.getBodyRows()): number[] | null {
+		if (rows.length === 0) return null;
+
+		const orders: number[] = [];
+		for (const row of rows) {
+			const raw = this.getExplicitRowOrder(row);
+			const order = raw === null ? NaN : Number(raw);
+			if (!Number.isSafeInteger(order)) return null;
+			orders.push(order);
+		}
+		orders.sort((a, b) => a - b);
+		return orders.every((order, i) => i === 0 || order > orders[i - 1]) ? orders : null;
+	}
+
+	// The order number shown for the row at this index on the page.
+	private orderAt(index: number, slots: number[] | null): number {
+		return slots?.[index] ?? index + 1;
+	}
+
+	// The page index that holds this order number, or -1 when it is not on this page.
+	private indexForOrder(order: number, rows: HTMLTableRowElement[], slots: number[] | null): number {
+		const index = slots ? slots.indexOf(order) : order - 1;
+		return index >= 0 && index < rows.length ? index : -1;
+	}
+
 	private syncExplicitOrdersToVisual(): void {
-		this.getBodyRows().forEach((row, index) => {
+		const rows = this.getBodyRows();
+		const slots = this.getOrderSlots(rows);
+		rows.forEach((row, index) => {
 			const cell = row.querySelector<HTMLElement>('td[data-roworder]');
 			if (!cell) {
 				delete row.dataset.roworder;
 				return;
 			}
 
-			const order = String(index + 1);
+			const order = String(this.orderAt(index, slots));
 			cell.dataset.roworder = order;
 			row.dataset.roworder = order;
 		});
@@ -1350,8 +1381,9 @@ export default class TableWrapper extends BaseComponent {
 		const targetEl = row.querySelector<HTMLInputElement>('.tablewrapper-reorder-target');
 		if (!targetEl) return null;
 
+		const current = this.orderAt(index, this.getOrderSlots());
 		const position = this.parseTargetPosition(targetEl.value);
-		if (position === null || position === index + 1) return null;
+		if (position === null || position === current) return null;
 
 		if (document.activeElement === targetEl) {
 			const snapshot = this.reorderValueOnFocus.get(targetEl);
@@ -1360,7 +1392,7 @@ export default class TableWrapper extends BaseComponent {
 		}
 
 		const pending = this.pendingTargetByRow.get(row);
-		if (pending === undefined || pending === index + 1) return null;
+		if (pending === undefined || pending === current) return null;
 		return pending;
 	}
 
@@ -1403,7 +1435,7 @@ export default class TableWrapper extends BaseComponent {
 
 		const snapshot = this.reorderValueOnFocus.get(targetEl);
 		const unchanged = snapshot !== undefined && targetEl.value.trim() === snapshot.trim();
-		if (index < 0 || position === null || position === index + 1) {
+		if (index < 0 || position === null || position === this.orderAt(index, this.getOrderSlots(rows))) {
 			this.clearPendingTarget(row);
 		} else if (!unchanged) {
 			this.rememberPendingTarget(row, position);
@@ -1457,15 +1489,17 @@ export default class TableWrapper extends BaseComponent {
 		const row = targetEl.closest('tr');
 		if (!row || row.parentElement?.tagName !== 'TBODY') return;
 
-		const index = this.getBodyRows().indexOf(row as HTMLTableRowElement);
-		if (index >= 0) targetEl.value = String(index + 1);
+		const rows = this.getBodyRows();
+		const index = rows.indexOf(row as HTMLTableRowElement);
+		if (index >= 0) targetEl.value = String(this.orderAt(index, this.getOrderSlots(rows)));
 	}
 
+	// Moves the row to the page index that holds this order number.
 	private moveRowToPosition(row: HTMLTableRowElement, position: number): boolean {
 		const rows = this.getBodyRows();
 		const fromIndex = rows.indexOf(row);
-		const toIndex = position - 1;
-		if (fromIndex < 0 || toIndex < 0 || toIndex >= rows.length || fromIndex === toIndex) {
+		const toIndex = this.indexForOrder(position, rows, this.getOrderSlots(rows));
+		if (fromIndex < 0 || toIndex < 0 || fromIndex === toIndex) {
 			return false;
 		}
 
@@ -1496,9 +1530,9 @@ export default class TableWrapper extends BaseComponent {
 			return;
 		}
 
-		// A position past this page cannot be applied in the DOM. Still commit it
-		// so the parent can reorder the row outside the current page.
-		const withinPage = position <= rows.length;
+		// A position outside this page cannot be applied in the DOM. Still commit
+		// it so the parent can reorder the row outside the current page.
+		const withinPage = this.indexForOrder(position, rows, this.getOrderSlots(rows)) >= 0;
 		const moved = withinPage && this.moveRowToPosition(tableRow, position);
 		if (moved) this.syncExplicitOrdersToVisual();
 		if (withinPage) {
@@ -1515,6 +1549,7 @@ export default class TableWrapper extends BaseComponent {
 		if (!this.reorderableRows) return;
 
 		const rows = this.getBodyRows();
+		const slots = this.getOrderSlots(rows);
 		const staged = this.isStagedReorder();
 		const dirty = staged && this.isStagedDirty();
 
@@ -1529,13 +1564,14 @@ export default class TableWrapper extends BaseComponent {
 			const reorderable = this.isRowReorderable(row);
 			position.parentElement?.classList.toggle('is-inactive', !reorderable);
 
-			const current = index + 1;
+			// While dragging, rows keep their old explicit orders until the drop, so
+			// show the slot of the row's current place instead.
 			const explicitOrder = this.dragActive ? null : this.getExplicitRowOrder(row);
-			const inputValue = explicitOrder ?? String(current);
+			const inputValue = explicitOrder ?? String(this.orderAt(index, slots));
 			const pending = this.pendingTargetByRow.get(row);
 			if (staged) {
 				const origin = this.getRowOrigin(row, index);
-				originEl.textContent = origin === current ? inputValue : String(origin);
+				originEl.textContent = origin === index + 1 ? inputValue : String(this.orderAt(origin - 1, slots));
 			}
 			if (document.activeElement !== targetEl) {
 				targetEl.value = pending !== undefined ? String(pending) : inputValue;
