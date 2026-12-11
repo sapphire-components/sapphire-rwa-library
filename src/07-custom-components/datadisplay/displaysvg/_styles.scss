@@ -1,0 +1,12 @@
+.display-svg {
+	color: var(--color-primary);
+	display: inline-flex;
+	line-height: 0;
+	max-width: 100%;
+
+	> svg {
+		color: inherit !important;
+		display: block;
+		max-width: 100%;
+	}
+}

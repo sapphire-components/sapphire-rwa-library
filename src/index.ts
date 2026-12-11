@@ -30,6 +30,7 @@ import Chip from '@/07-custom-components/labels/chip';
 import ColorPicker from '@/07-custom-components/utilities/colorpicker';
 import Country from '@/07-custom-components/utilities/country';
 import DateTimePicker from '@/07-custom-components/datetime/datetimepicker';
+import DisplaySVG from '@/07-custom-components/datadisplay/displaysvg';
 import DropdownMenu from '@/07-custom-components/navigation/dropdownmenu';
 import HourPicker from '@/07-custom-components/datetime/hourpicker';
 import Iframe from '@/07-custom-components/datadisplay/iframe';
@@ -89,6 +90,7 @@ const SapphireRWALibrary = {
 	DateTimePicker,
 	DesignSystemColors,
 	DesignSystemMenu,
+	DisplaySVG,
 	DropdownMenu,
 	FilterBar,
 	Filters,

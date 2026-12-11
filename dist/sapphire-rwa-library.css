@@ -1,4 +1,4 @@
-/*!  SapphireRWALibrary PROD v0.6.174 2026-12-11T15:34:35.989Z */
+/*!  SapphireRWALibrary PROD v0.6.175 2026-12-11T17:24:30.775Z */
 a:focus-visible,
 select:focus-visible,
 textarea:focus-visible,
@@ -6958,7 +6958,7 @@ div[data-widthcomponent=auto] {
   pointer-events: none;
 }
 .tablewrapper .sortable.sort-disabled .sortable-icon {
-  opacity: 0.3;
+  opacity: 0;
 }
 
 .tablewrapper .tablewrapper-empty-column,
@@ -7467,6 +7467,17 @@ div[data-block$=ButtonDropdown] {
 
 [data-tippy-root][data-size=l] .buttondropdown-actions {
   font-size: var(--component-font-size-large);
+}
+.display-svg {
+  color: var(--color-primary);
+  display: inline-flex;
+  line-height: 0;
+  max-width: 100%;
+}
+.display-svg > svg {
+  color: inherit !important;
+  display: block;
+  max-width: 100%;
 }
 div[data-block$=Iframe] {
   display: contents;
@@ -11919,7 +11930,10 @@ sub,
   flex: 1 1 auto;
   flex-direction: column;
   gap: var(--space-xs);
-  width: 100%;
+  min-width: 0;
+}
+.sectionseparator-actions {
+  flex-shrink: 0;
 }
 .sectionseparator-lead {
   font-weight: var(--font-bold);
