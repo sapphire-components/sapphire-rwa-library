@@ -1,4 +1,4 @@
-/*!  SapphireRWALibrary PROD v0.6.176 2026-12-14T08:33:29.182Z */
+/*!  SapphireRWALibrary PROD v0.6.177 2026-12-14T12:02:05.652Z */
 a:focus-visible,
 select:focus-visible,
 textarea:focus-visible,
@@ -1089,7 +1089,8 @@ body.is-rtl .ThemeGrid_MarginGutter {
   margin-left: unset;
 }
 
-.btn + .btn {
+.btn + .btn,
+.link-icon + .link-icon {
   margin-inline-start: var(--space-s);
 }
 
@@ -7467,6 +7468,18 @@ div[data-block$=ButtonDropdown] {
 
 [data-tippy-root][data-size=l] .buttondropdown-actions {
   font-size: var(--component-font-size-large);
+}
+a[data-link].link-icon {
+  align-items: center;
+  color: var(--color-primary-dark);
+  display: inline-flex;
+  font-weight: 700;
+  gap: 6px;
+  justify-content: center;
+  text-decoration: none;
+}
+a[data-link].link-icon .svg-icon {
+  color: var(--color-primary-dark);
 }
 .display-svg {
   color: var(--color-primary);

@@ -1,0 +1,14 @@
+a[data-link] {
+	&.link-icon {
+		align-items: center;
+		color: var(--color-primary-dark);
+		display: inline-flex;
+		font-weight: 700;
+		gap: 6px;
+		justify-content: center;
+		text-decoration: none;
+		.svg-icon {
+			color: var(--color-primary-dark);
+		}
+	}
+}

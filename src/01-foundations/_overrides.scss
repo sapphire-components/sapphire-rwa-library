@@ -29,7 +29,8 @@ body.is-rtl .ThemeGrid_MarginGutter {
 	margin-left: unset;
 }
 
-.btn + .btn {
+.btn + .btn,
+.link-icon + .link-icon {
 	margin-inline-start: var(--space-s);
 }
 

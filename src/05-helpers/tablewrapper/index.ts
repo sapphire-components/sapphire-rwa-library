@@ -12,6 +12,7 @@ interface TableWrapperConfigOptions extends BaseComponentInit {
 	checkboxColumnMaxWidth: number;
 	clickableRows: boolean;
 	columnFixedWidths: boolean;
+	disableSort: boolean;
 	height: number;
 	isLoading: boolean;
 	isPristine: boolean;
@@ -30,6 +31,7 @@ export default class TableWrapper extends BaseComponent {
 	private clickableRows = false;
 	private columnFixedWidths = false;
 	private configOptions!: TableWrapperConfigOptions;
+	private disableSort = false;
 	private dragActive = false;
 	private dragPointerId: number | null = null;
 	private dragRow: HTMLTableRowElement | null = null;
@@ -66,6 +68,8 @@ export default class TableWrapper extends BaseComponent {
 	private static readonly HEADER_MIN_WIDTH_VAR = '--tablewrapper-header-min-width';
 	private static readonly DEFAULT_REORDER_COLUMN_MAX_WIDTH = 110;
 	private static readonly REORDER_COLUMN_CLASS = 'tablewrapper-reorder-column';
+	private static readonly SORT_DISABLED_CLASS = 'sort-disabled';
+	private static readonly SORT_DISABLED_ATTR = 'tablewrappersortdisabled';
 	private static readonly CONTENT_SELECTOR = 'img, svg, picture, video, audio, canvas, iframe, object, embed, input, select, textarea, button, progress, meter, [data-iconname], [role="img"]';
 	private static readonly DRAG_THRESHOLD_PX = 2;
 	private static readonly EMPTY_COLUMN_CLASS = 'tablewrapper-empty-column';
@@ -217,6 +221,7 @@ export default class TableWrapper extends BaseComponent {
 		this.actions = this.configOptions.actions;
 		this.clickableRows = this.configOptions.clickableRows;
 		this.columnFixedWidths = Boolean(this.configOptions.columnFixedWidths);
+		this.disableSort = Boolean(this.configOptions.disableSort);
 		this.isLoading = this.configOptions.isLoading;
 		this.isPristine = this.configOptions.isPristine;
 		this.isStickyHeader = this.configOptions.isStickyHeader && !this.configOptions.maxHeight;
@@ -230,6 +235,7 @@ export default class TableWrapper extends BaseComponent {
 
 		this.tableEl = this.widgetEl.querySelector<HTMLTableElement>('table')!;
 		this.bindTableElements();
+		this.applyDisableSort();
 
 		this.reflectStateAttributes();
 		this.reflectPageCount();
@@ -797,6 +803,28 @@ export default class TableWrapper extends BaseComponent {
 		};
 	}
 
+	// Adds `sort-disabled` to every header cell while DisableSort is on, and
+	// takes it off again when it goes off. Cells that already had the class
+	// (set by the developer on one column) are left alone: only cells this
+	// helper marked are cleared.
+	private applyDisableSort(): void {
+		[this.tableHeaderEl, this.tableHeaderCloneEl].forEach((header) => {
+			if (!header) return;
+			header.querySelectorAll<HTMLTableCellElement>(':scope > th, :scope > td').forEach((cell) => {
+				const markedByHelper = cell.dataset[TableWrapper.SORT_DISABLED_ATTR] === 'true';
+				if (this.disableSort) {
+					if (!cell.classList.contains(TableWrapper.SORT_DISABLED_CLASS)) {
+						cell.classList.add(TableWrapper.SORT_DISABLED_CLASS);
+						cell.dataset[TableWrapper.SORT_DISABLED_ATTR] = 'true';
+					}
+				} else if (markedByHelper) {
+					cell.classList.remove(TableWrapper.SORT_DISABLED_CLASS);
+					delete cell.dataset[TableWrapper.SORT_DISABLED_ATTR];
+				}
+			});
+		});
+	}
+
 	// Gives the header cell above the reorder column the same width cap as the
 	// reorder cells. Counts cells the same way as getReorderCell.
 	private markReorderHeaderCell(): void {
@@ -917,6 +945,12 @@ export default class TableWrapper extends BaseComponent {
 			}
 		}
 
+		if (payload.disableSort !== undefined) {
+			this.disableSort = Boolean(payload.disableSort);
+		}
+
+		this.bindTableElements();
+		this.applyDisableSort();
 		this.augmentRows();
 		this.refreshStickyHeader();
 
