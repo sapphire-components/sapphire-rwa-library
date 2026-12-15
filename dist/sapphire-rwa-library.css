@@ -1,4 +1,4 @@
-/*!  SapphireRWALibrary PROD v0.6.178 2026-12-14T16:50:13.883Z */
+/*!  SapphireRWALibrary PROD v0.6.179 2026-12-15T11:07:42.250Z */
 a:focus-visible,
 select:focus-visible,
 textarea:focus-visible,
@@ -11137,10 +11137,12 @@ div[data-block$=Badge] {
   width: var(--badge-icon);
 }
 .badge {
-  /* Content placeholder, or the Config LabelText span. Truncate when a Width preset is narrower than the text. */
+  /* Content placeholder, or the Config LabelText span. Truncate when a Width preset is narrower than the text.
+     overflow: hidden clips to the line box, so it needs a line-height above 1 or descenders (g, p, y) are cut. */
 }
 .badge > .badge-content,
 .badge > span {
+  line-height: 1.4;
   min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -14636,6 +14638,7 @@ body:has(> .filters-panel) .vscomp-dropbox-container {
 .filters[data-theme~=naked] {
   padding: 0;
   border-color: transparent;
+  background-color: transparent;
 }
 .lazylist-row > div {
   display: contents;
