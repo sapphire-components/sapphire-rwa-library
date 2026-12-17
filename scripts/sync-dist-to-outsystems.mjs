@@ -235,8 +235,15 @@ async function main() {
 		throw new Error("Set SAPPHIRE_MCP_TOKEN to the createSessionToken value. Do not print the token.");
 	}
 
-	const listed = await mcpCall(token, 1, "listApps", { sessionToken: token });
-	const open = new Set((listed.apps ?? []).filter((app) => app.isOpen).map((app) => app.name));
+	// Newer Service Studio builds renamed listApps to listOpenModules (rows under `modules`).
+	let listed;
+	try {
+		listed = await mcpCall(token, 1, "listOpenModules", { sessionToken: token });
+	} catch (error) {
+		if (!/Unknown tool/.test(String(error?.message ?? error))) throw error;
+		listed = await mcpCall(token, 1, "listApps", { sessionToken: token });
+	}
+	const open = new Set((listed.modules ?? listed.apps ?? []).filter((app) => app.isOpen).map((app) => app.name));
 	const required = [...new Set(targets.map((target) => target.module))];
 	const missing = required.filter((name) => !open.has(name));
 	if (missing.length > 0) {
