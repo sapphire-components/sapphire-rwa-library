@@ -26,7 +26,7 @@ A layout helper that wraps a platform `Input` placed in a placeholder. The input
 | `HasPasswordStrength`  | `Boolean`       | When `True`, shows a password strength meter under the input for any input type in the placeholder.                                                                                                  |
 | `IconName`             | `Text`          | Optional leading icon name. Empty string hides the icon.                                                                                                                                             |
 | `Size`                 | `SapphireSize`  | Height, font size and padding preset for the input, from the component tokens: `xs` (28px / 12px), `s` (32px / 13px), `l` (44px / 14px). Other values keep the default (36px / 14px).                |
-| `Width`                | `SapphireScale` | Width preset for the wrapper (`auto`, `xs`–`xl12`, `full`, etc.).                                                                                                                                    |
+| `Width`                | `SapphireSize`  | Width preset for the wrapper (`auto`, `xs2`–`xl12`, `full`), written to `data-widthcomponent`.                                                                                                       |
 
 <hr>
 

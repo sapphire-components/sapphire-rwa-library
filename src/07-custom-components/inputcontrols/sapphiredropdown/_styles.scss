@@ -131,15 +131,27 @@ div[data-block$='SapphireDropdown'] {
 		flex: 0 0 auto;
 	}
 	&-input {
-		@include focus-visible();
 		background: transparent;
 		border: none;
 		border-radius: 4px;
 		color: var(--color-neutral-9);
 		flex: 1 1 auto;
+		/* Negative margin keeps the row height while giving the focus fill
+		   room around the text. */
+		margin: -4px 0;
 		min-width: 0;
 		outline: none;
+		padding: 4px 8px;
 		width: 100%;
+		/* Subtle focus cue: a soft fill instead of a ring. */
+		&:focus-visible {
+			background: var(--color-neutral-1);
+
+			@media (forced-colors: active) {
+				outline: 2px solid CanvasText;
+				outline-offset: -2px;
+			}
+		}
 		&::placeholder {
 			color: var(--color-neutral-6);
 		}

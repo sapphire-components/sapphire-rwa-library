@@ -1,4 +1,4 @@
-@use '../../../01-foundations/typography' as *;
+@use '../../01-foundations/typography' as *;
 
 $separator-sizes: (
 	'none': 0,
@@ -15,6 +15,7 @@ $separator-sizes: (
 
 	&-container {
 		display: flex;
+		gap: var(--space-base);
 	}
 
 	&-placeholders {
@@ -23,6 +24,7 @@ $separator-sizes: (
 		flex-direction: column;
 		gap: var(--space-xs);
 		min-width: 0;
+		overflow-wrap: anywhere;
 	}
 
 	&-actions {
@@ -38,21 +40,30 @@ $separator-sizes: (
 	&-caption {
 		font-weight: var(--font-light);
 	}
-	hr {
+	> hr {
 		border: 0;
 		border-top: solid 1px var(--color-border);
 		display: block;
-		margin-block: var(--space-m) var(--space-base);
+		margin-block: 0;
 		width: 100%;
 	}
 }
 
 @each $name, $size in $separator-sizes {
-	.sectionseparator[data-margintop='#{$name}'] {
+	.sectionseparator[data-margintop='#{$name}'] > hr {
 		margin-top: $size;
 	}
 
-	.sectionseparator[data-marginbottom='#{$name}'] {
+	.sectionseparator[data-marginbottom='#{$name}'] > hr {
+		margin-bottom: $size;
+	}
+
+	// Without a line, the margins space the block itself.
+	.sectionseparator[data-hasseparator='false'][data-margintop='#{$name}'] {
+		margin-top: $size;
+	}
+
+	.sectionseparator[data-hasseparator='false'][data-marginbottom='#{$name}'] {
 		margin-bottom: $size;
 	}
 }

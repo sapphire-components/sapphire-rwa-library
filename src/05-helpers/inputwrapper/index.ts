@@ -43,7 +43,6 @@ interface IInputWrapper extends BaseComponentInit {
 	hasClear: boolean;
 	hasPasswordStrength: boolean;
 	iconName: string;
-	theme: string;
 }
 
 export default class InputWrapper extends BaseComponent {

@@ -8,20 +8,10 @@ import { fileURLToPath } from 'node:url';
 import { marked } from 'marked';
 import { SourceMapConsumer, SourceMapGenerator } from 'source-map-js';
 
-const SCSS_PARTIAL_DIRS = [
-	'01-foundations',
-	'02-designsystem',
-	'03-core',
-	'04-outsystems',
-	'05-helpers',
-	'06-custom-layout',
-	'07-custom-components',
-	'08-custom-patterns',
-	'09-utils',
-];
+const SCSS_PARTIAL_DIRS = ['01-foundations', '02-designsystem', '03-core', '04-outsystems', '05-helpers', '06-custom-layout', '07-custom-components', '08-custom-patterns', '09-utils'];
 
 // Dirs scanned for per-component `documentation.md` files.
-const DOCS_DIRS = ['03-core', '04-outsystems', '05-helpers', '06-custom-layout', '07-custom-components', '08-custom-patterns'];
+const DOCS_DIRS = ['01-foundations', '03-core', '04-outsystems', '05-helpers', '06-custom-layout', '07-custom-components', '08-custom-patterns'];
 const DOCS_OUT_FILE = 'sapphire-rwa-documentation.js';
 
 // Static entity folders scanned for `enumerables.md` reference tables.
@@ -137,12 +127,7 @@ function makeBanner(mode) {
 // builds (ckeditor/flags/icons/texteditor): Vite can truncate a sibling file mid-write,
 // this plugin then stamps the library banner onto empty content, and the
 // sibling banner plugin skips because the file already starts with `/*!`.
-const BANNER_TARGETS = new Set([
-	'sapphire-rwa-library.js',
-	'sapphire-rwa-library.css',
-	DOCS_OUT_FILE,
-	STATIC_ENTITIES_OUT_FILE,
-]);
+const BANNER_TARGETS = new Set(['sapphire-rwa-library.js', 'sapphire-rwa-library.css', DOCS_OUT_FILE, STATIC_ENTITIES_OUT_FILE]);
 
 function bannerOnDisk(banner) {
 	return {
@@ -465,9 +450,7 @@ function lookupDocsBundle({ name, srcDir, scanDirs, docFileName, outFile, global
 				else docs[key] = html;
 			}
 
-			const source = singlePage
-				? buildPageIife(globalName, `<div class="static-entities">\n${sections.join('\n')}\n</div>`)
-				: buildLookupIife(globalName, docs);
+			const source = singlePage ? buildPageIife(globalName, `<div class="static-entities">\n${sections.join('\n')}\n</div>`) : buildLookupIife(globalName, docs);
 			this.emitFile({ type: 'asset', fileName: outFile, source });
 		},
 	};

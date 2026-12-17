@@ -15,7 +15,6 @@ import { Interval, initSharedIntervals } from '@/03-core/clientactions/interval'
 import { SetApplicationLocale } from '@/03-core/clientactions/setapplicationlocale';
 
 import BackofficeHeader from '@helpers/backofficeheader';
-import FilterBar from '@helpers/filterbar';
 import InputWrapper from '@helpers/inputwrapper';
 import LabelValue from '@helpers/labelvalue';
 import TableWrapper from '@helpers/tablewrapper';
@@ -92,7 +91,6 @@ const SapphireRWALibrary = {
 	DesignSystemMenu,
 	DisplaySVG,
 	DropdownMenu,
-	FilterBar,
 	Filters,
 	Helpers,
 	HourPicker,

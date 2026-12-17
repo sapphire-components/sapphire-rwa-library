@@ -1,6 +1,6 @@
 a[data-link] {
 	&.link-icon {
-		align-items: center;
+		align-items: baseline;
 		color: var(--color-primary-dark);
 		display: inline-flex;
 		font-weight: 700;
@@ -8,6 +8,7 @@ a[data-link] {
 		justify-content: center;
 		text-decoration: none;
 		.svg-icon {
+			align-self: center;
 			color: var(--color-primary-dark);
 		}
 	}

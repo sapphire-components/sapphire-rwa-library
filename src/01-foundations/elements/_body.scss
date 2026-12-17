@@ -1,0 +1,17 @@
+body:has(.layoutwrapper) {
+	background-color: var(--color-background);
+}
+
+body.overlay-iframe,
+body.overlay-iframe-auto-size {
+	background-color: transparent;
+}
+
+body.overlay-iframe-auto-size,
+body.overlay-iframe-auto-size .layout,
+body.overlay-iframe-auto-size .layout .content {
+	margin: 0;
+	min-width: 0;
+	padding: 0;
+	width: max-content;
+}

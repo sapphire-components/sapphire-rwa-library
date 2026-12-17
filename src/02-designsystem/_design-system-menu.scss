@@ -2,3 +2,20 @@
 .design-system-menu-collapse {
 	cursor: pointer;
 }
+
+/* Menu link for a component that comes from OutSystems UI rather than the Sapphire library.
+   The OutSystems brand red is hardcoded on purpose: it marks where the component comes from, so it must not follow the theme tokens. */
+.design-system-menu-os::after {
+	background-color: #cc2d30;
+	border-radius: 999px;
+	color: #fff;
+	content: 'OS';
+	display: inline-block;
+	font-size: 10px;
+	font-weight: 600;
+	letter-spacing: 0.04em;
+	line-height: 1;
+	margin-inline-start: var(--space-xs);
+	padding: 2px 6px;
+	vertical-align: middle;
+}
