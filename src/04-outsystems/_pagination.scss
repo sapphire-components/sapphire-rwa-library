@@ -1,5 +1,6 @@
-div[data-block$='Pagination'] {
-	display: contents;
+.pagination-counter {
+	display: inline-flex;
+	gap: 4px;
 }
 
 .pagination-button {

@@ -1,4 +1,4 @@
-/*!  SapphireRWALibrary PROD v0.6.183 2026-12-21T16:37:45.712Z */
+/*!  SapphireRWALibrary PROD v0.6.184 2026-12-21T17:03:18.553Z */
 a:focus-visible,
 select:focus-visible,
 textarea:focus-visible,
@@ -3233,8 +3233,9 @@ i.fa {
   overflow-x: unset;
   overflow-y: unset;
 }
-div[data-block$=Pagination] {
-  display: contents;
+.pagination-counter {
+  display: inline-flex;
+  gap: 4px;
 }
 
 .pagination-button {
