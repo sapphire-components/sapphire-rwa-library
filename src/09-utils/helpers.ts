@@ -28,7 +28,6 @@ export default class Helpers {
 	}
 
 	static isRTL(): boolean {
-		console.log(document.body.classList.contains('is-rtl'));
 		return document.body.classList.contains('is-rtl');
 	}
 

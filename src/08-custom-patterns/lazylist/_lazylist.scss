@@ -20,6 +20,7 @@ div[data-block$='LazyList'].lazylist,
 	overflow-y: auto;
 	overscroll-behavior: contain;
 	position: relative;
+	scrollbar-color: var(--color-neutral-5) transparent;
 	scrollbar-gutter: stable;
 	scrollbar-width: thin;
 	width: 100%;
