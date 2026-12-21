@@ -124,12 +124,13 @@
 	}
 }
 
-.tablewrapper {
-	.sortable.sort-disabled {
-		pointer-events: none;
-		.sortable-icon {
-			opacity: 0;
-		}
+// Takes the icon out of the layout, not just out of sight, so a centered
+// header label stays centered. The sticky header clone lives in <body>,
+// outside .tablewrapper, so it is targeted too.
+:is(.tablewrapper, .tablewrapper-sticky-header) .sortable.sort-disabled {
+	pointer-events: none;
+	.sortable-icon {
+		display: none;
 	}
 }
 
