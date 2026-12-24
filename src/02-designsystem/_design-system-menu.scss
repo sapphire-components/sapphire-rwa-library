@@ -1,3 +1,30 @@
+/* Filter row in the aside header: it stays in view while the menu links scroll underneath.
+   Inline padding lines it up with the links in .layoutaside-body. */
+.design-system-menu-filter {
+	align-items: center;
+	display: flex;
+	padding: 0 var(--space-base) var(--space-base) 12px;
+}
+
+/* Filter results (classes set by design-system-menu.ts). The background stays reserved for the current page,
+   so a match is shown with darker bold text and its matched letters underlined. */
+.design-system-menu {
+	.design-system-menu-hidden {
+		display: none;
+	}
+
+	a.design-system-menu-match {
+		color: var(--color-neutral-10);
+		font-weight: 700;
+	}
+}
+
+::highlight(design-system-menu-filter) {
+	color: var(--color-primary-dark, var(--color-neutral-10));
+	text-decoration: underline 2px var(--color-primary);
+	text-underline-offset: 3px;
+}
+
 .design-system-menu-expand,
 .design-system-menu-collapse {
 	cursor: pointer;

@@ -40,6 +40,22 @@ body.is-rtl .ThemeGrid_MarginGutter {
 	}
 }
 
+/* These containers space their buttons with their own gap, so the sibling margin would double it. */
+.btn-row,
+.actionpopup-footer,
+.alertbar-actions,
+.colorpicker-actions,
+.filters,
+.filters-actions,
+.sapphiresection-footer,
+.sapphiresection-footer-left,
+.sapphiresection-footer-center,
+.sapphiresection-footer-right {
+	> .btn + .btn {
+		margin-inline-start: 0;
+	}
+}
+
 .list.list-group[data-virtualization-disabled] {
 	overflow: unset;
 }

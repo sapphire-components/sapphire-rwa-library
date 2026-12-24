@@ -13,9 +13,13 @@
 	font-size: var(--component-font-size-medium);
 	gap: 8px;
 	height: auto;
+	line-height: 1.25;
 	min-height: var(--component-height-medium);
-	padding-block: 0;
+	/* Only shows when the label wraps: a single line fits inside min-height at every size. */
+	padding-block: var(--space-xs);
 	padding-inline: var(--component-padding-inline-medium);
+	/* On the baseline, icon-only buttons sit higher than the text buttons next to them. */
+	vertical-align: middle;
 
 	&:hover {
 		background-color: var(--color-neutral-1);
@@ -37,6 +41,7 @@
 
 	.svg-icon[data-size] {
 		color: var(--color-neutral-8);
+		flex-shrink: 0;
 		height: 20px;
 		width: 20px;
 		svg {
@@ -54,6 +59,7 @@
 		background-color: var(--color-background-disabled);
 		box-shadow: inset 0 0 0 1px var(--color-text-disabled);
 		color: var(--color-text-disabled);
+		cursor: not-allowed;
 
 		.svg-icon[data-size] {
 			color: var(--color-text-disabled);
@@ -63,4 +69,12 @@
 	&[hidden] {
 		display: none;
 	}
+}
+
+/* Row of buttons that may wrap. The gap spaces both directions, so wrapped lines are not indented. */
+.btn-row {
+	align-items: center;
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--space-s);
 }

@@ -1,6 +1,10 @@
 div[data-block$='ButtonDropdown'] {
 	display: inline-flex;
 	flex-direction: column;
+	/* Lines up with .btn. With a validation message below, the baseline keeps the button on the line. */
+	&:not(:has(.validation-message)) {
+		vertical-align: middle;
+	}
 }
 
 .buttondropdown {

@@ -1,5 +1,6 @@
 .btn-xsmall {
 	font-size: var(--component-font-size-xsmall);
+	gap: var(--space-xs);
 	min-height: var(--component-height-xsmall);
 	padding-inline: var(--component-padding-inline-xsmall);
 	.svg-icon[data-size] {

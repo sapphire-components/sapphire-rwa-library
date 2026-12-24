@@ -1,4 +1,4 @@
-/*!  SapphireRWALibrary PROD v0.6.184 2026-12-21T17:03:18.553Z */
+/*!  SapphireRWALibrary PROD v0.6.185 2026-12-24T16:49:56.822Z */
 a:focus-visible,
 select:focus-visible,
 textarea:focus-visible,
@@ -569,6 +569,20 @@ body.is-rtl .ThemeGrid_MarginGutter {
 }
 
 .display-inline-flex > .btn + .btn {
+  margin-inline-start: 0;
+}
+
+/* These containers space their buttons with their own gap, so the sibling margin would double it. */
+.btn-row > .btn + .btn,
+.actionpopup-footer > .btn + .btn,
+.alertbar-actions > .btn + .btn,
+.colorpicker-actions > .btn + .btn,
+.filters > .btn + .btn,
+.filters-actions > .btn + .btn,
+.sapphiresection-footer > .btn + .btn,
+.sapphiresection-footer-left > .btn + .btn,
+.sapphiresection-footer-center > .btn + .btn,
+.sapphiresection-footer-right > .btn + .btn {
   margin-inline-start: 0;
 }
 
@@ -1174,9 +1188,13 @@ sub,
   font-size: var(--component-font-size-medium);
   gap: 8px;
   height: auto;
+  line-height: 1.25;
   min-height: var(--component-height-medium);
-  padding-block: 0;
+  /* Only shows when the label wraps: a single line fits inside min-height at every size. */
+  padding-block: var(--space-xs);
   padding-inline: var(--component-padding-inline-medium);
+  /* On the baseline, icon-only buttons sit higher than the text buttons next to them. */
+  vertical-align: middle;
 }
 .btn:hover {
   background-color: var(--color-neutral-1);
@@ -1194,6 +1212,7 @@ sub,
 }
 .btn .svg-icon[data-size] {
   color: var(--color-neutral-8);
+  flex-shrink: 0;
   height: 20px;
   width: 20px;
 }
@@ -1208,12 +1227,21 @@ sub,
   background-color: var(--color-background-disabled);
   box-shadow: inset 0 0 0 1px var(--color-text-disabled);
   color: var(--color-text-disabled);
+  cursor: not-allowed;
 }
 .btn:is(:disabled, [disabled]) .svg-icon[data-size], .btn:is(:disabled, [disabled]):is(:hover, :focus, :focus-visible, :active) .svg-icon[data-size] {
   color: var(--color-text-disabled);
 }
 .btn[hidden] {
   display: none;
+}
+
+/* Row of buttons that may wrap. The gap spaces both directions, so wrapped lines are not indented. */
+.btn-row {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-s);
 }
 .btn-sharp {
   border-radius: 0;
@@ -1224,6 +1252,7 @@ sub,
 }
 .btn-xsmall {
   font-size: var(--component-font-size-xsmall);
+  gap: var(--space-xs);
   min-height: var(--component-height-xsmall);
   padding-inline: var(--component-padding-inline-xsmall);
 }
@@ -1286,9 +1315,6 @@ sub,
 }
 .btn-tertiary:hover {
   background-color: color-mix(in srgb, currentColor 10%, transparent);
-}
-.btn-tertiary:focus-visible {
-  box-shadow: inset 0 0 0 2px var(--btn-focus);
 }
 
 .btn-transparent {
@@ -1355,6 +1381,7 @@ sub,
 
 /* Icon-only buttons are squares sized by the component height of their size class. */
 .btn-icon {
+  flex-shrink: 0;
   height: var(--component-height-medium);
   justify-content: center;
   padding: 0;
@@ -1562,6 +1589,30 @@ pre {
   --transition-duration: 250ms;
   --transition-duration-fast: 150ms;
   --transition-easing: ease;
+}
+
+/* Filter row in the aside header: it stays in view while the menu links scroll underneath.
+   Inline padding lines it up with the links in .layoutaside-body. */
+.design-system-menu-filter {
+  align-items: center;
+  display: flex;
+  padding: 0 var(--space-base) var(--space-base) 12px;
+}
+
+/* Filter results (classes set by design-system-menu.ts). The background stays reserved for the current page,
+   so a match is shown with darker bold text and its matched letters underlined. */
+.design-system-menu .design-system-menu-hidden {
+  display: none;
+}
+.design-system-menu a.design-system-menu-match {
+  color: var(--color-neutral-10);
+  font-weight: 700;
+}
+
+::highlight(design-system-menu-filter) {
+  color: var(--color-primary-dark, var(--color-neutral-10));
+  text-decoration: underline 2px var(--color-primary);
+  text-underline-offset: 3px;
 }
 
 .design-system-menu-expand,
@@ -2905,6 +2956,33 @@ body[data-background=warning-light]:has(.layoutwrapper) {
   width: 600px;
   z-index: 4;
 }
+.layoutwrapper.designsystem {
+  /* Phones: the menu sits above the page instead of taking half of its width. */
+}
+@media (max-width: 640px) {
+  .layoutwrapper.designsystem {
+    flex-direction: column;
+  }
+  .layoutwrapper.designsystem .layoutwrapper-aside {
+    border-bottom: 1px solid var(--color-neutral-5);
+    border-right: none;
+    flex: 0 0 auto;
+    height: auto;
+    position: static;
+    width: 100%;
+  }
+  .layoutwrapper.designsystem .layoutaside {
+    height: 35vh;
+    width: 100%;
+  }
+  .layoutwrapper.designsystem .layoutwrapper-body {
+    flex: 1 1 0;
+    height: auto;
+    min-height: 0;
+    padding: var(--space-base);
+    width: 100%;
+  }
+}
 body:has(.layoutwrapper[data-theme=login]) {
   background-color: var(--color-neutral-0);
 }
@@ -3017,6 +3095,8 @@ body.layout.blank.layout-inside-iframe {
 }
 .button-group {
   display: inline-flex;
+  /* Lines up with .btn, which is also aligned on its middle. */
+  vertical-align: middle;
 }
 .button-group > div {
   flex-wrap: wrap;
@@ -4666,6 +4746,38 @@ sub,
   margin-bottom: 0;
 }
 
+.sectionseparator[data-margintop=xs3] > hr {
+  margin-top: var(--space-xs3);
+}
+
+.sectionseparator[data-marginbottom=xs3] > hr {
+  margin-bottom: var(--space-xs3);
+}
+
+.sectionseparator[data-hasseparator=false][data-margintop=xs3] {
+  margin-top: var(--space-xs3);
+}
+
+.sectionseparator[data-hasseparator=false][data-marginbottom=xs3] {
+  margin-bottom: var(--space-xs3);
+}
+
+.sectionseparator[data-margintop=xs2] > hr {
+  margin-top: var(--space-xs2);
+}
+
+.sectionseparator[data-marginbottom=xs2] > hr {
+  margin-bottom: var(--space-xs2);
+}
+
+.sectionseparator[data-hasseparator=false][data-margintop=xs2] {
+  margin-top: var(--space-xs2);
+}
+
+.sectionseparator[data-hasseparator=false][data-marginbottom=xs2] {
+  margin-bottom: var(--space-xs2);
+}
+
 .sectionseparator[data-margintop=xs] > hr {
   margin-top: var(--space-xs);
 }
@@ -4760,6 +4872,182 @@ sub,
 
 .sectionseparator[data-hasseparator=false][data-marginbottom=xl] {
   margin-bottom: var(--space-xl);
+}
+
+.sectionseparator[data-margintop=xl2] > hr {
+  margin-top: var(--space-xl2);
+}
+
+.sectionseparator[data-marginbottom=xl2] > hr {
+  margin-bottom: var(--space-xl2);
+}
+
+.sectionseparator[data-hasseparator=false][data-margintop=xl2] {
+  margin-top: var(--space-xl2);
+}
+
+.sectionseparator[data-hasseparator=false][data-marginbottom=xl2] {
+  margin-bottom: var(--space-xl2);
+}
+
+.sectionseparator[data-margintop=xl3] > hr {
+  margin-top: var(--space-xl3);
+}
+
+.sectionseparator[data-marginbottom=xl3] > hr {
+  margin-bottom: var(--space-xl3);
+}
+
+.sectionseparator[data-hasseparator=false][data-margintop=xl3] {
+  margin-top: var(--space-xl3);
+}
+
+.sectionseparator[data-hasseparator=false][data-marginbottom=xl3] {
+  margin-bottom: var(--space-xl3);
+}
+
+.sectionseparator[data-margintop=xl4] > hr {
+  margin-top: var(--space-xl4);
+}
+
+.sectionseparator[data-marginbottom=xl4] > hr {
+  margin-bottom: var(--space-xl4);
+}
+
+.sectionseparator[data-hasseparator=false][data-margintop=xl4] {
+  margin-top: var(--space-xl4);
+}
+
+.sectionseparator[data-hasseparator=false][data-marginbottom=xl4] {
+  margin-bottom: var(--space-xl4);
+}
+
+.sectionseparator[data-margintop=xl5] > hr {
+  margin-top: var(--space-xl5);
+}
+
+.sectionseparator[data-marginbottom=xl5] > hr {
+  margin-bottom: var(--space-xl5);
+}
+
+.sectionseparator[data-hasseparator=false][data-margintop=xl5] {
+  margin-top: var(--space-xl5);
+}
+
+.sectionseparator[data-hasseparator=false][data-marginbottom=xl5] {
+  margin-bottom: var(--space-xl5);
+}
+
+.sectionseparator[data-margintop=xl6] > hr {
+  margin-top: var(--space-xl6);
+}
+
+.sectionseparator[data-marginbottom=xl6] > hr {
+  margin-bottom: var(--space-xl6);
+}
+
+.sectionseparator[data-hasseparator=false][data-margintop=xl6] {
+  margin-top: var(--space-xl6);
+}
+
+.sectionseparator[data-hasseparator=false][data-marginbottom=xl6] {
+  margin-bottom: var(--space-xl6);
+}
+
+.sectionseparator[data-margintop=xl7] > hr {
+  margin-top: var(--space-xl7);
+}
+
+.sectionseparator[data-marginbottom=xl7] > hr {
+  margin-bottom: var(--space-xl7);
+}
+
+.sectionseparator[data-hasseparator=false][data-margintop=xl7] {
+  margin-top: var(--space-xl7);
+}
+
+.sectionseparator[data-hasseparator=false][data-marginbottom=xl7] {
+  margin-bottom: var(--space-xl7);
+}
+
+.sectionseparator[data-margintop=xl8] > hr {
+  margin-top: var(--space-xl8);
+}
+
+.sectionseparator[data-marginbottom=xl8] > hr {
+  margin-bottom: var(--space-xl8);
+}
+
+.sectionseparator[data-hasseparator=false][data-margintop=xl8] {
+  margin-top: var(--space-xl8);
+}
+
+.sectionseparator[data-hasseparator=false][data-marginbottom=xl8] {
+  margin-bottom: var(--space-xl8);
+}
+
+.sectionseparator[data-margintop=xl9] > hr {
+  margin-top: var(--space-xl9);
+}
+
+.sectionseparator[data-marginbottom=xl9] > hr {
+  margin-bottom: var(--space-xl9);
+}
+
+.sectionseparator[data-hasseparator=false][data-margintop=xl9] {
+  margin-top: var(--space-xl9);
+}
+
+.sectionseparator[data-hasseparator=false][data-marginbottom=xl9] {
+  margin-bottom: var(--space-xl9);
+}
+
+.sectionseparator[data-margintop=xl10] > hr {
+  margin-top: var(--space-xl10);
+}
+
+.sectionseparator[data-marginbottom=xl10] > hr {
+  margin-bottom: var(--space-xl10);
+}
+
+.sectionseparator[data-hasseparator=false][data-margintop=xl10] {
+  margin-top: var(--space-xl10);
+}
+
+.sectionseparator[data-hasseparator=false][data-marginbottom=xl10] {
+  margin-bottom: var(--space-xl10);
+}
+
+.sectionseparator[data-margintop=xl11] > hr {
+  margin-top: var(--space-xl11);
+}
+
+.sectionseparator[data-marginbottom=xl11] > hr {
+  margin-bottom: var(--space-xl11);
+}
+
+.sectionseparator[data-hasseparator=false][data-margintop=xl11] {
+  margin-top: var(--space-xl11);
+}
+
+.sectionseparator[data-hasseparator=false][data-marginbottom=xl11] {
+  margin-bottom: var(--space-xl11);
+}
+
+.sectionseparator[data-margintop=xl12] > hr {
+  margin-top: var(--space-xl12);
+}
+
+.sectionseparator[data-marginbottom=xl12] > hr {
+  margin-bottom: var(--space-xl12);
+}
+
+.sectionseparator[data-hasseparator=false][data-margintop=xl12] {
+  margin-top: var(--space-xl12);
+}
+
+.sectionseparator[data-hasseparator=false][data-marginbottom=xl12] {
+  margin-bottom: var(--space-xl12);
 }
 .separator {
   align-self: flex-start;
@@ -6263,6 +6551,11 @@ div[data-block$=ButtonChoice].buttonchoice,
   display: inline-flex;
   flex-direction: column;
   width: fit-content;
+  /* Lines up with .btn. With a validation message below, the baseline keeps the button on the line. */
+}
+div[data-block$=ButtonChoice].buttonchoice:not(:has(.validation-message)),
+.buttonchoice:not(:has(.validation-message)) {
+  vertical-align: middle;
 }
 div[data-block$=ButtonChoice].buttonchoice-wrapper,
 .buttonchoice-wrapper {
@@ -6369,6 +6662,11 @@ div[data-block$=ButtonChoice].buttonchoice[data-intent] .buttonchoice-wrapper:fo
 .buttonchoice[data-size=l] .buttonchoice-wrapper .svg-icon[data-size] svg {
   height: 24px;
   width: 24px;
+}
+
+/* Same tighter icon gap as .btn-xsmall. */
+.buttonchoice[data-size=xs] .buttonchoice-wrapper {
+  gap: var(--space-xs);
 }
 
 .buttonchoice[data-isselected=true] .buttonchoice-wrapper {
@@ -6606,6 +6904,11 @@ div[data-block$=ButtonChoice].buttonchoice[data-intent] .buttonchoice-wrapper:fo
   width: var(--component-height-large) !important;
 }
 
+/* Same tighter icon gap as .btn-xsmall. */
+.buttondropdown[data-size=xs] .btn {
+  gap: var(--space-xs);
+}
+
 /* Later and more specific than the split, invalid, and disabled borders. */
 .buttondropdown .buttondropdown-label:focus-visible,
 .buttondropdown .buttondropdown-arrow:focus-visible,
@@ -6642,10 +6945,6 @@ div[data-block$=ButtonChoice].buttonchoice[data-intent] .buttonchoice-wrapper:fo
   }
 }
 
-.buttondropdown:not([data-isvalid=false]):not([data-enabled=false]) :is(.buttondropdown-label, .buttondropdown-arrow).btn-tertiary:focus-visible {
-  box-shadow: inset 0 0 0 2px var(--btn-focus, var(--color-primary-dark));
-}
-
 .layout[data-theme~=inside-traditional] .buttondropdown .buttondropdown-label,
 .layout[data-theme~=inside-traditional] .buttondropdown .buttondropdown-arrow {
   border-radius: 100px;
@@ -6661,6 +6960,10 @@ div[data-block$=ButtonChoice].buttonchoice[data-intent] .buttonchoice-wrapper:fo
 div[data-block$=ButtonDropdown] {
   display: inline-flex;
   flex-direction: column;
+  /* Lines up with .btn. With a validation message below, the baseline keeps the button on the line. */
+}
+div[data-block$=ButtonDropdown]:not(:has(.validation-message)) {
+  vertical-align: middle;
 }
 
 .buttondropdown {

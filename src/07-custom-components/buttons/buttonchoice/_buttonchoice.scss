@@ -5,6 +5,10 @@ div[data-block$='ButtonChoice'].buttonchoice,
 	display: inline-flex;
 	flex-direction: column;
 	width: fit-content;
+	/* Lines up with .btn. With a validation message below, the baseline keeps the button on the line. */
+	&:not(:has(.validation-message)) {
+		vertical-align: middle;
+	}
 
 	&-wrapper {
 		--btn-focus: var(--color-primary-dark);
@@ -84,6 +88,11 @@ div[data-block$='ButtonChoice'].buttonchoice,
 			}
 		}
 	}
+}
+
+/* Same tighter icon gap as .btn-xsmall. */
+.buttonchoice[data-size='xs'] .buttonchoice-wrapper {
+	gap: var(--space-xs);
 }
 
 .buttonchoice[data-isselected='true'] {

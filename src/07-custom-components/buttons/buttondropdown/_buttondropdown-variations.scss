@@ -87,6 +87,11 @@
 	}
 }
 
+/* Same tighter icon gap as .btn-xsmall. */
+.buttondropdown[data-size='xs'] .btn {
+	gap: var(--space-xs);
+}
+
 /* Later and more specific than the split, invalid, and disabled borders. */
 .buttondropdown .buttondropdown-label:focus-visible,
 .buttondropdown .buttondropdown-arrow:focus-visible,
@@ -111,10 +116,6 @@
 		outline: 2px solid CanvasText;
 		outline-offset: -3px;
 	}
-}
-
-.buttondropdown:not([data-isvalid='false']):not([data-enabled='false']) :is(.buttondropdown-label, .buttondropdown-arrow).btn-tertiary:focus-visible {
-	box-shadow: inset 0 0 0 2px var(--btn-focus, var(--color-primary-dark));
 }
 
 // Inside-traditional layout: pill-shaped buttons. A split button keeps

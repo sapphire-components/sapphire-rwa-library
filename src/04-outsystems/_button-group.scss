@@ -1,5 +1,7 @@
 .button-group {
 	display: inline-flex;
+	/* Lines up with .btn, which is also aligned on its middle. */
+	vertical-align: middle;
 
 	> div {
 		flex-wrap: wrap;
